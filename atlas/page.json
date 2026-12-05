@@ -1,0 +1,320 @@
+{
+  "authored": [
+    ".github/",
+    "configs/",
+    "root"
+  ],
+  "breaks": [
+    {
+      "doors": 6,
+      "importedBy": [
+        "scripts"
+      ],
+      "importedByTests": [
+        "tests"
+      ],
+      "kind": "part",
+      "name": "blindpanel",
+      "partLabel": "blindpanel"
+    }
+  ],
+  "changes": {
+    "first": true
+  },
+  "changesTogether": [],
+  "changesTogetherNote": [
+    "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
+  ],
+  "changesTogetherWithTests": 0,
+  "commit": "5601879d541e22cc4c28bdad675b66e5e60fb794",
+  "defaultBranch": "main",
+  "derived": "7 parts, mostly Python (15 files), CSS (1), HTML (1), JavaScript (1) and shell (1). Work enters through 6 doors; the busiest is CI, which reaches 3 parts. People run blindpanel, blindpanel-build-cosmos3, blindpanel-composition-divergence, blindpanel-leak-guard and blindpanel-unblind.",
+  "doors": [
+    {
+      "checks": [
+        "blindpanel/",
+        "scripts/"
+      ],
+      "checksCount": 2,
+      "checksMore": 0,
+      "file": ".github/workflows/ci.yml",
+      "id": ".github/workflows/ci.yml",
+      "landings": [
+        "docs/screenshots/block1-mock-clips-*-*x*.png",
+        "docs/screenshots/block2-card-mock-clips-*x*.png",
+        "docs/screenshots/mock_manifest.json"
+      ],
+      "name": "CI",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "blindpanel",
+          "depth": 0,
+          "files": 10
+        },
+        {
+          "boundary": "scripts",
+          "depth": 0,
+          "files": 2
+        },
+        {
+          "boundary": "tests",
+          "depth": 0,
+          "files": 5
+        }
+      ],
+      "runs": [
+        "blindpanel/leak_guard.py",
+        "scripts/verify.sh",
+        "tests/"
+      ],
+      "runsCount": 3,
+      "runsMore": 0,
+      "sends": [
+        "uploads coverage to Codecov"
+      ],
+      "stages": [],
+      "triggers": [
+        "on a pull request",
+        "on a push to main touching 8 paths",
+        "or by hand"
+      ]
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": "pyproject.toml",
+      "id": "pyproject.toml#blindpanel",
+      "kind": "command",
+      "landings": [],
+      "name": "blindpanel",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "blindpanel",
+          "depth": 0,
+          "files": 4
+        }
+      ],
+      "runs": [
+        "blindpanel/server.py"
+      ],
+      "runsCount": 1,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": []
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": "pyproject.toml",
+      "id": "pyproject.toml#blindpanel-build-cosmos3",
+      "kind": "command",
+      "landings": [],
+      "name": "blindpanel-build-cosmos3",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "blindpanel",
+          "depth": 0,
+          "files": 2
+        }
+      ],
+      "runs": [
+        "blindpanel/cosmos3_study.py"
+      ],
+      "runsCount": 1,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": []
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": "pyproject.toml",
+      "id": "pyproject.toml#blindpanel-composition-divergence",
+      "kind": "command",
+      "landings": [],
+      "name": "blindpanel-composition-divergence",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "blindpanel",
+          "depth": 0,
+          "files": 1
+        }
+      ],
+      "runs": [
+        "blindpanel/composition_divergence.py"
+      ],
+      "runsCount": 1,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": []
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": "pyproject.toml",
+      "id": "pyproject.toml#blindpanel-leak-guard",
+      "kind": "command",
+      "landings": [
+        "docs/screenshots/block1-mock-clips-*-*x*.png",
+        "docs/screenshots/block2-card-mock-clips-*x*.png",
+        "docs/screenshots/mock_manifest.json"
+      ],
+      "name": "blindpanel-leak-guard",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "blindpanel",
+          "depth": 0,
+          "files": 2
+        }
+      ],
+      "runs": [
+        "blindpanel/leak_guard.py"
+      ],
+      "runsCount": 1,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": []
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": "pyproject.toml",
+      "id": "pyproject.toml#blindpanel-unblind",
+      "kind": "command",
+      "landings": [],
+      "name": "blindpanel-unblind",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "blindpanel",
+          "depth": 0,
+          "files": 1
+        }
+      ],
+      "runs": [
+        "blindpanel/unblind.py"
+      ],
+      "runsCount": 1,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": []
+    }
+  ],
+  "duplicates": [],
+  "duplicatesLead": null,
+  "duplicatesNote": [],
+  "edges": [],
+  "engine": "1.28.0",
+  "generated": [
+    {
+      "place": "docs/screenshots/block1-mock-clips-*-*x*.png",
+      "writers": [
+        "blindpanel/mock_clips.py"
+      ]
+    },
+    {
+      "place": "docs/screenshots/block2-card-mock-clips-*x*.png",
+      "writers": [
+        "blindpanel/mock_clips.py"
+      ]
+    },
+    {
+      "place": "docs/screenshots/mock_manifest.json",
+      "writers": [
+        "blindpanel/mock_clips.py"
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-05T18:31:03.664Z",
+  "limits": [
+    "8 writes and 5 reads use paths built at run time and are not named here.",
+    "6 writes and 18 reads go to a path their caller passes, not to this repository.",
+    "3 writes go to the directory the command is run in or a path their caller passes, not to this repository.",
+    "1 write and 2 reads go to the directory the command is run in (configs/ and docs), not to this repository.",
+    "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 20 source files reach 10 revisions."
+  ],
+  "mainDoor": ".github/workflows/ci.yml",
+  "partLabels": {
+    ".github": ".github",
+    "blindpanel": "blindpanel",
+    "configs": "configs",
+    "docs": "docs",
+    "root": "the repository root",
+    "scripts": "scripts",
+    "tests": "tests"
+  },
+  "parts": 7,
+  "readers": [
+    {
+      "readers": [
+        "scripts/capture_mock_screenshots.py"
+      ],
+      "target": "docs/screenshots/"
+    }
+  ],
+  "repo": "mcp-tool-shop-org/blindpanel",
+  "sequences": [],
+  "startDoor": ".github/workflows/ci.yml",
+  "startHere": [
+    ".github/workflows/ci.yml",
+    "blindpanel/leak_guard.py",
+    "blindpanel/mock_clips.py",
+    "docs/screenshots/block1-mock-clips-*-*x*.png",
+    "scripts/capture_mock_screenshots.py"
+  ],
+  "summary": null,
+  "summaryFrom": null,
+  "testFiles": 5,
+  "testedBy": {
+    "blindpanel": 5,
+    "scripts": 0
+  },
+  "testedCodeParts": 2,
+  "unnamedWrites": 8,
+  "unread": [
+    {
+      "place": "docs/screenshots/block1-mock-clips-*-*x*.png",
+      "writers": [
+        "blindpanel/mock_clips.py"
+      ]
+    },
+    {
+      "place": "docs/screenshots/block2-card-mock-clips-*x*.png",
+      "writers": [
+        "blindpanel/mock_clips.py"
+      ]
+    },
+    {
+      "place": "docs/screenshots/mock_manifest.json",
+      "writers": [
+        "blindpanel/mock_clips.py"
+      ]
+    }
+  ],
+  "unreadFiles": 0,
+  "unreadNote": [],
+  "untested": [
+    {
+      "part": "scripts",
+      "partLabel": "scripts",
+      "testedBy": 0
+    }
+  ],
+  "untestedNote": [],
+  "written": 3
+}

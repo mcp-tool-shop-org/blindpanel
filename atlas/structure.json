@@ -1,0 +1,2337 @@
+{
+  "boundaries": [
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "37024fe37a5d0a7857df872d6596800b8752b30b7227d90256f06844f75635f7",
+          "path": ".github/workflows/ci.yml"
+        }
+      ],
+      "globs": [
+        ".github/**"
+      ],
+      "importConfidence": "full",
+      "name": ".github",
+      "origin": "authored",
+      "role": "config",
+      "testedBy": 0,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 5,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 8,
+      "entryPoints": [
+        "blindpanel/composition_divergence.py",
+        "blindpanel/cosmos3_study.py",
+        "blindpanel/leak_guard.py",
+        "blindpanel/server.py",
+        "blindpanel/unblind.py"
+      ],
+      "externals": 0,
+      "files": [
+        {
+          "constantOnly": true,
+          "hash": "5a47c470c8a89b6eaf3b4a9146e862d500016283533c1d12f82a2eaa83b043ba",
+          "path": "blindpanel/__init__.py"
+        },
+        {
+          "hash": "de950ee3f612221b088cf618e6b4df83da3e0df83c5f55b772bd90d2d085fbe7",
+          "importsFiles": [
+            "blindpanel/server.py"
+          ],
+          "path": "blindpanel/__main__.py"
+        },
+        {
+          "entry": "main",
+          "entryRule": 0,
+          "exports": [
+            "allocate_sealed_output_paths",
+            "assert_path_outside_repo",
+            "build_arg_parser",
+            "check_informativeness",
+            "compute_cls_distance",
+            "compute_composition_divergence",
+            "compute_file_sha256",
+            "compute_patch_distance",
+            "compute_robust_null_stats",
+            "decode_clip_frames",
+            "enforce_cpu_only",
+            "evaluate_cell_flag_and_borderline",
+            "generate_synthetic_divergence_fixture",
+            "load_noise_floor",
+            "main",
+            "parse_clip_name",
+            "parse_fetch_list",
+            "parse_sha256sums",
+            "preprocess_frame_rgb",
+            "run_composition_divergence_job",
+            "type7_percentile",
+            "type7_percentile_rank",
+            "validate_divergence_output_schema",
+            "validate_revision_pin",
+            "verify_and_resolve_super_clips",
+            "write_json_exclusive"
+          ],
+          "failurePaths": [
+            {
+              "in": "_try_import_torch",
+              "kind": "except",
+              "line": 163
+            },
+            {
+              "in": "validate_revision_pin",
+              "kind": "raise",
+              "line": 171
+            },
+            {
+              "in": "validate_revision_pin",
+              "kind": "raise",
+              "line": 175
+            },
+            {
+              "in": "enforce_cpu_only",
+              "kind": "raise",
+              "line": 188
+            },
+            {
+              "in": "enforce_cpu_only",
+              "kind": "raise",
+              "line": 192
+            },
+            {
+              "in": "enforce_cpu_only",
+              "kind": "raise",
+              "line": 209
+            },
+            {
+              "in": "enforce_cpu_only",
+              "kind": "raise",
+              "line": 214
+            },
+            {
+              "in": "parse_sha256sums",
+              "kind": "raise",
+              "line": 283
+            },
+            {
+              "in": "parse_sha256sums",
+              "kind": "raise",
+              "line": 290
+            },
+            {
+              "in": "parse_sha256sums",
+              "kind": "raise",
+              "line": 296
+            },
+            {
+              "in": "verify_and_resolve_super_clips",
+              "kind": "raise",
+              "line": 349
+            },
+            {
+              "in": "verify_and_resolve_super_clips",
+              "kind": "raise",
+              "line": 351
+            },
+            {
+              "in": "verify_and_resolve_super_clips",
+              "kind": "raise",
+              "line": 370
+            },
+            {
+              "in": "verify_and_resolve_super_clips",
+              "kind": "raise",
+              "line": 381
+            },
+            {
+              "in": "verify_and_resolve_super_clips",
+              "kind": "raise",
+              "line": 390
+            },
+            {
+              "in": "verify_and_resolve_super_clips",
+              "kind": "raise",
+              "line": 399
+            },
+            {
+              "in": "verify_and_resolve_super_clips",
+              "kind": "raise",
+              "line": 414
+            },
+            {
+              "in": "decode_clip_frames",
+              "kind": "raise",
+              "line": 430
+            },
+            {
+              "in": "decode_clip_frames",
+              "kind": "raise",
+              "line": 449
+            },
+            {
+              "in": "decode_clip_frames",
+              "kind": "raise",
+              "line": 453
+            },
+            {
+              "in": "decode_clip_frames",
+              "kind": "raise",
+              "line": 471
+            },
+            {
+              "in": "decode_clip_frames",
+              "kind": "raise",
+              "line": 476
+            },
+            {
+              "in": "decode_clip_frames",
+              "kind": "except",
+              "line": 480
+            },
+            {
+              "in": "decode_clip_frames",
+              "kind": "raise",
+              "line": 485
+            },
+            {
+              "in": "decode_clip_frames",
+              "kind": "raise",
+              "line": 505
+            },
+            {
+              "in": "decode_clip_frames",
+              "kind": "raise",
+              "line": 511
+            },
+            {
+              "in": "preprocess_frame_rgb",
+              "kind": "raise",
+              "line": 528
+            },
+            {
+              "in": "preprocess_frame_rgb",
+              "kind": "raise",
+              "line": 531
+            },
+            {
+              "in": "preprocess_frame_rgb",
+              "kind": "raise",
+              "line": 542
+            },
+            {
+              "in": "__init__",
+              "kind": "raise",
+              "line": 571
+            },
+            {
+              "in": "__init__",
+              "kind": "raise",
+              "line": 591
+            },
+            {
+              "in": "encode_preprocessed",
+              "kind": "raise",
+              "line": 600
+            },
+            {
+              "in": "encode_preprocessed",
+              "kind": "raise",
+              "line": 606
+            },
+            {
+              "in": "encode_preprocessed",
+              "kind": "raise",
+              "line": 613
+            },
+            {
+              "in": "encode_preprocessed",
+              "kind": "raise",
+              "line": 617
+            },
+            {
+              "in": "encode_preprocessed",
+              "kind": "raise",
+              "line": 652
+            },
+            {
+              "in": "compute_patch_distance",
+              "kind": "raise",
+              "line": 683
+            },
+            {
+              "in": "compute_patch_distance",
+              "kind": "raise",
+              "line": 693
+            },
+            {
+              "in": "compute_cls_distance",
+              "kind": "raise",
+              "line": 708
+            },
+            {
+              "in": "compute_cls_distance",
+              "kind": "raise",
+              "line": 716
+            },
+            {
+              "in": "type7_percentile",
+              "kind": "raise",
+              "line": 724
+            },
+            {
+              "in": "type7_percentile_rank",
+              "kind": "raise",
+              "line": 738
+            },
+            {
+              "in": "compute_robust_null_stats",
+              "kind": "raise",
+              "line": 775
+            },
+            {
+              "in": "load_noise_floor",
+              "kind": "raise",
+              "line": 830
+            },
+            {
+              "in": "load_noise_floor",
+              "kind": "raise",
+              "line": 837
+            },
+            {
+              "in": "assert_path_outside_repo",
+              "kind": "raise",
+              "line": 853
+            },
+            {
+              "in": "validate_divergence_output_schema",
+              "kind": "raise",
+              "line": 863
+            },
+            {
+              "in": "_walk",
+              "kind": "raise",
+              "line": 888
+            },
+            {
+              "in": "_walk",
+              "kind": "raise",
+              "line": 892
+            },
+            {
+              "in": "validate_divergence_output_schema",
+              "kind": "raise",
+              "line": 900
+            },
+            {
+              "in": "compute_composition_divergence",
+              "kind": "raise",
+              "line": 995
+            },
+            {
+              "in": "write_json_exclusive",
+              "kind": "raise",
+              "line": 1158
+            },
+            {
+              "in": "write_json_exclusive",
+              "kind": "except",
+              "line": 1163
+            },
+            {
+              "in": "write_json_exclusive",
+              "kind": "raise",
+              "line": 1164
+            },
+            {
+              "in": "allocate_sealed_output_paths",
+              "kind": "raise",
+              "line": 1185
+            },
+            {
+              "in": "_encode_synthetic_rgb_clip",
+              "kind": "raise",
+              "line": 1302
+            }
+          ],
+          "hash": "b5abfefe948409d4878c8ee2ce61a243a06168e6be3fce51fce8f2ff5c7a10cc",
+          "path": "blindpanel/composition_divergence.py",
+          "sequences": [
+            {
+              "calls": [
+                {
+                  "line": 261,
+                  "name": "splitlines",
+                  "target": null
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "parse_fetch_list"
+            },
+            {
+              "calls": [
+                {
+                  "line": 277,
+                  "name": "splitlines",
+                  "target": null
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "parse_sha256sums"
+            },
+            {
+              "calls": [
+                {
+                  "line": 277,
+                  "name": "splitlines",
+                  "target": null,
+                  "via": "parse_sha256sums"
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "verify_and_resolve_super_clips"
+            },
+            {
+              "calls": [
+                {
+                  "line": 277,
+                  "name": "splitlines",
+                  "target": null,
+                  "via": "parse_sha256sums"
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "compute_composition_divergence"
+            },
+            {
+              "calls": [
+                {
+                  "line": 1157,
+                  "name": "exists",
+                  "target": null
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "write_json_exclusive"
+            },
+            {
+              "calls": [
+                {
+                  "line": 277,
+                  "name": "splitlines",
+                  "target": null,
+                  "via": "parse_sha256sums"
+                },
+                {
+                  "line": 1157,
+                  "name": "exists",
+                  "target": null,
+                  "via": "write_json_exclusive"
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "run_composition_divergence_job"
+            },
+            {
+              "calls": [
+                {
+                  "line": 1329,
+                  "name": "tobytes",
+                  "target": null
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "_encode_synthetic_rgb_clip"
+            },
+            {
+              "calls": [
+                {
+                  "line": 1329,
+                  "name": "tobytes",
+                  "target": null,
+                  "via": "_encode_synthetic_rgb_clip"
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "generate_synthetic_divergence_fixture"
+            },
+            {
+              "calls": [
+                {
+                  "line": 277,
+                  "name": "splitlines",
+                  "target": null,
+                  "via": "parse_sha256sums"
+                },
+                {
+                  "line": 1157,
+                  "name": "exists",
+                  "target": null,
+                  "via": "write_json_exclusive"
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": true,
+              "isDefaultExport": false,
+              "name": "main"
+            }
+          ]
+        },
+        {
+          "entry": "main",
+          "entryRule": 0,
+          "exports": [
+            "build_public_study_design_config",
+            "discover_clips_in_dir",
+            "main"
+          ],
+          "failurePaths": [
+            {
+              "in": "discover_clips_in_dir",
+              "kind": "raise",
+              "line": 340
+            },
+            {
+              "in": "discover_clips_in_dir",
+              "kind": "raise",
+              "line": 357
+            }
+          ],
+          "hash": "20eee95c025214be8432effbc141b355353a46d14e3330f1d04fc676a0fcf510",
+          "importsFiles": [
+            "blindpanel/schema.py"
+          ],
+          "path": "blindpanel/cosmos3_study.py",
+          "sequences": [
+            {
+              "calls": [
+                {
+                  "line": 290,
+                  "name": "AMENDMENT_A_Q2_OPTIONS",
+                  "passed": true,
+                  "target": {
+                    "file": "blindpanel/schema.py"
+                  }
+                },
+                {
+                  "line": 324,
+                  "name": "validate_and_normalize_config",
+                  "target": {
+                    "file": "blindpanel/schema.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "build_public_study_design_config"
+            },
+            {
+              "calls": [
+                {
+                  "line": 290,
+                  "name": "AMENDMENT_A_Q2_OPTIONS",
+                  "passed": true,
+                  "target": {
+                    "file": "blindpanel/schema.py"
+                  },
+                  "via": "build_public_study_design_config"
+                },
+                {
+                  "line": 324,
+                  "name": "validate_and_normalize_config",
+                  "target": {
+                    "file": "blindpanel/schema.py"
+                  },
+                  "via": "build_public_study_design_config"
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": true,
+              "isDefaultExport": false,
+              "name": "main"
+            }
+          ]
+        },
+        {
+          "entry": "main",
+          "entryRule": 0,
+          "exports": [
+            "list_tracked_files",
+            "main",
+            "scan_repository",
+            "scan_text_content_for_leaks",
+            "validate_docs_image"
+          ],
+          "failurePaths": [
+            {
+              "in": "list_tracked_files",
+              "kind": "except",
+              "line": 102
+            },
+            {
+              "in": "validate_docs_image",
+              "kind": "except",
+              "line": 209
+            },
+            {
+              "in": "scan_repository",
+              "kind": "except",
+              "line": 234
+            }
+          ],
+          "hash": "db8d91627d4b4d388af27f92ed1df1b13e12a64d05c803448c2db5047fd43dd6",
+          "importsFiles": [
+            "blindpanel/mock_clips.py"
+          ],
+          "path": "blindpanel/leak_guard.py",
+          "sequences": [
+            {
+              "calls": [
+                {
+                  "line": 185,
+                  "name": "read_png_mock_marker",
+                  "target": {
+                    "file": "blindpanel/mock_clips.py"
+                  }
+                },
+                {
+                  "line": 203,
+                  "name": "read_bytes",
+                  "target": null
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "validate_docs_image"
+            },
+            {
+              "calls": [
+                {
+                  "line": 185,
+                  "name": "read_png_mock_marker",
+                  "target": {
+                    "file": "blindpanel/mock_clips.py"
+                  },
+                  "via": "validate_docs_image"
+                },
+                {
+                  "line": 203,
+                  "name": "read_bytes",
+                  "target": null,
+                  "via": "validate_docs_image"
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "scan_repository"
+            },
+            {
+              "calls": [
+                {
+                  "line": 185,
+                  "name": "read_png_mock_marker",
+                  "target": {
+                    "file": "blindpanel/mock_clips.py"
+                  },
+                  "via": "validate_docs_image"
+                },
+                {
+                  "line": 203,
+                  "name": "read_bytes",
+                  "target": null,
+                  "via": "validate_docs_image"
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": true,
+              "isDefaultExport": false,
+              "name": "main"
+            }
+          ]
+        },
+        {
+          "exports": [
+            "generate_mock_mp4_clip",
+            "generate_mock_study_clips",
+            "read_png_mock_marker",
+            "stamp_png_with_mock_marker",
+            "write_mock_screenshots_manifest"
+          ],
+          "failurePaths": [
+            {
+              "in": "stamp_png_with_mock_marker",
+              "kind": "raise",
+              "line": 127
+            }
+          ],
+          "hash": "457b56262bd4fe79f30f8527d0a459a294f351f205b3529275afa97c74cff939",
+          "path": "blindpanel/mock_clips.py"
+        },
+        {
+          "exports": [
+            "all_permutations_of_arms",
+            "generate_session_slot_orders",
+            "letters_for_count",
+            "validate_and_normalize_config",
+            "validate_question2_spec",
+            "verify_bws3_counterbalancing",
+            "verify_no_adjacent_prompts"
+          ],
+          "failurePaths": [
+            {
+              "in": "letters_for_count",
+              "kind": "raise",
+              "line": 42
+            },
+            {
+              "in": "validate_question2_spec",
+              "kind": "raise",
+              "line": 52
+            },
+            {
+              "in": "validate_question2_spec",
+              "kind": "raise",
+              "line": 55
+            },
+            {
+              "in": "validate_question2_spec",
+              "kind": "raise",
+              "line": 58
+            },
+            {
+              "in": "validate_question2_spec",
+              "kind": "raise",
+              "line": 63
+            },
+            {
+              "in": "validate_question2_spec",
+              "kind": "raise",
+              "line": 67
+            },
+            {
+              "in": "validate_question2_spec",
+              "kind": "raise",
+              "line": 69
+            },
+            {
+              "in": "validate_and_normalize_config",
+              "kind": "raise",
+              "line": 98
+            },
+            {
+              "in": "validate_and_normalize_config",
+              "kind": "raise",
+              "line": 103
+            },
+            {
+              "in": "validate_and_normalize_config",
+              "kind": "raise",
+              "line": 107
+            },
+            {
+              "in": "validate_and_normalize_config",
+              "kind": "raise",
+              "line": 113
+            },
+            {
+              "in": "validate_and_normalize_config",
+              "kind": "raise",
+              "line": 142
+            },
+            {
+              "in": "validate_and_normalize_config",
+              "kind": "raise",
+              "line": 163
+            },
+            {
+              "in": "validate_and_normalize_config",
+              "kind": "raise",
+              "line": 172
+            },
+            {
+              "in": "validate_and_normalize_config",
+              "kind": "raise",
+              "line": 175
+            },
+            {
+              "in": "validate_and_normalize_config",
+              "kind": "raise",
+              "line": 177
+            },
+            {
+              "in": "validate_and_normalize_config",
+              "kind": "raise",
+              "line": 182
+            },
+            {
+              "in": "validate_and_normalize_config",
+              "kind": "raise",
+              "line": 191
+            },
+            {
+              "in": "validate_and_normalize_config",
+              "kind": "raise",
+              "line": 194
+            },
+            {
+              "in": "validate_and_normalize_config",
+              "kind": "raise",
+              "line": 198
+            },
+            {
+              "in": "validate_and_normalize_config",
+              "kind": "raise",
+              "line": 200
+            },
+            {
+              "in": "validate_and_normalize_config",
+              "kind": "raise",
+              "line": 202
+            },
+            {
+              "in": "validate_and_normalize_config",
+              "kind": "raise",
+              "line": 218
+            },
+            {
+              "in": "validate_and_normalize_config",
+              "kind": "raise",
+              "line": 222
+            },
+            {
+              "in": "validate_and_normalize_config",
+              "kind": "raise",
+              "line": 227
+            },
+            {
+              "in": "validate_and_normalize_config",
+              "kind": "raise",
+              "line": 232
+            },
+            {
+              "in": "validate_and_normalize_config",
+              "kind": "raise",
+              "line": 240
+            },
+            {
+              "in": "validate_and_normalize_config",
+              "kind": "raise",
+              "line": 244
+            },
+            {
+              "in": "validate_and_normalize_config",
+              "kind": "raise",
+              "line": 251
+            },
+            {
+              "in": "validate_and_normalize_config",
+              "kind": "raise",
+              "line": 281
+            },
+            {
+              "in": "validate_and_normalize_config",
+              "kind": "raise",
+              "line": 359
+            },
+            {
+              "in": "verify_no_adjacent_prompts",
+              "kind": "raise",
+              "line": 523
+            },
+            {
+              "in": "verify_bws3_counterbalancing",
+              "kind": "raise",
+              "line": 546
+            },
+            {
+              "in": "verify_bws3_counterbalancing",
+              "kind": "raise",
+              "line": 562
+            },
+            {
+              "in": "verify_bws3_counterbalancing",
+              "kind": "raise",
+              "line": 565
+            },
+            {
+              "in": "verify_bws3_counterbalancing",
+              "kind": "raise",
+              "line": 575
+            },
+            {
+              "in": "verify_bws3_counterbalancing",
+              "kind": "raise",
+              "line": 579
+            },
+            {
+              "in": "verify_bws3_counterbalancing",
+              "kind": "raise",
+              "line": 585
+            },
+            {
+              "in": "verify_bws3_counterbalancing",
+              "kind": "raise",
+              "line": 589
+            },
+            {
+              "in": "verify_bws3_counterbalancing",
+              "kind": "raise",
+              "line": 596
+            },
+            {
+              "in": "verify_bws3_counterbalancing",
+              "kind": "raise",
+              "line": 600
+            },
+            {
+              "in": "verify_bws3_counterbalancing",
+              "kind": "raise",
+              "line": 605
+            }
+          ],
+          "hash": "d4fa112eb317a25a4dea9d7b0ab33e0df9ce09de86b279a0f865954b8fc875c6",
+          "path": "blindpanel/schema.py"
+        },
+        {
+          "entry": "main",
+          "entryRule": 0,
+          "exports": [
+            "create_http_server",
+            "create_operator_http_server",
+            "main",
+            "probe_clip_shape",
+            "sha256_file"
+          ],
+          "failurePaths": [
+            {
+              "in": "probe_clip_shape",
+              "kind": "raise",
+              "line": 153
+            },
+            {
+              "in": "_load_arm_map_at_session_start",
+              "kind": "raise",
+              "line": 186
+            },
+            {
+              "in": "_load_arm_map_at_session_start",
+              "kind": "raise",
+              "line": 190
+            },
+            {
+              "in": "_load_arm_map_at_session_start",
+              "kind": "raise",
+              "line": 196
+            },
+            {
+              "in": "_hydrate_item_clips",
+              "kind": "raise",
+              "line": 296
+            },
+            {
+              "in": "_hydrate_item_clips",
+              "kind": "except",
+              "line": 309
+            },
+            {
+              "in": "_hydrate_item_clips",
+              "kind": "raise",
+              "line": 310
+            },
+            {
+              "in": "_verify_all_clips_against_sealed_manifest",
+              "kind": "raise",
+              "line": 481
+            },
+            {
+              "in": "_verify_all_clips_against_sealed_manifest",
+              "kind": "raise",
+              "line": 493
+            },
+            {
+              "in": "_verify_all_clips_against_sealed_manifest",
+              "kind": "raise",
+              "line": 496
+            },
+            {
+              "in": "_verify_all_clips_against_sealed_manifest",
+              "kind": "raise",
+              "line": 503
+            },
+            {
+              "in": "_verify_all_clips_against_sealed_manifest",
+              "kind": "raise",
+              "line": 515
+            },
+            {
+              "in": "_verify_all_clips_against_sealed_manifest",
+              "kind": "raise",
+              "line": 523
+            },
+            {
+              "in": "record_preflight_override",
+              "kind": "raise",
+              "line": 685
+            },
+            {
+              "in": "start_session",
+              "kind": "raise",
+              "line": 880
+            },
+            {
+              "in": "submit_rating",
+              "kind": "raise",
+              "line": 912
+            },
+            {
+              "in": "submit_rating",
+              "kind": "raise",
+              "line": 916
+            },
+            {
+              "in": "submit_rating",
+              "kind": "raise",
+              "line": 927
+            },
+            {
+              "in": "submit_rating",
+              "kind": "raise",
+              "line": 932
+            },
+            {
+              "in": "submit_rating",
+              "kind": "raise",
+              "line": 944
+            },
+            {
+              "in": "submit_rating",
+              "kind": "raise",
+              "line": 946
+            },
+            {
+              "in": "submit_rating",
+              "kind": "raise",
+              "line": 974
+            },
+            {
+              "in": "submit_rating",
+              "kind": "raise",
+              "line": 976
+            },
+            {
+              "in": "submit_rating",
+              "kind": "raise",
+              "line": 997
+            },
+            {
+              "in": "submit_rating",
+              "kind": "raise",
+              "line": 1029
+            },
+            {
+              "in": "submit_rating",
+              "kind": "raise",
+              "line": 1055
+            },
+            {
+              "in": "submit_rating",
+              "kind": "raise",
+              "line": 1058
+            },
+            {
+              "in": "submit_rating",
+              "kind": "raise",
+              "line": 1063
+            },
+            {
+              "in": "submit_rating",
+              "kind": "raise",
+              "line": 1066
+            },
+            {
+              "in": "submit_rating",
+              "kind": "raise",
+              "line": 1091
+            },
+            {
+              "in": "_send_file",
+              "kind": "raise",
+              "line": 1265
+            },
+            {
+              "in": "_send_file",
+              "kind": "except",
+              "line": 1277
+            },
+            {
+              "in": "do_POST",
+              "kind": "except",
+              "line": 1369
+            },
+            {
+              "in": "do_POST",
+              "kind": "except",
+              "line": 1409
+            },
+            {
+              "in": "do_POST",
+              "kind": "except",
+              "line": 1480
+            },
+            {
+              "in": "do_POST",
+              "kind": "except",
+              "line": 1490
+            },
+            {
+              "in": "main",
+              "kind": "except",
+              "line": 1595
+            },
+            {
+              "in": "main",
+              "kind": "except",
+              "line": 1625
+            }
+          ],
+          "hash": "bca613304fa06c0813b15848535dccfa304659c912abf97ed9bd9343d1bdd6f9",
+          "importsFiles": [
+            "blindpanel/cosmos3_study.py",
+            "blindpanel/schema.py",
+            "blindpanel/unblind.py"
+          ],
+          "path": "blindpanel/server.py",
+          "sequences": []
+        },
+        {
+          "failurePaths": [
+            {
+              "in": "apiGet",
+              "kind": "throw",
+              "line": 108
+            },
+            {
+              "in": "apiPost",
+              "kind": "throw",
+              "line": 121
+            },
+            {
+              "in": "restore",
+              "kind": "catch",
+              "line": 1088
+            },
+            {
+              "in": "syncFollowersToLead",
+              "kind": "catch",
+              "line": 1122
+            },
+            {
+              "in": "updateScrubberAndUnlock",
+              "kind": "catch",
+              "line": 1148
+            },
+            {
+              "in": "setupSynchronizedVideos",
+              "kind": "catch",
+              "line": 1162
+            },
+            {
+              "in": "setupSynchronizedVideos",
+              "kind": "catch",
+              "line": 1197
+            },
+            {
+              "in": "setupSynchronizedVideos",
+              "kind": "catch",
+              "line": 1228
+            },
+            {
+              "in": "stepFrames",
+              "kind": "catch",
+              "line": 1242
+            },
+            {
+              "in": "setupSynchronizedVideos",
+              "kind": "catch",
+              "line": 1263
+            },
+            {
+              "in": "submitCurrentItem",
+              "kind": "catch",
+              "line": 1298
+            }
+          ],
+          "hash": "b53bb991fa682fe4133e767dc6e8401676b2cffce1272668651f926e251f5726",
+          "path": "blindpanel/static/app.js"
+        },
+        {
+          "hash": "55b2b3bd058e1eccd0fad39ea8d6cb0c632c5f83a6e2f2a02d07d39c1e183c17",
+          "path": "blindpanel/static/index.html"
+        },
+        {
+          "hash": "93ee38858fa38a6c1057c30d8d19be0473c0fc29e657453dbf9c1332045e9283",
+          "path": "blindpanel/static/styles.css"
+        },
+        {
+          "entry": "main",
+          "entryRule": 0,
+          "exports": [
+            "canonical_map_hash",
+            "canonical_sealed_manifest_sha256",
+            "load_jsonl_safe",
+            "main",
+            "reconstruct_session_answers",
+            "unblind_session",
+            "validate_sealed_manifest_integrity"
+          ],
+          "failurePaths": [
+            {
+              "in": "validate_sealed_manifest_integrity",
+              "kind": "raise",
+              "line": 60
+            },
+            {
+              "in": "validate_sealed_manifest_integrity",
+              "kind": "raise",
+              "line": 64
+            },
+            {
+              "in": "validate_sealed_manifest_integrity",
+              "kind": "raise",
+              "line": 67
+            },
+            {
+              "in": "validate_sealed_manifest_integrity",
+              "kind": "raise",
+              "line": 74
+            },
+            {
+              "in": "load_jsonl_safe",
+              "kind": "except",
+              "line": 97
+            },
+            {
+              "in": "load_jsonl_safe",
+              "kind": "raise",
+              "line": 101
+            },
+            {
+              "in": "unblind_session",
+              "kind": "raise",
+              "line": 249
+            }
+          ],
+          "hash": "174ec2c435846a91955f685c5736718b5e5b5ea6df020079ad2fb56df4b148d7",
+          "path": "blindpanel/unblind.py",
+          "sequences": []
+        }
+      ],
+      "globs": [
+        "blindpanel/**"
+      ],
+      "importConfidence": "full",
+      "name": "blindpanel",
+      "origin": "authored",
+      "outsidePlaces": [
+        {
+          "reads": 18,
+          "where": [
+            "caller"
+          ],
+          "writes": 6
+        },
+        {
+          "reads": 0,
+          "where": [
+            "caller",
+            "cwd"
+          ],
+          "writes": 1
+        },
+        {
+          "reads": 0,
+          "where": [
+            "caller",
+            "cwd:configs/"
+          ],
+          "writes": 1
+        },
+        {
+          "reads": 0,
+          "where": [
+            "caller",
+            "cwd:unblinded_results.json"
+          ],
+          "writes": 1
+        },
+        {
+          "reads": 1,
+          "where": [
+            "cwd:configs/"
+          ],
+          "writes": 1
+        },
+        {
+          "reads": 1,
+          "where": [
+            "cwd:docs"
+          ],
+          "writes": 0
+        }
+      ],
+      "outsideReads": 20,
+      "outsideWrites": 10,
+      "role": "code",
+      "testRunners": [
+        "pytest"
+      ],
+      "testedBy": 5,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "35bc443adcd02592f0749cfbb3ef0f6bcff9c7970b8b59a9a24159deec8f73ce",
+          "path": "configs/cosmos3_amendment_a.json"
+        }
+      ],
+      "globs": [
+        "configs/**"
+      ],
+      "importConfidence": "full",
+      "name": "configs",
+      "origin": "authored",
+      "role": "config",
+      "testedBy": 0,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "da2362baa173b980e15f69866d199ba7bdf873de0023aebca1de53c8e30ec95d",
+          "path": "docs/screenshots/block1-mock-clips-3up-1024x768.png"
+        },
+        {
+          "hash": "19a32ad6cf8fa872cf4eb5d8e3ce6074d5411cb0f2544a4c20ea714bb5d35ee8",
+          "path": "docs/screenshots/block1-mock-clips-3up-1440x900.png"
+        },
+        {
+          "hash": "5c5cd2895634b7108e08577593afcf01d9e520539fb5ca5e84d84e2c243b8ea5",
+          "path": "docs/screenshots/block1-mock-clips-3up-3440x1440.png"
+        },
+        {
+          "hash": "0b1a6468c88016bc77caa6ebd8d80eadb5549da9fd4828f05301513312dc4bbb",
+          "path": "docs/screenshots/block1-mock-clips-flip-1024x768.png"
+        },
+        {
+          "hash": "cc7545c0a1356ae4fd5d98e9abc0cdbe81b5a3fbdaebe14323d27563b5d92fcf",
+          "path": "docs/screenshots/block1-mock-clips-flip-1440x900.png"
+        },
+        {
+          "hash": "5668dfcfdc6b95bc3e11bd5d57660ddcbb8a2e02ef3eef09d37d951c8989ca92",
+          "path": "docs/screenshots/block1-mock-clips-flip-3440x1440.png"
+        },
+        {
+          "hash": "7f28cb79f97ec00eb60a74f199ef88e5816069ae593115abbc3eba3e1e7ad8b4",
+          "path": "docs/screenshots/block2-card-mock-clips-1440x900.png"
+        },
+        {
+          "hash": "d6acbb3acadaf75d4f78d0e23e4666c22b671ec2811e264df7cd303379395340",
+          "path": "docs/screenshots/block2-card-mock-clips-3440x1440.png"
+        },
+        {
+          "hash": "3f6d93995ce822393396ac3f4d29826fc5b2ec524e7296faa88f1103cf553aef",
+          "path": "docs/screenshots/mock_manifest.json"
+        }
+      ],
+      "globs": [
+        "docs/**"
+      ],
+      "importConfidence": "full",
+      "name": "docs",
+      "origin": "mixed",
+      "role": "data",
+      "testedBy": 0,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "20e1ff40ecb09134230c9f69df4c0e054e4cb53c469cbb95401a7759af06c02a",
+          "path": ".gitignore"
+        },
+        {
+          "hash": "25acadb4aa6fe31902467b625c66073fc79939eec9ba8ca24b7b752ec66f0d03",
+          "path": "CHANGELOG.md"
+        },
+        {
+          "hash": "367e5141e4f5884e5791c4021f33a9faa958840a5decf44e1b273a87aad1c459",
+          "path": "LICENSE"
+        },
+        {
+          "hash": "0d84eef3b960e75aa2cd291a86f612f3a2f108e56f4c3c5947cc66c64da5387e",
+          "path": "README.md"
+        },
+        {
+          "hash": "4eaface07cf2cffc6f43a6ac22466466a4f4987dffce0152c045eece838b7365",
+          "path": "SECURITY.md"
+        },
+        {
+          "hash": "2e3deaca4c2d9c51305dbe8d26ca7b29cd4478cf90e9b73ef9ae49c97ff3d888",
+          "path": "codecov.yml"
+        },
+        {
+          "hash": "9ffe82f3ede750e0c02138528828e6807c7c0155bced59297cecaba9926d96e4",
+          "path": "pyproject.toml"
+        }
+      ],
+      "globs": [
+        "*"
+      ],
+      "importConfidence": "full",
+      "name": "root",
+      "origin": "authored",
+      "role": "config",
+      "testedBy": 0,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "exports": [
+            "main"
+          ],
+          "failurePaths": [
+            {
+              "kind": "raise",
+              "line": 161
+            }
+          ],
+          "hash": "9695dcc127b1233fceece7fed88246121eeb8ae92b0caf5f8497b2e93051647e",
+          "importsFiles": [
+            "blindpanel/cosmos3_study.py",
+            "blindpanel/mock_clips.py",
+            "blindpanel/server.py"
+          ],
+          "path": "scripts/capture_mock_screenshots.py"
+        },
+        {
+          "hash": "4d32583adf2df114a1285eec700c72011068d6cea556936b55247a1bddc5d314",
+          "path": "scripts/verify.sh"
+        }
+      ],
+      "globs": [
+        "scripts/**"
+      ],
+      "importConfidence": "full",
+      "name": "scripts",
+      "origin": "authored",
+      "role": "code",
+      "testedBy": 0,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "exports": [
+            "synthetic_fixture_env",
+            "test_clip_name_parser_and_hash_list_formats",
+            "test_cpu_only_and_thread_cap",
+            "test_ffmpeg_encode_and_decode_roundtrip_if_available",
+            "test_flag_and_borderline_each_branch",
+            "test_frame_preprocessing_geometry",
+            "test_hash_mismatch_refusal_before_decoding",
+            "test_informativeness_rule_both_outcomes",
+            "test_leak_guard_catches_real_clip_names_seeds_and_sealed_files",
+            "test_mad_scaling_and_robust_null_cutoff",
+            "test_no_overwrite_of_existing_output_and_rerun_creates_new_dated_file",
+            "test_optional_real_dinov2_end_to_end",
+            "test_patch_and_cls_distance_formulas_on_known_vectors",
+            "test_refusal_of_output_path_inside_repo_and_cli_writes_nothing_to_repo",
+            "test_regeneration_noise_floor_and_dinov2_encoder_unit_offline",
+            "test_revision_pin_validation",
+            "test_synthetic_fixture_end_to_end_flags_only_shifted_cell_and_validates_schema",
+            "test_type7_percentile_and_rank_conventions"
+          ],
+          "hash": "0f99592aaf28d4168c07604e4639383feca8d6aa5f48ed21f032898c0f0b87aa",
+          "importsFiles": [
+            "blindpanel/composition_divergence.py",
+            "blindpanel/leak_guard.py"
+          ],
+          "path": "tests/test_composition_divergence.py",
+          "pytestStyle": true,
+          "spawns": [
+            "blindpanel/composition_divergence.py"
+          ],
+          "testFramework": "pytest"
+        },
+        {
+          "exports": [
+            "test_block_transition_and_session_complete_cards_count_the_finished_block",
+            "test_native_832px_tiles_are_the_default_at_3440_and_flip_at_1440",
+            "test_session_complete_lists_every_finished_block_when_block_2_is_rated",
+            "test_text_size_floor_per_viewport"
+          ],
+          "hash": "11c2a89e37eadfdb93a18df8b242eb8cb6ff25135fb7f071c827c9e7f8e07e5c",
+          "importsFiles": [
+            "blindpanel/cosmos3_study.py",
+            "blindpanel/mock_clips.py",
+            "blindpanel/server.py",
+            "tests/test_security_and_leaks.py"
+          ],
+          "path": "tests/test_display_follow_ups.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
+        },
+        {
+          "exports": [
+            "test_e2e_browser_flow_detail_visibility_resume_and_unblind_on_mock_clips"
+          ],
+          "hash": "eefeac697c02986f15729160f5ca47518f7e208ce56316632af29d8956a55548",
+          "importsFiles": [
+            "blindpanel/mock_clips.py",
+            "blindpanel/server.py",
+            "blindpanel/unblind.py",
+            "tests/test_security_and_leaks.py"
+          ],
+          "path": "tests/test_e2e_browser.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
+        },
+        {
+          "exports": [
+            "test_amendment_a_ui_shortcuts_and_700ms_curtain",
+            "test_arm_map_flag_and_leak_guard_protection",
+            "test_css_and_static_minimum_font_size_12px",
+            "test_no_external_urls_in_static_assets",
+            "test_production_served_js_contains_zero_test_hooks_or_operator_code",
+            "test_rater_port_full_mock_session_crawl",
+            "test_repository_leak_guard_catches_all_five_leak_classes_in_scratch_dir",
+            "test_repository_leak_guard_passes_on_tracked_files",
+            "test_sealed_map_and_manifest_never_reach_browser",
+            "test_separate_rater_and_operator_surfaces_and_export_removal",
+            "test_unblind_validates_sealed_manifest_sha256_and_refuses_on_mismatch"
+          ],
+          "hash": "532b3e2b38c827239cd8c3450204e993d32c6a4fab60dd7157d42239bda5b0a7",
+          "importOrder": [
+            "blindpanel/leak_guard.py",
+            "blindpanel/server.py",
+            "blindpanel/__init__.py",
+            "blindpanel/cosmos3_study.py",
+            "blindpanel/unblind.py"
+          ],
+          "importsFiles": [
+            "blindpanel/__init__.py",
+            "blindpanel/cosmos3_study.py",
+            "blindpanel/leak_guard.py",
+            "blindpanel/server.py",
+            "blindpanel/unblind.py"
+          ],
+          "names": [
+            "blindpanel/static/app.js"
+          ],
+          "path": "tests/test_security_and_leaks.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
+        },
+        {
+          "exports": [
+            "test_all_six_methods_and_unblinding_and_crash_resume",
+            "test_cli_entrypoints_and_http_endpoints_and_validation_branches",
+            "test_mock_clips_and_png_marker_utilities",
+            "test_preflight_gate_and_logged_override_and_pilot_isolation",
+            "test_public_study_design_config_and_session_counterbalancing",
+            "test_refused_at_load_on_sealed_manifest_sha256_mismatch_and_missing_file",
+            "test_schema_rejects_invalid_and_unsealed_public_configs",
+            "test_session_with_public_design_config_and_clips_dir"
+          ],
+          "hash": "058a5a700dea4c9078743c5eed44af28d296199a3022510c42fa9f41c97b7d60",
+          "importsFiles": [
+            "blindpanel/cosmos3_study.py",
+            "blindpanel/mock_clips.py",
+            "blindpanel/schema.py",
+            "blindpanel/server.py",
+            "blindpanel/unblind.py"
+          ],
+          "names": [
+            "blindpanel/static/app.js"
+          ],
+          "path": "tests/test_unit.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
+        }
+      ],
+      "globs": [
+        "tests/**"
+      ],
+      "importConfidence": "full",
+      "name": "tests",
+      "origin": "authored",
+      "role": "test",
+      "testRunners": [
+        "pytest"
+      ],
+      "testedBy": 0,
+      "unresolvedSites": 0
+    }
+  ],
+  "doors": [
+    {
+      "checksCount": 2,
+      "commands": [
+        {
+          "dir": "",
+          "job": "lint-and-test",
+          "programs": [
+            "pip",
+            "playwright",
+            "python"
+          ],
+          "step": "Install dependencies and Playwright Chromium"
+        },
+        {
+          "dir": "",
+          "job": "lint-and-test",
+          "programs": [
+            "bash"
+          ],
+          "step": "Run verification script (ruff + pytest + coverage)"
+        },
+        {
+          "dir": "",
+          "job": "lint-and-test",
+          "programs": [
+            "npx"
+          ],
+          "step": "Atlas check"
+        }
+      ],
+      "elsewhere": [],
+      "file": ".github/workflows/ci.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "lint-and-test",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ],
+          "setup": [
+            {
+              "ranges": [
+                {
+                  "from": "3.12",
+                  "range": ">=3.12.0 <3.13.0-0"
+                }
+              ],
+              "step": "Set up Python",
+              "uses": "actions/setup-python",
+              "version": "3.12"
+            },
+            {
+              "ranges": [
+                {
+                  "from": "22",
+                  "range": ">=22.0.0 <23.0.0-0"
+                }
+              ],
+              "step": "Set up Node.js",
+              "uses": "actions/setup-node",
+              "version": "22"
+            }
+          ]
+        }
+      ],
+      "landings": [
+        "docs/screenshots/block1-mock-clips-*-*x*.png",
+        "docs/screenshots/block2-card-mock-clips-*x*.png",
+        "docs/screenshots/mock_manifest.json"
+      ],
+      "mentions": [],
+      "name": "CI",
+      "permissions": [
+        "contents:read",
+        "id-token:write"
+      ],
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "blindpanel",
+          "depth": 0,
+          "files": 10
+        },
+        {
+          "boundary": "scripts",
+          "depth": 0,
+          "files": 2
+        },
+        {
+          "boundary": "tests",
+          "depth": 0,
+          "files": 5
+        }
+      ],
+      "readers": [
+        {
+          "by": "blindpanel/mock_clips.py",
+          "call": "read_bytes",
+          "confidence": "ast",
+          "target": "docs/screenshots/mock_manifest.json"
+        },
+        {
+          "by": "scripts/capture_mock_screenshots.py",
+          "call": "literal",
+          "confidence": "ast",
+          "target": "docs/screenshots/mock_manifest.json"
+        }
+      ],
+      "runs": [
+        {
+          "directory": true,
+          "job": "lint-and-test",
+          "path": "blindpanel/",
+          "runKind": "checks",
+          "via": "scripts/verify.sh"
+        },
+        {
+          "job": "lint-and-test",
+          "path": "blindpanel/leak_guard.py",
+          "runKind": "executes",
+          "via": "scripts/verify.sh"
+        },
+        {
+          "directory": true,
+          "job": "lint-and-test",
+          "path": "scripts/",
+          "runKind": "checks",
+          "via": "scripts/verify.sh"
+        },
+        {
+          "job": "lint-and-test",
+          "path": "scripts/verify.sh",
+          "runKind": "executes"
+        },
+        {
+          "directory": true,
+          "job": "lint-and-test",
+          "path": "tests/",
+          "runKind": "executes",
+          "via": "scripts/verify.sh"
+        }
+      ],
+      "runsCount": 5,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "tests": [
+        {
+          "config": "pyproject.toml",
+          "coverage": true,
+          "files": 5,
+          "job": "lint-and-test",
+          "junit": true,
+          "runner": "pytest",
+          "step": "Run verification script (ruff + pytest + coverage)",
+          "through": [
+            "scripts/verify.sh"
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "event": "pull_request"
+        },
+        {
+          "branches": [
+            "main"
+          ],
+          "event": "push",
+          "paths": [
+            ".github/workflows/**",
+            "atlas/**",
+            "blindpanel/**",
+            "codecov.yml",
+            "configs/**",
+            "pyproject.toml",
+            "scripts/**",
+            "tests/**"
+          ]
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/setup-node",
+        "actions/setup-python",
+        "codecov/codecov-action",
+        "codecov/test-results-action"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": "pyproject.toml",
+      "kind": "command",
+      "landings": [],
+      "mentions": [],
+      "name": "blindpanel",
+      "permissions": [],
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "blindpanel",
+          "depth": 0,
+          "files": 4
+        }
+      ],
+      "readers": [],
+      "runs": [
+        {
+          "path": "blindpanel/server.py",
+          "runKind": "executes"
+        }
+      ],
+      "runsCount": 1,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [],
+      "uses": [],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": "pyproject.toml",
+      "kind": "command",
+      "landings": [],
+      "mentions": [],
+      "name": "blindpanel-build-cosmos3",
+      "permissions": [],
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "blindpanel",
+          "depth": 0,
+          "files": 2
+        }
+      ],
+      "readers": [],
+      "runs": [
+        {
+          "path": "blindpanel/cosmos3_study.py",
+          "runKind": "executes"
+        }
+      ],
+      "runsCount": 1,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [],
+      "uses": [],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": "pyproject.toml",
+      "kind": "command",
+      "landings": [],
+      "mentions": [],
+      "name": "blindpanel-composition-divergence",
+      "permissions": [],
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "blindpanel",
+          "depth": 0,
+          "files": 1
+        }
+      ],
+      "readers": [],
+      "runs": [
+        {
+          "path": "blindpanel/composition_divergence.py",
+          "runKind": "executes"
+        }
+      ],
+      "runsCount": 1,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [],
+      "uses": [],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": "pyproject.toml",
+      "kind": "command",
+      "landings": [
+        "docs/screenshots/block1-mock-clips-*-*x*.png",
+        "docs/screenshots/block2-card-mock-clips-*x*.png",
+        "docs/screenshots/mock_manifest.json"
+      ],
+      "mentions": [],
+      "name": "blindpanel-leak-guard",
+      "permissions": [],
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "blindpanel",
+          "depth": 0,
+          "files": 2
+        }
+      ],
+      "readers": [
+        {
+          "by": "blindpanel/mock_clips.py",
+          "call": "read_bytes",
+          "confidence": "ast",
+          "target": "docs/screenshots/mock_manifest.json"
+        },
+        {
+          "by": "scripts/capture_mock_screenshots.py",
+          "call": "literal",
+          "confidence": "ast",
+          "target": "docs/screenshots/mock_manifest.json"
+        }
+      ],
+      "runs": [
+        {
+          "path": "blindpanel/leak_guard.py",
+          "runKind": "executes"
+        }
+      ],
+      "runsCount": 1,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [],
+      "uses": [],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": "pyproject.toml",
+      "kind": "command",
+      "landings": [],
+      "mentions": [],
+      "name": "blindpanel-unblind",
+      "permissions": [],
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "blindpanel",
+          "depth": 0,
+          "files": 1
+        }
+      ],
+      "readers": [],
+      "runs": [
+        {
+          "path": "blindpanel/unblind.py",
+          "runKind": "executes"
+        }
+      ],
+      "runsCount": 1,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [],
+      "uses": [],
+      "usesWorkflowToken": false
+    }
+  ],
+  "edges": [
+    {
+      "from": "scripts",
+      "kind": "file",
+      "to": "blindpanel"
+    },
+    {
+      "from": "tests",
+      "fromTests": true,
+      "kind": "file",
+      "to": "blindpanel"
+    }
+  ],
+  "engine": "1.28.0",
+  "generatedFrom": {
+    "commit": "5601879d541e22cc4c28bdad675b66e5e60fb794",
+    "tracked": 37
+  },
+  "landings": [
+    {
+      "readers": [
+        {
+          "by": "pyproject.toml",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "LICENSE",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "pyproject.toml",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "README.md",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "pyproject.toml",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "blindpanel/__main__.py",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "blindpanel/composition_divergence.py",
+          "call": "open",
+          "confidence": "ast"
+        }
+      ],
+      "target": "blindpanel/composition_divergence.py",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "blindpanel/server.py",
+          "call": "literal",
+          "confidence": "ast"
+        },
+        {
+          "by": "pyproject.toml",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "blindpanel/static",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/test_security_and_leaks.py",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
+          "by": "tests/test_security_and_leaks.py",
+          "call": "read_text",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "blindpanel/static/app.js",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/test_security_and_leaks.py",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "blindpanel/static/index.html",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/test_security_and_leaks.py",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "blindpanel/static/styles.css",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "blindpanel/mock_clips.py",
+          "call": "read_bytes",
+          "confidence": "ast"
+        },
+        {
+          "by": "scripts/capture_mock_screenshots.py",
+          "call": "literal",
+          "confidence": "ast"
+        }
+      ],
+      "target": "docs/screenshots",
+      "writers": []
+    },
+    {
+      "readers": [],
+      "target": "docs/screenshots/block1-mock-clips-*-*x*.png",
+      "writers": [
+        {
+          "by": "blindpanel/mock_clips.py",
+          "confidence": "ast"
+        }
+      ]
+    },
+    {
+      "readers": [
+        {
+          "by": "docs/screenshots/mock_manifest.json",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "docs/screenshots/block1-mock-clips-3up-1024x768.png",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "docs/screenshots/mock_manifest.json",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "docs/screenshots/block1-mock-clips-3up-1440x900.png",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "docs/screenshots/mock_manifest.json",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "docs/screenshots/block1-mock-clips-3up-3440x1440.png",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "docs/screenshots/mock_manifest.json",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "docs/screenshots/block1-mock-clips-flip-1024x768.png",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "docs/screenshots/mock_manifest.json",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "docs/screenshots/block1-mock-clips-flip-1440x900.png",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "docs/screenshots/mock_manifest.json",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "docs/screenshots/block1-mock-clips-flip-3440x1440.png",
+      "writers": []
+    },
+    {
+      "readers": [],
+      "target": "docs/screenshots/block2-card-mock-clips-*x*.png",
+      "writers": [
+        {
+          "by": "blindpanel/mock_clips.py",
+          "confidence": "ast"
+        }
+      ]
+    },
+    {
+      "readers": [
+        {
+          "by": "docs/screenshots/mock_manifest.json",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "docs/screenshots/block2-card-mock-clips-1440x900.png",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "docs/screenshots/mock_manifest.json",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "docs/screenshots/block2-card-mock-clips-3440x1440.png",
+      "writers": []
+    },
+    {
+      "readers": [],
+      "target": "docs/screenshots/mock_manifest.json",
+      "writers": [
+        {
+          "by": "blindpanel/mock_clips.py",
+          "confidence": "ast"
+        }
+      ]
+    }
+  ],
+  "overlaps": [],
+  "packageFacts": 1,
+  "submodules": [],
+  "symlinks": [],
+  "testFiles": 5,
+  "unassigned": []
+}

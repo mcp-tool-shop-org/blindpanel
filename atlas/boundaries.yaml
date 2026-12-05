@@ -1,0 +1,30 @@
+summary: ""
+boundaries:
+  - name: .github
+    globs:
+      - .github/**
+    role: config
+  - name: blindpanel
+    globs:
+      - blindpanel/**
+    role: code
+  - name: configs
+    globs:
+      - configs/**
+    role: config
+  - name: docs
+    globs:
+      - docs/**
+    role: data
+  - name: root
+    globs:
+      - "*"
+    role: config
+  - name: scripts
+    globs:
+      - scripts/**
+    role: code
+  - name: tests
+    globs:
+      - tests/**
+    role: test
