@@ -1,0 +1,370 @@
+{
+  "authorship": {
+    "parts": [],
+    "places": []
+  },
+  "boundaries": [
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": []
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": ".github",
+      "qualifyingSourceCommits": 0,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": [
+          "scripts",
+          "tests"
+        ]
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "blindpanel",
+      "qualifyingSourceCommits": 1,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": []
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "configs",
+      "qualifyingSourceCommits": 0,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": []
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "docs",
+      "qualifyingSourceCommits": 0,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": []
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "root",
+      "qualifyingSourceCommits": 0,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": []
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "scripts",
+      "qualifyingSourceCommits": 0,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": []
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "tests",
+      "qualifyingSourceCommits": 1,
+      "rebaseline": null
+    }
+  ],
+  "churn": {
+    "definition": "commits is how many commits in the window touch the file, including merges and commits dropped from coupling. lines is added plus deleted in those commits.",
+    "files": [
+      {
+        "commits": 1,
+        "lines": 59,
+        "path": ".github/workflows/ci.yml"
+      },
+      {
+        "commits": 2,
+        "lines": 26,
+        "path": ".gitignore"
+      },
+      {
+        "commits": 2,
+        "lines": 28,
+        "path": "CHANGELOG.md"
+      },
+      {
+        "commits": 1,
+        "lines": 21,
+        "path": "LICENSE"
+      },
+      {
+        "commits": 3,
+        "lines": 105,
+        "path": "README.md"
+      },
+      {
+        "commits": 1,
+        "lines": 20,
+        "path": "SECURITY.md"
+      },
+      {
+        "commits": 1,
+        "lines": 3,
+        "path": "blindpanel/__init__.py"
+      },
+      {
+        "commits": 1,
+        "lines": 7,
+        "path": "blindpanel/__main__.py"
+      },
+      {
+        "commits": 1,
+        "lines": 1524,
+        "path": "blindpanel/composition_divergence.py"
+      },
+      {
+        "commits": 1,
+        "lines": 391,
+        "path": "blindpanel/cosmos3_study.py"
+      },
+      {
+        "commits": 2,
+        "lines": 270,
+        "path": "blindpanel/leak_guard.py"
+      },
+      {
+        "commits": 1,
+        "lines": 202,
+        "path": "blindpanel/mock_clips.py"
+      },
+      {
+        "commits": 1,
+        "lines": 611,
+        "path": "blindpanel/schema.py"
+      },
+      {
+        "commits": 2,
+        "lines": 1636,
+        "path": "blindpanel/server.py"
+      },
+      {
+        "commits": 2,
+        "lines": 1515,
+        "path": "blindpanel/static/app.js"
+      },
+      {
+        "commits": 1,
+        "lines": 13,
+        "path": "blindpanel/static/index.html"
+      },
+      {
+        "commits": 2,
+        "lines": 1391,
+        "path": "blindpanel/static/styles.css"
+      },
+      {
+        "commits": 1,
+        "lines": 518,
+        "path": "blindpanel/unblind.py"
+      },
+      {
+        "commits": 1,
+        "lines": 11,
+        "path": "codecov.yml"
+      },
+      {
+        "commits": 1,
+        "lines": 1564,
+        "path": "configs/cosmos3_amendment_a.json"
+      },
+      {
+        "commits": 2,
+        "lines": 0,
+        "path": "docs/screenshots/block1-mock-clips-3up-1024x768.png"
+      },
+      {
+        "commits": 2,
+        "lines": 0,
+        "path": "docs/screenshots/block1-mock-clips-3up-1440x900.png"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "docs/screenshots/block1-mock-clips-3up-3440x1440.png"
+      },
+      {
+        "commits": 2,
+        "lines": 0,
+        "path": "docs/screenshots/block1-mock-clips-flip-1024x768.png"
+      },
+      {
+        "commits": 2,
+        "lines": 0,
+        "path": "docs/screenshots/block1-mock-clips-flip-1440x900.png"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "docs/screenshots/block1-mock-clips-flip-3440x1440.png"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "docs/screenshots/block2-card-mock-clips-1440x900.png"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "docs/screenshots/block2-card-mock-clips-3440x1440.png"
+      },
+      {
+        "commits": 2,
+        "lines": 45,
+        "path": "docs/screenshots/mock_manifest.json"
+      },
+      {
+        "commits": 2,
+        "lines": 72,
+        "path": "pyproject.toml"
+      },
+      {
+        "commits": 2,
+        "lines": 167,
+        "path": "scripts/capture_mock_screenshots.py"
+      },
+      {
+        "commits": 1,
+        "lines": 17,
+        "path": "scripts/verify.sh"
+      },
+      {
+        "commits": 1,
+        "lines": 835,
+        "path": "tests/test_composition_divergence.py"
+      },
+      {
+        "commits": 1,
+        "lines": 338,
+        "path": "tests/test_display_follow_ups.py"
+      },
+      {
+        "commits": 2,
+        "lines": 326,
+        "path": "tests/test_e2e_browser.py"
+      },
+      {
+        "commits": 1,
+        "lines": 600,
+        "path": "tests/test_security_and_leaks.py"
+      },
+      {
+        "commits": 1,
+        "lines": 728,
+        "path": "tests/test_unit.py"
+      }
+    ]
+  },
+  "confidence": {
+    "level": "low",
+    "reason": "fewer than 30 qualifying commits in the window, and fewer than 20 source files reach 10 revisions"
+  },
+  "generatedAt": "2026-12-05T18:31:03.664Z",
+  "generatedFrom": {
+    "commit": "5601879d541e22cc4c28bdad675b66e5e60fb794"
+  },
+  "packageImports": {
+    "filesWithLeftOutImports": 0,
+    "importSitesNotPackageNames": 0,
+    "importSitesPackageInternal": 0,
+    "importSitesResolvedInRepository": 0,
+    "namesLeftOut": {},
+    "namesLeftOutOmitted": 0
+  },
+  "pairs": [],
+  "parameters": {
+    "appliedChangesetLimit": 9.25,
+    "changeset": 50,
+    "changesetFraction": 0.25,
+    "cohesionDrop": 0.2,
+    "couplingPopulation": "source",
+    "fallenShared": 3,
+    "floor": "fallen",
+    "floorHeld": false,
+    "floorTrigger": "both",
+    "headDate": "2026-11-01T18:52:46-05:00",
+    "inScopeFiles": 37,
+    "pinnedStart": null,
+    "priorFloor": null,
+    "qualifyingCommits": 2,
+    "qualifyingMinimum": 30,
+    "revisions": 5,
+    "shared": 10,
+    "sharedFloorUsed": 3,
+    "since": "2026-05-05T23:52:46.000Z",
+    "sourceExtensions": [
+      ".js",
+      ".mjs",
+      ".cjs",
+      ".jsx",
+      ".ts",
+      ".tsx",
+      ".mts",
+      ".cts",
+      ".py",
+      ".rs",
+      ".gd"
+    ],
+    "sourceFileReach": 20,
+    "sourceFileRise": 25,
+    "sourceFilesReachingStrongFloor": 0,
+    "strength": 0.5,
+    "windowDays": 180
+  },
+  "strengthDefinition": "strength is the shared qualifying commits divided by either. either is the number of qualifying commits that touch either file."
+}
