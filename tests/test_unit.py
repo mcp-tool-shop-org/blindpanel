@@ -642,7 +642,8 @@ def test_cli_entrypoints_and_http_endpoints_and_validation_branches(tmp_path: Pa
             with urllib.request.urlopen(base_url + route) as resp:
                 assert resp.status == 200
 
-        test_js = urllib.request.urlopen(base_url + "/app.js").read().decode("utf-8")
+        with urllib.request.urlopen(base_url + "/app.js") as resp_js:
+            test_js = resp_js.read().decode("utf-8")
         assert "__blindpanel" in test_js
 
         for op_route in ("/api/operator/preflight", "/api/operator/audit", "/api/export/csv", "/api/export/jsonl"):
@@ -652,7 +653,8 @@ def test_cli_entrypoints_and_http_endpoints_and_validation_branches(tmp_path: Pa
             with urllib.request.urlopen(op_base_url + op_route + f"?token={op_token}") as resp_q:
                 assert resp_q.status == 200
 
-        state_data = json.loads(urllib.request.urlopen(base_url + "/api/state").read().decode("utf-8"))
+        with urllib.request.urlopen(base_url + "/api/state") as resp_st:
+            state_data = json.loads(resp_st.read().decode("utf-8"))
         salted_clip_url = state_data["clips"][0]["url"]
 
         req = urllib.request.Request(base_url + salted_clip_url, headers={"Range": "bytes=0-3"})

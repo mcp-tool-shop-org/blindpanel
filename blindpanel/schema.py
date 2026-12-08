@@ -120,6 +120,8 @@ def validate_and_normalize_config(
         "fps": "24.0000",
         "seconds": 2.54,
     }
+    if not isinstance(clip_spec, dict):
+        raise ValueError("Config 'clip_spec' must be a JSON object")
     max_clip_seconds = float(clip_spec.get("seconds", 2.54))
     clip_filename_template = str(cfg.get("clip_filename_template", "{arm}_{base_cell_id}.mp4"))
 
@@ -141,7 +143,7 @@ def validate_and_normalize_config(
         if not isinstance(raw_items, list) or len(raw_items) == 0:
             raise ValueError("Config must provide non-empty 'blocks' or 'items'/'rows'")
         arms = cfg.get("arms")
-        if not arms and isinstance(raw_items[0].get("arms"), dict):
+        if not arms and isinstance(raw_items[0], dict) and isinstance(raw_items[0].get("arms"), dict):
             arms = list(raw_items[0]["arms"].keys())
         method = str(cfg.get("method", "bws_3" if arms and len(arms) == 3 else "bws"))
         raw_blocks = [

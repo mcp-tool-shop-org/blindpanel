@@ -27,6 +27,7 @@
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": [
+          "fuzz",
           "scripts",
           "tests"
         ]
@@ -68,6 +69,24 @@
       "confidence": "low",
       "highWater": null,
       "name": "docs",
+      "qualifyingSourceCommits": 0,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": [
+          "tests"
+        ]
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "fuzz",
       "qualifyingSourceCommits": 0,
       "rebaseline": null
     },
@@ -124,9 +143,14 @@
     "definition": "commits is how many commits in the window touch the file, including merges and commits dropped from coupling. lines is added plus deleted in those commits.",
     "files": [
       {
-        "commits": 1,
-        "lines": 59,
+        "commits": 2,
+        "lines": 70,
         "path": ".github/workflows/ci.yml"
+      },
+      {
+        "commits": 1,
+        "lines": 57,
+        "path": ".github/workflows/scorecard.yml"
       },
       {
         "commits": 2,
@@ -152,6 +176,31 @@
         "commits": 1,
         "lines": 20,
         "path": "SECURITY.md"
+      },
+      {
+        "commits": 1,
+        "lines": 92,
+        "path": "atlas/README.md"
+      },
+      {
+        "commits": 1,
+        "lines": 30,
+        "path": "atlas/boundaries.yaml"
+      },
+      {
+        "commits": 1,
+        "lines": 320,
+        "path": "atlas/page.json"
+      },
+      {
+        "commits": 1,
+        "lines": 370,
+        "path": "atlas/statistics.json"
+      },
+      {
+        "commits": 1,
+        "lines": 2337,
+        "path": "atlas/structure.json"
       },
       {
         "commits": 1,
@@ -312,11 +361,11 @@
   },
   "confidence": {
     "level": "low",
-    "reason": "fewer than 30 qualifying commits in the window, and fewer than 20 source files reach 10 revisions"
+    "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
   },
-  "generatedAt": "2026-12-05T18:31:03.664Z",
+  "generatedAt": "2026-12-08T07:42:37.285Z",
   "generatedFrom": {
-    "commit": "5601879d541e22cc4c28bdad675b66e5e60fb794"
+    "commit": "f5401732e6bf1487aff68f9c4972090732d0ea7d"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -328,7 +377,7 @@
   },
   "pairs": [],
   "parameters": {
-    "appliedChangesetLimit": 9.25,
+    "appliedChangesetLimit": 12.25,
     "changeset": 50,
     "changesetFraction": 0.25,
     "cohesionDrop": 0.2,
@@ -337,16 +386,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "both",
-    "headDate": "2026-11-01T18:52:46-05:00",
-    "inScopeFiles": 37,
+    "headDate": "2026-12-07T09:36:38-05:00",
+    "inScopeFiles": 49,
     "pinnedStart": null,
-    "priorFloor": null,
-    "qualifyingCommits": 2,
+    "priorFloor": "fallen",
+    "qualifyingCommits": 4,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-05-05T23:52:46.000Z",
+    "since": "2026-06-10T14:36:38.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

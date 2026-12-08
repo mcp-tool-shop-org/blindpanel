@@ -8,6 +8,7 @@
     {
       "doors": 6,
       "importedBy": [
+        "fuzz",
         "scripts"
       ],
       "importedByTests": [
@@ -16,26 +17,124 @@
       "kind": "part",
       "name": "blindpanel",
       "partLabel": "blindpanel"
+    },
+    {
+      "doors": 1,
+      "importedBy": [],
+      "importedByTests": [
+        "tests"
+      ],
+      "kind": "part",
+      "name": "fuzz",
+      "partLabel": "fuzz"
     }
   ],
   "changes": {
-    "first": true
+    "fileCounts": {
+      "added": 7,
+      "assigned": 0,
+      "changed": 11,
+      "moved": 0,
+      "parts": 6,
+      "removed": 0,
+      "unassigned": 0
+    },
+    "items": [
+      {
+        "kind": "import-added",
+        "sentence": "fuzz now imports blindpanel.",
+        "subjects": [
+          "fuzz",
+          "blindpanel"
+        ]
+      },
+      {
+        "kind": "import-added",
+        "sentence": "tests now imports fuzz.",
+        "subjects": [
+          "tests",
+          "fuzz"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "CI's push trigger now also names `fuzz/**` and `uv.lock`.",
+        "subjects": [
+          ".github/workflows/ci.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "CI now also checks fuzz/.",
+        "subjects": [
+          ".github/workflows/ci.yml",
+          "fuzz/"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "CI no longer runs scripts/verify.sh.",
+        "subjects": [
+          ".github/workflows/ci.yml",
+          "scripts/verify.sh"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "And 1 more change to a door.",
+        "subjects": []
+      },
+      {
+        "kind": "landing",
+        "sentence": "tests/test_display_follow_ups.py is now read by CONTRIBUTING.md.",
+        "subjects": [
+          "tests/test_display_follow_ups.py",
+          "CONTRIBUTING.md"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "tests/test_e2e_browser.py is now read by CONTRIBUTING.md.",
+        "subjects": [
+          "tests/test_e2e_browser.py",
+          "CONTRIBUTING.md"
+        ]
+      },
+      {
+        "kind": "part",
+        "sentence": "fuzz is a new part, drawn from `fuzz/**`.",
+        "subjects": [
+          "fuzz"
+        ]
+      },
+      {
+        "kind": "counts",
+        "sentence": "7 files added and 11 changed content, across 6 parts.",
+        "subjects": []
+      }
+    ],
+    "since": {
+      "commit": "5601879d541e22cc4c28bdad675b66e5e60fb794",
+      "generatedAt": "2026-12-05T18:31:03.664Z"
+    },
+    "unchanged": false
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "5601879d541e22cc4c28bdad675b66e5e60fb794",
+  "commit": "f5401732e6bf1487aff68f9c4972090732d0ea7d",
   "defaultBranch": "main",
-  "derived": "7 parts, mostly Python (15 files), CSS (1), HTML (1), JavaScript (1) and shell (1). Work enters through 6 doors; the busiest is CI, which reaches 3 parts. People run blindpanel, blindpanel-build-cosmos3, blindpanel-composition-divergence, blindpanel-leak-guard and blindpanel-unblind.",
+  "derived": "8 parts, mostly Python (18 files), CSS (1), HTML (1), JavaScript (1) and shell (1). Work enters through 7 doors; the busiest is CI, which reaches 4 parts. People run blindpanel, blindpanel-build-cosmos3, blindpanel-composition-divergence, blindpanel-leak-guard and blindpanel-unblind.",
   "doors": [
     {
       "checks": [
         "blindpanel/",
+        "fuzz/",
         "scripts/"
       ],
-      "checksCount": 2,
+      "checksCount": 3,
       "checksMore": 0,
       "file": ".github/workflows/ci.yml",
       "id": ".github/workflows/ci.yml",
@@ -53,22 +152,26 @@
           "files": 10
         },
         {
-          "boundary": "scripts",
+          "boundary": "fuzz",
           "depth": 0,
           "files": 2
         },
         {
+          "boundary": "scripts",
+          "depth": 0,
+          "files": 1
+        },
+        {
           "boundary": "tests",
           "depth": 0,
-          "files": 5
+          "files": 6
         }
       ],
       "runs": [
         "blindpanel/leak_guard.py",
-        "scripts/verify.sh",
         "tests/"
       ],
-      "runsCount": 3,
+      "runsCount": 2,
       "runsMore": 0,
       "sends": [
         "uploads coverage to Codecov"
@@ -76,7 +179,30 @@
       "stages": [],
       "triggers": [
         "on a pull request",
-        "on a push to main touching 8 paths",
+        "on a push to main touching 10 paths",
+        "or by hand"
+      ]
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".github/workflows/scorecard.yml",
+      "id": ".github/workflows/scorecard.yml",
+      "landings": [],
+      "name": "OpenSSF Scorecard",
+      "pushes": false,
+      "reach": [],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [
+        "uploads a SARIF report to code scanning"
+      ],
+      "stages": [],
+      "triggers": [
+        "on a `branch_protection_rule` event",
+        "on a schedule (`37 8 * * 4`), Thursday at 08:37 UTC",
         "or by hand"
       ]
     },
@@ -218,7 +344,13 @@
   "duplicates": [],
   "duplicatesLead": null,
   "duplicatesNote": [],
-  "edges": [],
+  "edges": [
+    {
+      "from": "fuzz",
+      "fromTests": false,
+      "to": "blindpanel"
+    }
+  ],
   "engine": "1.28.0",
   "generated": [
     {
@@ -240,13 +372,13 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-05T18:31:03.664Z",
+  "generatedAt": "2026-12-08T07:42:37.285Z",
   "limits": [
     "8 writes and 5 reads use paths built at run time and are not named here.",
     "6 writes and 18 reads go to a path their caller passes, not to this repository.",
     "3 writes go to the directory the command is run in or a path their caller passes, not to this repository.",
     "1 write and 2 reads go to the directory the command is run in (configs/ and docs), not to this repository.",
-    "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 20 source files reach 10 revisions."
+    "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
   ],
   "mainDoor": ".github/workflows/ci.yml",
   "partLabels": {
@@ -254,11 +386,12 @@
     "blindpanel": "blindpanel",
     "configs": "configs",
     "docs": "docs",
+    "fuzz": "fuzz",
     "root": "the repository root",
     "scripts": "scripts",
     "tests": "tests"
   },
-  "parts": 7,
+  "parts": 8,
   "readers": [
     {
       "readers": [
@@ -279,9 +412,9 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 5,
+  "testFiles": 6,
   "testedBy": {
-    "blindpanel": 5,
+    "blindpanel": 6,
     "scripts": 0
   },
   "testedCodeParts": 2,

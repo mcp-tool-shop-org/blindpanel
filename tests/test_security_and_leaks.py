@@ -114,7 +114,10 @@ def test_sealed_map_and_manifest_never_reach_browser(tmp_path: Path) -> None:
         ]:
             with pytest.raises(urllib.error.HTTPError) as exc_info:
                 urllib.request.urlopen(base_url + forbidden_path)
-            assert exc_info.value.code == 404
+            try:
+                assert exc_info.value.code == 404
+            finally:
+                exc_info.value.close()
 
         with urllib.request.urlopen(base_url + "/api/state") as resp:
             raw_state = resp.read().decode("utf-8")
@@ -262,7 +265,10 @@ def test_separate_rater_and_operator_surfaces_and_export_removal(tmp_path: Path)
                 )
                 with pytest.raises(urllib.error.HTTPError) as exc_info:
                     urllib.request.urlopen(req)
-                assert exc_info.value.code == 404, f"Route {route}{suffix} did not return 404 on rater port"
+                try:
+                    assert exc_info.value.code == 404, f"Route {route}{suffix} did not return 404 on rater port"
+                finally:
+                    exc_info.value.close()
 
         req_post = urllib.request.Request(
             rater_base_url + "/api/operator/override",
@@ -272,7 +278,10 @@ def test_separate_rater_and_operator_surfaces_and_export_removal(tmp_path: Path)
         )
         with pytest.raises(urllib.error.HTTPError) as exc_post:
             urllib.request.urlopen(req_post)
-        assert exc_post.value.code == 404
+        try:
+            assert exc_post.value.code == 404
+        finally:
+            exc_post.value.close()
 
         session.start_session("live")
         session.submit_rating({
@@ -285,7 +294,10 @@ def test_separate_rater_and_operator_surfaces_and_export_removal(tmp_path: Path)
         for ans_route in ("/answers.jsonl", "/pilot_answers.jsonl", "/operator_audit.jsonl"):
             with pytest.raises(urllib.error.HTTPError) as exc_ans:
                 urllib.request.urlopen(rater_base_url + ans_route)
-            assert exc_ans.value.code == 404
+            try:
+                assert exc_ans.value.code == 404
+            finally:
+                exc_ans.value.close()
 
         assert hasattr(srv_mod, "create_operator_http_server"), "Missing create_operator_http_server"
         op_server, op_token = srv_mod.create_operator_http_server(session, host="127.0.0.1", port=0)
@@ -299,11 +311,17 @@ def test_separate_rater_and_operator_surfaces_and_export_removal(tmp_path: Path)
             for op_route in ("/api/operator/preflight", "/api/operator/audit", "/api/export/csv", "/api/export/jsonl"):
                 with pytest.raises(urllib.error.HTTPError) as exc_unauth:
                     urllib.request.urlopen(op_base + op_route)
-                assert exc_unauth.value.code in (401, 403)
+                try:
+                    assert exc_unauth.value.code in (401, 403)
+                finally:
+                    exc_unauth.value.close()
 
                 with pytest.raises(urllib.error.HTTPError) as exc_bad:
                     urllib.request.urlopen(op_base + op_route + "?token=wrong")
-                assert exc_bad.value.code in (401, 403)
+                try:
+                    assert exc_bad.value.code in (401, 403)
+                finally:
+                    exc_bad.value.close()
 
                 req_ok = urllib.request.Request(
                     op_base + op_route,
@@ -473,7 +491,10 @@ def test_rater_port_full_mock_session_crawl(tmp_path: Path) -> None:
             with urllib.request.urlopen(req) as resp:
                 return resp.status, resp.read().decode("utf-8", errors="replace")
         except urllib.error.HTTPError as e:
-            return e.code, ""
+            try:
+                return e.code, ""
+            finally:
+                e.close()
 
     def http_post_json(path: str, payload: dict) -> tuple[int, str]:
         req = urllib.request.Request(
@@ -486,7 +507,10 @@ def test_rater_port_full_mock_session_crawl(tmp_path: Path) -> None:
             with urllib.request.urlopen(req) as resp:
                 return resp.status, resp.read().decode("utf-8", errors="replace")
         except urllib.error.HTTPError as e:
-            return e.code, ""
+            try:
+                return e.code, ""
+            finally:
+                e.close()
 
     try:
         st_code, html_text = http_get_text("/")
@@ -598,3 +622,40 @@ def test_amendment_a_ui_shortcuts_and_700ms_curtain() -> None:
     assert "SHIFT_DIGIT_MAP" in js_text or ("ev.shiftKey" in js_text and "Digit1" in js_text)
     # F for flag flawed
     assert 'upper === "F"' in js_text
+
+
+def test_operator_export_prevents_http_response_splitting(tmp_path: Path) -> None:
+    """Verify Content-Disposition headers on /api/export/* strip/neutralize CRLF and untrusted mode values."""
+    from blindpanel.server import _sanitize_header_filename, create_operator_http_server
+
+    assert "\r" not in _sanitize_header_filename("evil\r\nX-Injected: 1.csv")
+    assert "\n" not in _sanitize_header_filename("evil\r\nX-Injected: 1.csv")
+    assert _sanitize_header_filename("...\r\n...") == "export.txt"
+
+    httpd, _base_url, session = _start_test_server(tmp_path)
+    op_httpd, op_token = create_operator_http_server(session, host="127.0.0.1", port=0)
+    op_port = op_httpd.server_address[1]
+    op_thread = threading.Thread(target=op_httpd.serve_forever, daemon=True)
+    op_thread.start()
+    try:
+        for route, expected_suffix in (
+            ("/api/export/csv?mode=live%0d%0aX-Split:%201", "_live_blind.csv\""),
+            ("/api/export/jsonl?mode=pilot%0d%0aSet-Cookie:%20evil=1", "_live_answers.jsonl\""),
+            ("/api/export/jsonl?mode=pilot", "_pilot_answers.jsonl\""),
+        ):
+            req = urllib.request.Request(
+                f"http://127.0.0.1:{op_port}{route}",
+                headers={"X-Operator-Token": op_token},
+            )
+            with urllib.request.urlopen(req) as resp:
+                assert resp.status == 200
+                cd = resp.headers.get("Content-Disposition", "")
+                assert "\r" not in cd and "\n" not in cd
+                assert cd.endswith(expected_suffix)
+                assert resp.headers.get("X-Split") is None
+                assert resp.headers.get("Set-Cookie") is None
+    finally:
+        op_httpd.shutdown()
+        op_httpd.server_close()
+        httpd.shutdown()
+        httpd.server_close()
