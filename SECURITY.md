@@ -5,6 +5,25 @@
 | Version | Supported |
 | ------- | --------- |
 | 0.1.x   | Yes       |
+| < 0.1.0 | No        |
+
+## Reporting a Vulnerability
+
+Please **do not** report security vulnerabilities through public GitHub issues or pull requests.
+
+Report security issues privately via **GitHub Private Vulnerability Reporting**:
+
+- **Report URL**: https://github.com/mcp-tool-shop-org/blindpanel/security/advisories/new
+
+Please include a minimal reproduction, affected version or commit hash, and potential impact (e.g., study unblinding leak, local port boundary bypass, or XSS/header injection).
+
+### Response Targets (SLA)
+
+| Stage | Target |
+| ----- | ------ |
+| Initial acknowledgment | Within **48 hours** |
+| Triage & remediation plan | Within **7 days** |
+| Fix & coordinated disclosure | Within **30 days** for confirmed vulnerabilities |
 
 ## Threat Model & Blindness Guarantees
 
@@ -14,7 +33,3 @@
 4. **Session Secret Seed & Sealed Store Isolation**: At session start, a fresh 256-bit ($\ge 128$-bit) cryptographic secret seed (`secrets.token_bytes(32)`) is generated and stored solely inside the gitignored `sealed_store/`. It is never logged, printed, or served over HTTP (`HTTP 404`).
 5. **Sealed Manifest & Salted Clip Names**: Clips are served under per-session salted names (`clip_<salted_token>.mp4`) backed by a sealed manifest (`arm`, `original_sha256`, `salted_name`) inside the sealed store, verified by SHA-256 at load before the server opens a socket.
 6. **Cryptographic Commitments**: Every trial row is salted and committed via `SHA-256(canonical_json({"map": letter_to_arm, "salt": salt}))`. Offline unblinding (`blindpanel.unblind`) verifies both `sealed_manifest` integrity (`sealed_manifest_sha256` and per-entry `original_sha256`) and every row's `map_hash` against the sealed store before joining.
-
-## Reporting a Vulnerability
-
-Please report security issues privately via GitHub Security Advisories on `mcp-tool-shop-org/blindpanel`.

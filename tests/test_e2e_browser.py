@@ -309,7 +309,10 @@ def test_e2e_browser_flow_detail_visibility_resume_and_unblind_on_mock_clips(tmp
         for exp_route in ("/api/export/csv", "/api/export/jsonl"):
             with pytest.raises(urllib.error.HTTPError) as exc_exp:
                 urllib.request.urlopen(base_url + exp_route)
-            assert exc_exp.value.code == 404
+            try:
+                assert exc_exp.value.code == 404
+            finally:
+                exc_exp.value.close()
 
         events, _ = load_jsonl_safe(str(ans_path))
         unblinded = unblind_session(smap, events)

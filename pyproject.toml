@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Reusable, offline, schema-driven blind human evaluation harness for generated video and media."
 readme = "README.md"
 license = { file = "LICENSE" }
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 authors = [
   { name = "mcp-tool-shop", email = "64996768+mcp-tool-shop@users.noreply.github.com" },
 ]
@@ -18,14 +18,13 @@ classifiers = [
   "Intended Audience :: Science/Research",
   "License :: OSI Approved :: MIT License",
   "Programming Language :: Python :: 3",
-  "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
 ]
 dependencies = [
   "numpy>=1.24.0",
-  "Pillow>=10.0.0",
+  "Pillow>=13.0.0",
 ]
 
 [project.optional-dependencies]
@@ -55,7 +54,7 @@ packages = ["blindpanel"]
 
 [tool.ruff]
 line-length = 120
-target-version = "py310"
+target-version = "py311"
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I"]

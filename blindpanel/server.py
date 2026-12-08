@@ -34,6 +34,7 @@ import hmac
 import io
 import json
 import os
+import re
 import secrets
 import subprocess
 import sys
@@ -1215,6 +1216,20 @@ def _render_rater_app_js(static_dir: str, enable_test_hooks: bool = False) -> st
     return src.replace(_TEST_HOOKS_SLOT_MARKER, "")
 
 
+_SAFE_FILENAME_CHARS_RE = re.compile(r"[^A-Za-z0-9._-]+")
+
+
+def _sanitize_header_filename(filename: str) -> str:
+    """Sanitize an attachment filename for Content-Disposition to prevent HTTP response splitting."""
+    cleaned = filename.replace("\r", "").replace("\n", "")
+    cleaned = _SAFE_FILENAME_CHARS_RE.sub("_", cleaned).strip("._")
+    if not cleaned:
+        cleaned = "export.txt"
+    if "\r" in cleaned or "\n" in cleaned:
+        raise ValueError("Invalid header filename")
+    return cleaned
+
+
 class _BaseBlindPanelHTTPHandler(BaseHTTPRequestHandler):
     session: BlindPanelSession
     static_dir: str = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static")
@@ -1239,11 +1254,13 @@ class _BaseBlindPanelHTTPHandler(BaseHTTPRequestHandler):
         filename: Optional[str] = None,
     ) -> None:
         body = text.encode("utf-8")
+        safe_content_type = content_type.replace("\r", "").replace("\n", "")
         self.send_response(status)
-        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Type", safe_content_type)
         self.send_header("Cache-Control", "no-store")
         if filename:
-            self.send_header("Content-Disposition", f'attachment; filename="{filename}"')
+            safe_filename = _sanitize_header_filename(filename)
+            self.send_header("Content-Disposition", f'attachment; filename="{safe_filename}"')
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
@@ -1305,7 +1322,7 @@ class BlindPanelRequestHandler(_BaseBlindPanelHTTPHandler):
         parsed = urlparse(self.path)
         path = parsed.path
         qs = parse_qs(parsed.query)
-        mode = qs.get("mode", ["live"])[0]
+        mode = "pilot" if qs.get("mode", ["live"])[0] == "pilot" else "live"
 
         # Explicitly block any attempt to read sealed_map, sealed_manifest, answers, operator, or export routes
         lowered = path.lower()
@@ -1445,7 +1462,7 @@ class BlindPanelOperatorRequestHandler(_BaseBlindPanelHTTPHandler):
             self._send_json({"error": "Forbidden: valid operator token required"}, status=HTTPStatus.FORBIDDEN)
             return
 
-        mode = qs.get("mode", ["live"])[0]
+        mode = "pilot" if qs.get("mode", ["live"])[0] == "pilot" else "live"
         if path == "/api/operator/preflight":
             self._send_json(self.session.get_preflight_status())
             return

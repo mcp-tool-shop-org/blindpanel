@@ -23,11 +23,32 @@
     Digit3: 2,
   };
 
+  function normalizeLayoutOverride(val) {
+    if (val === "flip") return "flip";
+    if (val === "3up") return "3up";
+    if (val === "native") return "native";
+    return null;
+  }
+
+  function normalizeZoomSetting(val) {
+    if (val === "fit") return "fit";
+    if (val === "1:1") return "1:1";
+    if (val === "2x") return "2x";
+    return "auto";
+  }
+
+  function matchAllowedLetter(st, raw) {
+    if (!st || !Array.isArray(st.letters)) return null;
+    const found = st.letters.find((l) => l === raw);
+    return found || null;
+  }
+
   // Layout override from URL (`?layout=flip` or `?layout=3up` or `?layout=native`) or automatic
-  let manualLayoutOverride = params.get("layout") || null; // null = auto width detection
-  let activeFlipLetter = params.get("flip") || "A";
+  let manualLayoutOverride = normalizeLayoutOverride(params.get("layout")); // null = auto width detection
+  const initialFlipParam = params.get("flip");
+  let activeFlipLetter = initialFlipParam === "B" ? "B" : initialFlipParam === "C" ? "C" : "A";
   // "auto" follows the layout: native 3-up tiles are already 1:1, every other layout fits. "fit" | "1:1" | "2x" are manual.
-  let activeZoom = params.get("zoom") || "auto";
+  let activeZoom = normalizeZoomSetting(params.get("zoom"));
   let playbackSpeed = 1.0;
   let loopMode = "loop"; // "loop" | "bounce"
 
@@ -58,7 +79,8 @@
   }
 
   // Theme management
-  let currentTheme = localStorage.getItem("blindpanel_theme") || params.get("theme") || "light";
+  const rawSavedTheme = localStorage.getItem("blindpanel_theme") || params.get("theme");
+  let currentTheme = rawSavedTheme === "dark" ? "dark" : "light";
   document.documentElement.setAttribute("data-theme", currentTheme);
 
   function toggleTheme() {
@@ -98,7 +120,8 @@
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
   }
 
   async function apiGet(url) {
@@ -226,16 +249,16 @@
             <h2 id="start-heading">Practice items first</h2>
 
             <p style="color: var(--text-secondary); font-size: calc(13px * var(--ui-scale)); line-height: 1.48;">
-              The opening practice items let you adjust to the video clips and playback controls, followed by the rest of the <strong>${totalInBlock} items</strong> in this session.
+              The opening practice items let you adjust to the video clips and playback controls, followed by the rest of the <strong>${escapeHtml(totalInBlock)} items</strong> in this session.
             </p>
 
             <div class="stat-grid">
               <div class="stat-box">
-                <div class="stat-value">${totalInBlock} Items</div>
+                <div class="stat-value">${escapeHtml(totalInBlock)} Items</div>
                 <div class="stat-label">Total in this session</div>
               </div>
               <div class="stat-box">
-                <div class="stat-value">${st.k} Clips (${st.letters[0]}–${st.letters[st.letters.length - 1]})</div>
+                <div class="stat-value">${escapeHtml(st.k)} Clips (${escapeHtml(st.letters[0])}–${escapeHtml(st.letters[st.letters.length - 1])})</div>
                 <div class="stat-label">Synchronized playback</div>
               </div>
               <div class="stat-box">
@@ -294,7 +317,7 @@
       <header class="top-bar" role="banner">
         <div class="progress-cluster" aria-label="Session Progress">
           <span class="brand-title">blindpanel</span>
-          <span class="badge mono">Item ${savedCount} / ${savedTotal}</span>
+          <span class="badge mono">Item ${escapeHtml(savedCount)} / ${escapeHtml(savedTotal)}</span>
         </div>
         <div class="brand-group">
           <button type="button" class="btn btn-sm" data-action="toggle-theme">Light / Dark</button>
@@ -306,18 +329,18 @@
           <div style="display: flex; flex-direction: column; gap: 12px;">
             <div style="display: flex; align-items: center; justify-content: space-between;">
               <span class="badge badge-warn">Rest Break</span>
-              <span class="mono" style="font-size: calc(12px * var(--ui-scale)); color: var(--text-secondary);">Item ${savedCount} / ${savedTotal} Saved</span>
+              <span class="mono" style="font-size: calc(12px * var(--ui-scale)); color: var(--text-secondary);">Item ${escapeHtml(savedCount)} / ${escapeHtml(savedTotal)} Saved</span>
             </div>
 
             <h2 id="break-heading">
-              ${isBlockTransition ? `Block ${prevBlockNumber} Complete — Take a Break (Block ${st.block_number} Optional)` : "Mid-Block Rest Break — Take a Short Break"}
+              ${isBlockTransition ? `Block ${escapeHtml(prevBlockNumber)} Complete — Take a Break (Block ${escapeHtml(st.block_number)} Optional)` : "Mid-Block Rest Break — Take a Short Break"}
             </h2>
 
             <p style="color: var(--text-secondary); font-size: calc(13px * var(--ui-scale)); line-height: 1.48;">
               ${
                 isBlockTransition
-                  ? `All <strong>${savedTotal} items</strong> of Block ${prevBlockNumber} are complete and saved on disk. Take a short break to rest your eyes. <strong>Block ${st.block_number} (${st.block_total_items} side-by-side pairs) is optional</strong> — you may save and close now, or continue to Block ${st.block_number} after resting.`
-                  : `Items 1–${savedCount} are saved on disk. Take a short break to rest your eyes before continuing with Item ${st.item_number} / ${st.block_total_items}.`
+                  ? `All <strong>${escapeHtml(savedTotal)} items</strong> of Block ${escapeHtml(prevBlockNumber)} are complete and saved on disk. Take a short break to rest your eyes. <strong>Block ${escapeHtml(st.block_number)} (${escapeHtml(st.block_total_items)} side-by-side pairs) is optional</strong> — you may save and close now, or continue to Block ${escapeHtml(st.block_number)} after resting.`
+                  : `Items 1–${escapeHtml(savedCount)} are saved on disk. Take a short break to rest your eyes before continuing with Item ${escapeHtml(st.item_number)} / ${escapeHtml(st.block_total_items)}.`
               }
             </p>
 
@@ -341,7 +364,7 @@
             ${
               isBlockTransition
                 ? `<button type="button" class="btn" id="btn-save-close">Save &amp; Close</button>
-                   <button type="button" class="btn btn-primary" id="btn-resume-block2">Resume Block ${st.block_number} ↵</button>`
+                   <button type="button" class="btn btn-primary" id="btn-resume-block2">Resume Block ${escapeHtml(st.block_number)} ↵</button>`
                 : `<span></span>
                    <button type="button" class="btn btn-primary" id="btn-resume-break">Continue Session ↵</button>`
             }
@@ -413,7 +436,7 @@
       <header class="top-bar" role="banner">
         <div class="brand-group">
           <span class="brand-title">blindpanel</span>
-          <span class="badge mono" id="counter-badge-complete">Item ${totalDone} / ${totalDone}</span>
+          <span class="badge mono" id="counter-badge-complete">Item ${escapeHtml(totalDone)} / ${escapeHtml(totalDone)}</span>
           <span class="badge">Session Complete</span>
         </div>
         <div class="brand-group">
@@ -426,16 +449,16 @@
           <div style="display: flex; flex-direction: column; gap: 14px;">
             <div style="display: flex; align-items: center; justify-content: space-between;">
               <span class="badge badge-pass">Session Complete</span>
-              <span class="mono" style="font-size: calc(12px * var(--ui-scale)); color: var(--text-secondary);">Item ${totalDone} / ${totalDone}</span>
+              <span class="mono" style="font-size: calc(12px * var(--ui-scale)); color: var(--text-secondary);">Item ${escapeHtml(totalDone)} / ${escapeHtml(totalDone)}</span>
             </div>
 
-            <h2 id="rater-complete-heading">Session Complete — ${ratedHeading}</h2>
+            <h2 id="rater-complete-heading">Session Complete — ${escapeHtml(ratedHeading)}</h2>
 
             <div class="progress-cluster">
-              <div class="progress-track" style="width: 160px;" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Item ${totalDone} of ${totalDone} complete">
+              <div class="progress-track" style="width: 160px;" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Item ${escapeHtml(totalDone)} of ${escapeHtml(totalDone)} complete">
                 <div class="progress-fill" style="width: 100%;"></div>
               </div>
-              <span style="font-size: calc(12.5px * var(--ui-scale)); font-weight: 700;">100% Complete (Item ${totalDone} / ${totalDone})</span>
+              <span style="font-size: calc(12.5px * var(--ui-scale)); font-weight: 700;">100% Complete (Item ${escapeHtml(totalDone)} / ${escapeHtml(totalDone)})</span>
             </div>
 
             <p id="session-saved-message" style="color: var(--text-secondary); font-size: calc(13.5px * var(--ui-scale)); line-height: 1.5;">
@@ -445,7 +468,7 @@
 
           <div style="display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--border-subtle); padding-top: 10px;">
             <span style="font-size: calc(12px * var(--ui-scale)); color: var(--text-secondary);">
-              ${allSavedLine}
+              ${escapeHtml(allSavedLine)}
             </span>
           </div>
         </section>
@@ -535,16 +558,16 @@
           effZoom === "1:1" ? "zoom-1to1" : effZoom === "2x" ? "zoom-2x" : "";
 
         return `
-          <div class="video-tile ${pickClass} ${flipHiddenClass} ${zoomClass}" data-tile-letter="${letKey}" role="group" aria-label="${ariaDesc}">
+          <div class="video-tile ${pickClass} ${flipHiddenClass} ${zoomClass}" data-tile-letter="${escapeHtml(letKey)}" role="group" aria-label="${escapeHtml(ariaDesc)}">
             <video
-              id="video-clip-${letKey}"
-              data-clip-letter="${letKey}"
+              id="video-clip-${escapeHtml(letKey)}"
+              data-clip-letter="${escapeHtml(letKey)}"
               src="${escapeHtml(clip.url)}"
               muted
               playsinline
               preload="auto"
             ></video>
-            <div class="tile-letter-badge">${letKey}</div>
+            <div class="tile-letter-badge">${escapeHtml(letKey)}</div>
             ${pickBadgeHtml}
           </div>`;
       })
@@ -563,7 +586,7 @@
                 ${st.letters
                   .map(
                     (l, idx) =>
-                      `<button type="button" class="seg-btn ${activeFlipLetter === l ? "active" : ""}" data-flip-letter="${l}" title="Show Clip ${l} (Key ${idx + 1})">${l} (${idx + 1})</button>`
+                      `<button type="button" class="seg-btn ${activeFlipLetter === l ? "active" : ""}" data-flip-letter="${escapeHtml(l)}" title="Show Clip ${escapeHtml(l)} (Key ${idx + 1})">${escapeHtml(l)} (${idx + 1})</button>`
                   )
                   .join("")}
                </div>`
@@ -582,14 +605,14 @@
           const btnsHtml = st.question2.options
             .map((opt) => {
               const isSel = curAns === opt.id;
-              const selClass = isSel ? `selected-${opt.id}` : "";
+              const selClass = isSel ? `selected-${escapeHtml(opt.id)}` : "";
               const prefix = isSel ? "✓ " : "";
-              return `<button type="button" class="action-btn ${selClass}" data-q2-letter="${letKey}" data-q2-val="${escapeHtml(opt.id)}" ${q2Locked ? "disabled" : ""}>${prefix}${escapeHtml(opt.label)}</button>`;
+              return `<button type="button" class="action-btn ${selClass}" data-q2-letter="${escapeHtml(letKey)}" data-q2-val="${escapeHtml(opt.id)}" ${q2Locked ? "disabled" : ""}>${prefix}${escapeHtml(opt.label)}</button>`;
             })
             .join("");
           return `
-            <div class="action-clip-group" role="group" aria-label="Clip ${letKey} Action Progress">
-              <span class="action-clip-label">Clip ${letKey}:</span>
+            <div class="action-clip-group" role="group" aria-label="Clip ${escapeHtml(letKey)} Action Progress">
+              <span class="action-clip-label">Clip ${escapeHtml(letKey)}:</span>
               ${btnsHtml}
             </div>`;
         })
@@ -600,7 +623,7 @@
           <div class="action-row-header">
             <span class="action-question-title">${escapeHtml(st.question2.prompt)}</span>
             <span class="action-question-hint">${
-              q2Locked ? "Unlocks after 1st full loop completes" : `Select one per clip (${st.letters.join(", ")})`
+              q2Locked ? "Unlocks after 1st full loop completes" : `Select one per clip (${escapeHtml(st.letters.join(", "))})`
             }</span>
           </div>
           <div class="action-grid-3">${groupsHtml}</div>
@@ -608,7 +631,6 @@
     }
 
     // Decision Row (Method-driven)
-    const voteHtml = buildVoteClusterHtml(st, derivedMiddle);
     const effZoomForButtons = computeEffectiveZoom(effLayout);
 
     root.innerHTML = `
@@ -644,7 +666,7 @@
 
       <main class="video-stage" role="main" aria-label="Video Comparison Stage">
         <div id="grey-gap-curtain" class="grey-gap-curtain hidden" aria-hidden="true"></div>
-        <div id="video-grid-container" class="${gridClass}" data-effective-layout="${effLayout}">
+        <div id="video-grid-container" class="${escapeHtml(gridClass)}" data-effective-layout="${escapeHtml(effLayout)}">
           ${tilesHtml}
         </div>
       </main>
@@ -689,9 +711,7 @@
         ${q2Html}
 
         <div class="decision-row">
-          <div class="vote-cluster" id="vote-cluster">
-            ${voteHtml}
-          </div>
+          <div class="vote-cluster" id="vote-cluster"></div>
 
           <div class="notes-cluster">
             <input
@@ -699,7 +719,6 @@
               id="notes-input"
               class="notes-input"
               placeholder="Notes (optional)…"
-              value="${escapeHtml(draftNotes)}"
               aria-label="Item notes"
             >
             <button type="button" class="btn btn-sm btn-flawed ${st.flawed ? "active-flawed" : ""}" id="btn-flag-flawed" title="Flag this item if flawed or action cannot be shown (Key F)">
@@ -710,94 +729,184 @@
       </section>
     `;
 
+    const voteClusterEl = document.getElementById("vote-cluster");
+    if (voteClusterEl) {
+      renderVoteClusterDom(voteClusterEl, st, derivedMiddle);
+    }
+    const notesEl = document.getElementById("notes-input");
+    if (notesEl) {
+      notesEl.value = draftNotes;
+    }
+
     updateThemeButtons();
     bindActiveStageEvents(st);
     setupSynchronizedVideos(st);
   }
 
-  function buildVoteClusterHtml(st, derivedMiddle) {
+  function appendTilePickBadge(tile, modClass, labelText) {
+    const badge = document.createElement("div");
+    badge.className = `tile-pick-badge ${modClass}`;
+    badge.textContent = labelText;
+    tile.appendChild(badge);
+  }
+
+  function renderVoteClusterDom(container, st, derivedMiddle) {
+    const nodes = [];
     const locked = !firstPlayCompleted;
-    const lockBadge = locked
-      ? `<span class="badge badge-warn mono" id="first-play-lock-badge" style="font-weight: 800; padding: 4px 8px;">🔒 LOCKED UNTIL 1 FULL PLAY</span>`
-      : "";
+    if (locked) {
+      const lockBadge = document.createElement("span");
+      lockBadge.className = "badge badge-warn mono";
+      lockBadge.id = "first-play-lock-badge";
+      lockBadge.style.fontWeight = "800";
+      lockBadge.style.padding = "4px 8px";
+      lockBadge.textContent = "🔒 LOCKED UNTIL 1 FULL PLAY";
+      nodes.push(lockBadge);
+    }
 
     const q2Complete =
       !st.ask_q2 ||
       !st.question2 ||
       st.letters.every((l) => Boolean(draftQ2[l]));
 
+    function makePickGroup(ariaLabel, labelText) {
+      const group = document.createElement("div");
+      group.className = "pick-group";
+      group.setAttribute("role", "group");
+      group.setAttribute("aria-label", ariaLabel);
+      const lbl = document.createElement("span");
+      lbl.className = "pick-label";
+      lbl.textContent = labelText;
+      group.appendChild(lbl);
+      return group;
+    }
+
+    function makeSubmitBtn(labelText, enabled) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn btn-primary";
+      btn.id = "btn-submit-item";
+      btn.disabled = !enabled;
+      btn.textContent = labelText;
+      btn.addEventListener("click", () => submitCurrentItem());
+      return btn;
+    }
+
     if (st.method === "bws_3" || st.method === "bws") {
       const targetLetters = st.method === "bws" ? st.remaining_letters : st.letters;
-      const bestBtns = targetLetters
-        .map((l) => {
-          const isSel = draftBest === l;
-          return `<button type="button" class="pick-btn ${isSel ? "selected-best" : ""}" data-pick-role="best" data-pick-letter="${l}" ${locked ? "disabled" : ""}>${isSel ? `★ ${l}` : l}</button>`;
-        })
-        .join("");
+      const bestGroup = makePickGroup("Pick Best of 3", "Best:");
+      targetLetters.forEach((l) => {
+        const isSel = draftBest === l;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = isSel ? "pick-btn selected-best" : "pick-btn";
+        btn.setAttribute("data-pick-role", "best");
+        btn.setAttribute("data-pick-letter", l);
+        btn.disabled = locked;
+        btn.textContent = isSel ? `★ ${l}` : l;
+        btn.addEventListener("click", () => {
+          if (!firstPlayCompleted) return;
+          draftBest = l;
+          if (draftWorst === l) draftWorst = null;
+          refreshSelectionAndLayoutInPlace();
+        });
+        bestGroup.appendChild(btn);
+      });
+      nodes.push(bestGroup);
 
-      const worstBtns = targetLetters
-        .map((l) => {
-          const isSel = draftWorst === l;
-          return `<button type="button" class="pick-btn ${isSel ? "selected-worst" : ""}" data-pick-role="worst" data-pick-letter="${l}" ${locked ? "disabled" : ""}>${isSel ? `✕ ${l}` : l}</button>`;
-        })
-        .join("");
+      const worstGroup = makePickGroup("Pick Worst of 3", "Worst:");
+      targetLetters.forEach((l) => {
+        const isSel = draftWorst === l;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = isSel ? "pick-btn selected-worst" : "pick-btn";
+        btn.setAttribute("data-pick-role", "worst");
+        btn.setAttribute("data-pick-letter", l);
+        btn.disabled = locked;
+        btn.textContent = isSel ? `✕ ${l}` : l;
+        btn.addEventListener("click", () => {
+          if (!firstPlayCompleted) return;
+          draftWorst = l;
+          if (draftBest === l) draftBest = null;
+          refreshSelectionAndLayoutInPlace();
+        });
+        worstGroup.appendChild(btn);
+      });
+      nodes.push(worstGroup);
 
-      const orderBadge =
-        st.method === "bws_3" && draftBest && draftWorst && derivedMiddle
-          ? `<span class="badge mono" id="order-summary-badge" aria-label="Complete Ranking Order">Order: ${draftBest} ≻ ${derivedMiddle} ≻ ${draftWorst}</span>`
-          : `<span class="badge mono" id="order-summary-badge" aria-label="Complete Ranking Order">Pick Best &amp; Worst</span>`;
+      const orderBadge = document.createElement("span");
+      orderBadge.className = "badge mono";
+      orderBadge.id = "order-summary-badge";
+      orderBadge.setAttribute("aria-label", "Complete Ranking Order");
+      if (st.method === "bws_3" && draftBest && draftWorst && derivedMiddle) {
+        orderBadge.textContent = `Order: ${draftBest} ≻ ${derivedMiddle} ≻ ${draftWorst}`;
+      } else {
+        orderBadge.textContent = "Pick Best & Worst";
+      }
+      nodes.push(orderBadge);
 
-      const canSubmit = !locked && draftBest && draftWorst && draftBest !== draftWorst && q2Complete;
-
-      return `
-        ${lockBadge}
-        <div class="pick-group" role="group" aria-label="Pick Best of 3">
-          <span class="pick-label">Best:</span>
-          ${bestBtns}
-        </div>
-        <div class="pick-group" role="group" aria-label="Pick Worst of 3">
-          <span class="pick-label">Worst:</span>
-          ${worstBtns}
-        </div>
-        ${orderBadge}
-        <button type="button" class="btn btn-primary" id="btn-submit-item" ${canSubmit ? "" : "disabled"}>
-          Submit &amp; Next ↵
-        </button>`;
+      const canSubmit = !locked && Boolean(draftBest && draftWorst && draftBest !== draftWorst && q2Complete);
+      nodes.push(makeSubmitBtn("Submit & Next ↵", canSubmit));
+      container.replaceChildren(...nodes);
+      return;
     }
 
     if (st.method === "2afc" || st.method === "pairwise") {
       const leftL = st.letters[0] || "A";
       const rightL = st.letters[1] || "B";
-      const unsureBtn =
-        st.method === "pairwise" && st.allow_unsure
-          ? `<button type="button" class="pick-btn ${draftChoice === "unsure" ? "selected-best" : ""}" data-choice="unsure" ${locked ? "disabled" : ""}>${draftChoice === "unsure" ? "★ Unsure" : "Unsure"}</button>`
-          : "";
+      const pairGroup = makePickGroup("Side-by-Side Selection", "Better overall quality:");
+
+      function addChoiceButton(choiceVal, textWhenSelected, textDefault) {
+        const isSel = draftChoice === choiceVal;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = isSel ? "pick-btn selected-best" : "pick-btn";
+        btn.setAttribute("data-choice", choiceVal);
+        btn.disabled = locked;
+        btn.textContent = isSel ? textWhenSelected : textDefault;
+        btn.addEventListener("click", () => {
+          if (!firstPlayCompleted) return;
+          draftChoice = choiceVal;
+          refreshSelectionAndLayoutInPlace();
+        });
+        pairGroup.appendChild(btn);
+      }
+
+      addChoiceButton(leftL, `★ Prefer Left (${leftL})`, `Prefer Left (${leftL})`);
+      addChoiceButton(rightL, `★ Prefer Right (${rightL})`, `Prefer Right (${rightL})`);
+      if (st.method === "pairwise" && st.allow_unsure) {
+        addChoiceButton("unsure", "★ Unsure", "Unsure");
+      }
+      nodes.push(pairGroup);
+
       const canSubmit = !locked && Boolean(draftChoice) && q2Complete;
-      return `
-        ${lockBadge}
-        <div class="pick-group" role="group" aria-label="Side-by-Side Selection">
-          <span class="pick-label">Better overall quality:</span>
-          <button type="button" class="pick-btn ${draftChoice === leftL ? "selected-best" : ""}" data-choice="${leftL}" ${locked ? "disabled" : ""}>${draftChoice === leftL ? "★ " : ""}Prefer Left (${leftL})</button>
-          <button type="button" class="pick-btn ${draftChoice === rightL ? "selected-best" : ""}" data-choice="${rightL}" ${locked ? "disabled" : ""}>${draftChoice === rightL ? "★ " : ""}Prefer Right (${rightL})</button>
-          ${unsureBtn}
-        </div>
-        <button type="button" class="btn btn-primary" id="btn-submit-item" ${canSubmit ? "" : "disabled"}>
-          Submit Pair ↵
-        </button>`;
+      nodes.push(makeSubmitBtn("Submit Pair ↵", canSubmit));
+      container.replaceChildren(...nodes);
+      return;
     }
 
     if (st.method === "abx") {
+      const abxGroup = makePickGroup("ABX Selection", "Clip X matches:");
+      ["A", "B"].forEach((refLet) => {
+        const isSel = draftChoice === refLet;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = isSel ? "pick-btn selected-best" : "pick-btn";
+        btn.setAttribute("data-choice", refLet);
+        btn.disabled = locked;
+        btn.textContent = isSel ? `★ Reference ${refLet}` : `Reference ${refLet}`;
+        btn.addEventListener("click", () => {
+          if (!firstPlayCompleted) return;
+          draftChoice = refLet;
+          refreshSelectionAndLayoutInPlace();
+        });
+        abxGroup.appendChild(btn);
+      });
+      nodes.push(abxGroup);
+
       const canSubmit = !locked && (draftChoice === "A" || draftChoice === "B") && q2Complete;
-      return `
-        ${lockBadge}
-        <div class="pick-group" role="group" aria-label="ABX Selection">
-          <span class="pick-label">Clip X matches:</span>
-          <button type="button" class="pick-btn ${draftChoice === "A" ? "selected-best" : ""}" data-choice="A" ${locked ? "disabled" : ""}>${draftChoice === "A" ? "★ " : ""}Reference A</button>
-          <button type="button" class="pick-btn ${draftChoice === "B" ? "selected-best" : ""}" data-choice="B" ${locked ? "disabled" : ""}>${draftChoice === "B" ? "★ " : ""}Reference B</button>
-        </div>
-        <button type="button" class="btn btn-primary" id="btn-submit-item" ${canSubmit ? "" : "disabled"}>
-          Submit ABX ↵
-        </button>`;
+      nodes.push(makeSubmitBtn("Submit ABX ↵", canSubmit));
+      container.replaceChildren(...nodes);
+      return;
     }
 
     if (st.method === "mos_likert") {
@@ -808,32 +917,37 @@
         { score: 2, label: "2" },
         { score: 1, label: "1" },
       ];
-      const groups = st.letters
-        .map((letKey) => {
-          const curScore = draftLikert[letKey];
-          const btns = scale
-            .map((pt) => {
-              const isSel = Number(curScore) === Number(pt.score);
-              return `<button type="button" class="pick-btn ${isSel ? "selected-best" : ""}" data-likert-letter="${letKey}" data-likert-score="${pt.score}" ${locked ? "disabled" : ""}>${pt.score}</button>`;
-            })
-            .join("");
-          return `<div class="pick-group" role="group" aria-label="MOS Score Clip ${letKey}">
-            <span class="pick-label">Clip ${letKey}:</span>
-            ${btns}
-          </div>`;
-        })
-        .join("");
+      st.letters.forEach((letKey) => {
+        const curScore = draftLikert[letKey];
+        const mosGroup = makePickGroup(`MOS Score Clip ${letKey}`, `Clip ${letKey}:`);
+        scale.forEach((pt) => {
+          const numScore = Number(pt.score);
+          const isSel = Number(curScore) === numScore;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = isSel ? "pick-btn selected-best" : "pick-btn";
+          btn.setAttribute("data-likert-letter", letKey);
+          btn.setAttribute("data-likert-score", String(pt.score));
+          btn.disabled = locked;
+          btn.textContent = String(pt.score);
+          btn.addEventListener("click", () => {
+            if (!firstPlayCompleted) return;
+            draftLikert[letKey] = numScore;
+            refreshSelectionAndLayoutInPlace();
+          });
+          mosGroup.appendChild(btn);
+        });
+        nodes.push(mosGroup);
+      });
+
       const allScored = st.letters.every((l) => draftLikert[l] != null);
       const canSubmit = !locked && allScored && q2Complete;
-      return `
-        ${lockBadge}
-        ${groups}
-        <button type="button" class="btn btn-primary" id="btn-submit-item" ${canSubmit ? "" : "disabled"}>
-          Submit Rating ↵
-        </button>`;
+      nodes.push(makeSubmitBtn("Submit Rating ↵", canSubmit));
+      container.replaceChildren(...nodes);
+      return;
     }
 
-    return "";
+    container.replaceChildren();
   }
 
   // Update selection UI in-place without recreating <video> elements (preserves exact playback frame!)
@@ -886,22 +1000,22 @@
         if (draftBest === letKey) {
           tile.classList.add("picked-best");
           tile.setAttribute("aria-label", `Clip ${letKey} — Selected as Best`);
-          tile.insertAdjacentHTML("beforeend", `<div class="tile-pick-badge tile-pick-best">★ BEST</div>`);
+          appendTilePickBadge(tile, "tile-pick-best", "★ BEST");
         } else if (draftWorst === letKey) {
           tile.classList.add("picked-worst");
           tile.setAttribute("aria-label", `Clip ${letKey} — Selected as Worst`);
-          tile.insertAdjacentHTML("beforeend", `<div class="tile-pick-badge tile-pick-worst">✕ WORST</div>`);
+          appendTilePickBadge(tile, "tile-pick-worst", "✕ WORST");
         } else if (derivedMiddle === letKey) {
           tile.classList.add("picked-middle");
           tile.setAttribute("aria-label", `Clip ${letKey} — Ranked 2nd Automatically`);
-          tile.insertAdjacentHTML("beforeend", `<div class="tile-pick-badge tile-pick-middle">2nd (Auto)</div>`);
+          appendTilePickBadge(tile, "tile-pick-middle", "2nd (Auto)");
         } else {
           tile.setAttribute("aria-label", `Clip ${letKey}`);
         }
       } else if (draftChoice === letKey) {
         tile.classList.add("picked-best");
         tile.setAttribute("aria-label", `Clip ${letKey} — Selected`);
-        tile.insertAdjacentHTML("beforeend", `<div class="tile-pick-badge tile-pick-best">★ SELECTED</div>`);
+        appendTilePickBadge(tile, "tile-pick-best", "★ SELECTED");
       }
     });
 
@@ -915,21 +1029,20 @@
           : `Select one per clip (${st.letters.join(", ")})`;
       }
       document.querySelectorAll("[data-q2-letter]").forEach((btn) => {
-        const l = btn.getAttribute("data-q2-letter");
-        const val = btn.getAttribute("data-q2-val");
-        const opt = st.question2.options.find((o) => o.id === val);
-        const isSel = draftQ2[l] === val;
+        const l = matchAllowedLetter(st, btn.getAttribute("data-q2-letter"));
+        const rawVal = btn.getAttribute("data-q2-val");
+        const opt = st.question2.options.find((o) => o.id === rawVal);
+        const isSel = Boolean(l && opt && draftQ2[l] === opt.id);
         btn.disabled = q2Locked;
-        btn.className = `action-btn ${isSel ? `selected-${val}` : ""}`;
-        btn.textContent = `${isSel ? "✓ " : ""}${opt ? opt.label : val}`;
+        btn.className = isSel && opt ? `action-btn selected-${opt.id}` : "action-btn";
+        btn.textContent = `${isSel ? "✓ " : ""}${opt ? opt.label : ""}`;
       });
     }
 
-    // Re-render vote cluster and rebind vote buttons
+    // Re-render vote cluster using safe DOM node construction
     const voteCluster = document.getElementById("vote-cluster");
     if (voteCluster) {
-      voteCluster.innerHTML = buildVoteClusterHtml(st, derivedMiddle);
-      bindVoteClusterEvents(st);
+      renderVoteClusterDom(voteCluster, st, derivedMiddle);
     }
 
     // Update layout & flip toolbar buttons
@@ -945,64 +1058,24 @@
     });
   }
 
-  function bindVoteClusterEvents(st) {
-    document.querySelectorAll("[data-pick-role]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        if (!firstPlayCompleted) return;
-        const role = btn.getAttribute("data-pick-role");
-        const letter = btn.getAttribute("data-pick-letter");
-        if (role === "best") {
-          draftBest = letter;
-          if (draftWorst === letter) draftWorst = null;
-        } else {
-          draftWorst = letter;
-          if (draftBest === letter) draftBest = null;
-        }
-        refreshSelectionAndLayoutInPlace();
-      });
-    });
-
-    document.querySelectorAll("[data-choice]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        if (!firstPlayCompleted) return;
-        draftChoice = btn.getAttribute("data-choice");
-        refreshSelectionAndLayoutInPlace();
-      });
-    });
-
-    document.querySelectorAll("[data-likert-letter]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        if (!firstPlayCompleted) return;
-        const l = btn.getAttribute("data-likert-letter");
-        const sc = parseFloat(btn.getAttribute("data-likert-score"));
-        draftLikert[l] = sc;
-        refreshSelectionAndLayoutInPlace();
-      });
-    });
-
-    const btnSubmit = document.getElementById("btn-submit-item");
-    if (btnSubmit) {
-      btnSubmit.addEventListener("click", () => submitCurrentItem());
-    }
-  }
-
   function bindActiveStageEvents(st) {
     root.querySelectorAll("[data-action='toggle-theme']").forEach((b) => b.addEventListener("click", toggleTheme));
-    bindVoteClusterEvents(st);
 
     document.querySelectorAll("[data-q2-letter]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        if (!firstPlayCompleted) return;
-        const l = btn.getAttribute("data-q2-letter");
-        const val = btn.getAttribute("data-q2-val");
-        draftQ2[l] = val;
+        if (!firstPlayCompleted || !st.question2) return;
+        const l = matchAllowedLetter(st, btn.getAttribute("data-q2-letter"));
+        const rawVal = btn.getAttribute("data-q2-val");
+        const opt = st.question2.options.find((o) => o.id === rawVal);
+        if (!l || !opt) return;
+        draftQ2[l] = opt.id;
         refreshSelectionAndLayoutInPlace();
       });
     });
 
     document.querySelectorAll("[data-layout-mode]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        manualLayoutOverride = btn.getAttribute("data-layout-mode");
+        manualLayoutOverride = normalizeLayoutOverride(btn.getAttribute("data-layout-mode"));
         // Re-render transport row if switching to/from flip so flip A/B/C buttons appear, while preserving currentTime
         preserveVideoTimeAcrossRerender(() => renderActiveRatingStage(serverState));
       });
@@ -1010,21 +1083,23 @@
 
     document.querySelectorAll("[data-flip-letter]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        activeFlipLetter = btn.getAttribute("data-flip-letter");
+        const matched = matchAllowedLetter(st, btn.getAttribute("data-flip-letter"));
+        if (matched) activeFlipLetter = matched;
         refreshSelectionAndLayoutInPlace();
       });
     });
 
     document.querySelectorAll("[data-zoom]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        activeZoom = btn.getAttribute("data-zoom");
+        activeZoom = normalizeZoomSetting(btn.getAttribute("data-zoom"));
         refreshSelectionAndLayoutInPlace();
       });
     });
 
     document.querySelectorAll("[data-speed]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        playbackSpeed = parseFloat(btn.getAttribute("data-speed"));
+        const parsed = parseFloat(btn.getAttribute("data-speed"));
+        playbackSpeed = parsed === 0.25 ? 0.25 : parsed === 0.5 ? 0.5 : 1.0;
         Object.values(videoElements).forEach((v) => {
           v.playbackRate = playbackSpeed;
         });
@@ -1036,7 +1111,7 @@
 
     document.querySelectorAll("[data-loop-mode]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        loopMode = btn.getAttribute("data-loop-mode");
+        loopMode = btn.getAttribute("data-loop-mode") === "bounce" ? "bounce" : "loop";
         document.querySelectorAll("[data-loop-mode]").forEach((b) => {
           b.classList.toggle("active", b.getAttribute("data-loop-mode") === loopMode);
         });
@@ -1436,6 +1511,10 @@
   // __BLINDPANEL_TEST_HOOKS_SLOT__
 
   loadViewData().catch((err) => {
-    root.innerHTML = `<div style="padding: 20px; color: red;">Failed to load session: ${escapeHtml(err.message)}</div>`;
+    const errDiv = document.createElement("div");
+    errDiv.style.padding = "20px";
+    errDiv.style.color = "red";
+    errDiv.textContent = `Failed to load session: ${err && err.message ? err.message : String(err)}`;
+    root.replaceChildren(errDiv);
   });
 })();

@@ -1,5 +1,7 @@
 # blindpanel
 
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/mcp-tool-shop-org/blindpanel/badge)](https://scorecard.dev/viewer/?uri=github.com/mcp-tool-shop-org/blindpanel)
+
 **Offline, cryptographically sealed, schema-driven human blind-evaluation harness for video and visual generation studies.**
 
 `blindpanel` (`v0.1.0`) is a local-only (`127.0.0.1`), zero-network-dependency evaluation server and offline unblinding toolkit built for rigorous perceptual and physical-plausibility studies (ITU-T BT.500-15, P.910, P.913).

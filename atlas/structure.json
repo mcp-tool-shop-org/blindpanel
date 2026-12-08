@@ -9,8 +9,16 @@
       "externals": 0,
       "files": [
         {
-          "hash": "37024fe37a5d0a7857df872d6596800b8752b30b7227d90256f06844f75635f7",
+          "hash": "d0cf115b652e6754169332d4fb25de66cfdf0c8097e161163ee65bf0d538352d",
+          "path": ".github/dependabot.yml"
+        },
+        {
+          "hash": "ac539ee9435be214303b4a0ee73df2af62157f553931f184b96ce0ddc2203c98",
           "path": ".github/workflows/ci.yml"
+        },
+        {
+          "hash": "43f3ca4ce9507ad940e1a3ada45a96d0062a69c9b1cccff51c2cf4a76cd91798",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -763,22 +771,22 @@
             {
               "in": "validate_and_normalize_config",
               "kind": "raise",
-              "line": 142
+              "line": 124
             },
             {
               "in": "validate_and_normalize_config",
               "kind": "raise",
-              "line": 163
+              "line": 144
             },
             {
               "in": "validate_and_normalize_config",
               "kind": "raise",
-              "line": 172
+              "line": 165
             },
             {
               "in": "validate_and_normalize_config",
               "kind": "raise",
-              "line": 175
+              "line": 174
             },
             {
               "in": "validate_and_normalize_config",
@@ -788,22 +796,22 @@
             {
               "in": "validate_and_normalize_config",
               "kind": "raise",
-              "line": 182
+              "line": 179
             },
             {
               "in": "validate_and_normalize_config",
               "kind": "raise",
-              "line": 191
+              "line": 184
             },
             {
               "in": "validate_and_normalize_config",
               "kind": "raise",
-              "line": 194
+              "line": 193
             },
             {
               "in": "validate_and_normalize_config",
               "kind": "raise",
-              "line": 198
+              "line": 196
             },
             {
               "in": "validate_and_normalize_config",
@@ -818,105 +826,110 @@
             {
               "in": "validate_and_normalize_config",
               "kind": "raise",
-              "line": 218
+              "line": 204
             },
             {
               "in": "validate_and_normalize_config",
               "kind": "raise",
-              "line": 222
+              "line": 220
             },
             {
               "in": "validate_and_normalize_config",
               "kind": "raise",
-              "line": 227
+              "line": 224
             },
             {
               "in": "validate_and_normalize_config",
               "kind": "raise",
-              "line": 232
+              "line": 229
             },
             {
               "in": "validate_and_normalize_config",
               "kind": "raise",
-              "line": 240
+              "line": 234
             },
             {
               "in": "validate_and_normalize_config",
               "kind": "raise",
-              "line": 244
+              "line": 242
             },
             {
               "in": "validate_and_normalize_config",
               "kind": "raise",
-              "line": 251
+              "line": 246
             },
             {
               "in": "validate_and_normalize_config",
               "kind": "raise",
-              "line": 281
+              "line": 253
             },
             {
               "in": "validate_and_normalize_config",
               "kind": "raise",
-              "line": 359
+              "line": 283
+            },
+            {
+              "in": "validate_and_normalize_config",
+              "kind": "raise",
+              "line": 361
             },
             {
               "in": "verify_no_adjacent_prompts",
               "kind": "raise",
-              "line": 523
+              "line": 525
             },
             {
               "in": "verify_bws3_counterbalancing",
               "kind": "raise",
-              "line": 546
+              "line": 548
             },
             {
               "in": "verify_bws3_counterbalancing",
               "kind": "raise",
-              "line": 562
+              "line": 564
             },
             {
               "in": "verify_bws3_counterbalancing",
               "kind": "raise",
-              "line": 565
+              "line": 567
             },
             {
               "in": "verify_bws3_counterbalancing",
               "kind": "raise",
-              "line": 575
+              "line": 577
             },
             {
               "in": "verify_bws3_counterbalancing",
               "kind": "raise",
-              "line": 579
+              "line": 581
             },
             {
               "in": "verify_bws3_counterbalancing",
               "kind": "raise",
-              "line": 585
+              "line": 587
             },
             {
               "in": "verify_bws3_counterbalancing",
               "kind": "raise",
-              "line": 589
+              "line": 591
             },
             {
               "in": "verify_bws3_counterbalancing",
               "kind": "raise",
-              "line": 596
+              "line": 598
             },
             {
               "in": "verify_bws3_counterbalancing",
               "kind": "raise",
-              "line": 600
+              "line": 602
             },
             {
               "in": "verify_bws3_counterbalancing",
               "kind": "raise",
-              "line": 605
+              "line": 607
             }
           ],
-          "hash": "d4fa112eb317a25a4dea9d7b0ab33e0df9ce09de86b279a0f865954b8fc875c6",
+          "hash": "99c862b44a9b9dbfb698196bf8d9ceddde60b0e119da71cecc3cae63819580ed",
           "path": "blindpanel/schema.py"
         },
         {
@@ -933,195 +946,200 @@
             {
               "in": "probe_clip_shape",
               "kind": "raise",
-              "line": 153
+              "line": 154
             },
             {
               "in": "_load_arm_map_at_session_start",
               "kind": "raise",
-              "line": 186
+              "line": 187
             },
             {
               "in": "_load_arm_map_at_session_start",
               "kind": "raise",
-              "line": 190
+              "line": 191
             },
             {
               "in": "_load_arm_map_at_session_start",
               "kind": "raise",
-              "line": 196
+              "line": 197
             },
             {
               "in": "_hydrate_item_clips",
               "kind": "raise",
-              "line": 296
+              "line": 297
             },
             {
               "in": "_hydrate_item_clips",
               "kind": "except",
-              "line": 309
+              "line": 310
             },
             {
               "in": "_hydrate_item_clips",
               "kind": "raise",
-              "line": 310
+              "line": 311
             },
             {
               "in": "_verify_all_clips_against_sealed_manifest",
               "kind": "raise",
-              "line": 481
+              "line": 482
             },
             {
               "in": "_verify_all_clips_against_sealed_manifest",
               "kind": "raise",
-              "line": 493
+              "line": 494
             },
             {
               "in": "_verify_all_clips_against_sealed_manifest",
               "kind": "raise",
-              "line": 496
+              "line": 497
             },
             {
               "in": "_verify_all_clips_against_sealed_manifest",
               "kind": "raise",
-              "line": 503
+              "line": 504
             },
             {
               "in": "_verify_all_clips_against_sealed_manifest",
               "kind": "raise",
-              "line": 515
+              "line": 516
             },
             {
               "in": "_verify_all_clips_against_sealed_manifest",
               "kind": "raise",
-              "line": 523
+              "line": 524
             },
             {
               "in": "record_preflight_override",
               "kind": "raise",
-              "line": 685
+              "line": 686
             },
             {
               "in": "start_session",
               "kind": "raise",
-              "line": 880
+              "line": 881
             },
             {
               "in": "submit_rating",
               "kind": "raise",
-              "line": 912
+              "line": 913
             },
             {
               "in": "submit_rating",
               "kind": "raise",
-              "line": 916
+              "line": 917
             },
             {
               "in": "submit_rating",
               "kind": "raise",
-              "line": 927
+              "line": 928
             },
             {
               "in": "submit_rating",
               "kind": "raise",
-              "line": 932
+              "line": 933
             },
             {
               "in": "submit_rating",
               "kind": "raise",
-              "line": 944
+              "line": 945
             },
             {
               "in": "submit_rating",
               "kind": "raise",
-              "line": 946
+              "line": 947
             },
             {
               "in": "submit_rating",
               "kind": "raise",
-              "line": 974
+              "line": 975
             },
             {
               "in": "submit_rating",
               "kind": "raise",
-              "line": 976
+              "line": 977
             },
             {
               "in": "submit_rating",
               "kind": "raise",
-              "line": 997
+              "line": 998
             },
             {
               "in": "submit_rating",
               "kind": "raise",
-              "line": 1029
+              "line": 1030
             },
             {
               "in": "submit_rating",
               "kind": "raise",
-              "line": 1055
+              "line": 1056
             },
             {
               "in": "submit_rating",
               "kind": "raise",
-              "line": 1058
+              "line": 1059
             },
             {
               "in": "submit_rating",
               "kind": "raise",
-              "line": 1063
+              "line": 1064
             },
             {
               "in": "submit_rating",
               "kind": "raise",
-              "line": 1066
+              "line": 1067
             },
             {
               "in": "submit_rating",
               "kind": "raise",
-              "line": 1091
+              "line": 1092
+            },
+            {
+              "in": "_sanitize_header_filename",
+              "kind": "raise",
+              "line": 1229
             },
             {
               "in": "_send_file",
               "kind": "raise",
-              "line": 1265
+              "line": 1282
             },
             {
               "in": "_send_file",
               "kind": "except",
-              "line": 1277
+              "line": 1294
             },
             {
               "in": "do_POST",
               "kind": "except",
-              "line": 1369
+              "line": 1386
             },
             {
               "in": "do_POST",
               "kind": "except",
-              "line": 1409
+              "line": 1426
             },
             {
               "in": "do_POST",
               "kind": "except",
-              "line": 1480
+              "line": 1497
             },
             {
               "in": "do_POST",
               "kind": "except",
-              "line": 1490
+              "line": 1507
             },
             {
               "in": "main",
               "kind": "except",
-              "line": 1595
+              "line": 1612
             },
             {
               "in": "main",
               "kind": "except",
-              "line": 1625
+              "line": 1642
             }
           ],
-          "hash": "bca613304fa06c0813b15848535dccfa304659c912abf97ed9bd9343d1bdd6f9",
+          "hash": "cea67cb485ee5d98748a940321dce4a98db4648c069430b232d672e3f36d1b19",
           "importsFiles": [
             "blindpanel/cosmos3_study.py",
             "blindpanel/schema.py",
@@ -1135,60 +1153,60 @@
             {
               "in": "apiGet",
               "kind": "throw",
-              "line": 108
+              "line": 131
             },
             {
               "in": "apiPost",
               "kind": "throw",
-              "line": 121
+              "line": 144
             },
             {
               "in": "restore",
               "kind": "catch",
-              "line": 1088
+              "line": 1163
             },
             {
               "in": "syncFollowersToLead",
               "kind": "catch",
-              "line": 1122
+              "line": 1197
             },
             {
               "in": "updateScrubberAndUnlock",
               "kind": "catch",
-              "line": 1148
+              "line": 1223
             },
             {
               "in": "setupSynchronizedVideos",
               "kind": "catch",
-              "line": 1162
+              "line": 1237
             },
             {
               "in": "setupSynchronizedVideos",
               "kind": "catch",
-              "line": 1197
+              "line": 1272
             },
             {
               "in": "setupSynchronizedVideos",
               "kind": "catch",
-              "line": 1228
+              "line": 1303
             },
             {
               "in": "stepFrames",
               "kind": "catch",
-              "line": 1242
+              "line": 1317
             },
             {
               "in": "setupSynchronizedVideos",
               "kind": "catch",
-              "line": 1263
+              "line": 1338
             },
             {
               "in": "submitCurrentItem",
               "kind": "catch",
-              "line": 1298
+              "line": 1373
             }
           ],
-          "hash": "b53bb991fa682fe4133e767dc6e8401676b2cffce1272668651f926e251f5726",
+          "hash": "827cbb1d1ef33fd92ec6d6a8f133007c241d38dcb7264054fa9da258c33c56ac",
           "path": "blindpanel/static/app.js"
         },
         {
@@ -1312,7 +1330,7 @@
       "testRunners": [
         "pytest"
       ],
-      "testedBy": 5,
+      "testedBy": 6,
       "unresolvedSites": 0
     },
     {
@@ -1402,6 +1420,83 @@
       "externals": 0,
       "files": [
         {
+          "hash": "2fec5652d0b8d537f8f418e318058362edcbb0a937c202cb78178750d0d83244",
+          "noStatements": true,
+          "path": "fuzz/__init__.py"
+        },
+        {
+          "exports": [
+            "TestOneInput",
+            "main"
+          ],
+          "failurePaths": [
+            {
+              "kind": "except",
+              "line": 11
+            },
+            {
+              "in": "_fuzz_raw_json_parsers",
+              "kind": "except",
+              "line": 85
+            },
+            {
+              "in": "_fuzz_raw_json_parsers",
+              "kind": "except",
+              "line": 94
+            },
+            {
+              "in": "_fuzz_raw_json_parsers",
+              "kind": "except",
+              "line": 100
+            },
+            {
+              "in": "_fuzz_structured_schema_and_replay",
+              "kind": "except",
+              "line": 112
+            },
+            {
+              "in": "_fuzz_structured_schema_and_replay",
+              "kind": "except",
+              "line": 142
+            },
+            {
+              "in": "main",
+              "kind": "raise",
+              "line": 209
+            }
+          ],
+          "hash": "04a430f1f5b5d48c0934c93dcbc86b6916801484f2630460b766850265f41069",
+          "importsFiles": [
+            "blindpanel/leak_guard.py",
+            "blindpanel/schema.py",
+            "blindpanel/server.py",
+            "blindpanel/unblind.py"
+          ],
+          "path": "fuzz/fuzz_blindpanel.py"
+        }
+      ],
+      "globs": [
+        "fuzz/**"
+      ],
+      "importConfidence": "full",
+      "name": "fuzz",
+      "origin": "authored",
+      "role": "test",
+      "testRunners": [
+        "pytest"
+      ],
+      "testedBy": 1,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
           "hash": "20e1ff40ecb09134230c9f69df4c0e054e4cb53c469cbb95401a7759af06c02a",
           "path": ".gitignore"
         },
@@ -1410,15 +1505,19 @@
           "path": "CHANGELOG.md"
         },
         {
+          "hash": "4077e90b4537655521dd938636ead470d94982bff23d0e65dea9bb932d814094",
+          "path": "CONTRIBUTING.md"
+        },
+        {
           "hash": "367e5141e4f5884e5791c4021f33a9faa958840a5decf44e1b273a87aad1c459",
           "path": "LICENSE"
         },
         {
-          "hash": "0d84eef3b960e75aa2cd291a86f612f3a2f108e56f4c3c5947cc66c64da5387e",
+          "hash": "dce0d35123d9bdb35963560101938fd9647b973ea5e16b01c23ae67b721d4a55",
           "path": "README.md"
         },
         {
-          "hash": "4eaface07cf2cffc6f43a6ac22466466a4f4987dffce0152c045eece838b7365",
+          "hash": "d6f47d8cc21b52d81e950b42db6fee4c24035aa90478873cacdbc8b393cf81e5",
           "path": "SECURITY.md"
         },
         {
@@ -1426,8 +1525,12 @@
           "path": "codecov.yml"
         },
         {
-          "hash": "9ffe82f3ede750e0c02138528828e6807c7c0155bced59297cecaba9926d96e4",
+          "hash": "5753ae09ba6d20a0770e8b32fe47acb860e4263a2667e049e212ef90c3c88c7b",
           "path": "pyproject.toml"
+        },
+        {
+          "hash": "450eea5f2275fe7b8b4ed19c047ed571576ae74ab114a909095219b3f80e6d55",
+          "path": "uv.lock"
         }
       ],
       "globs": [
@@ -1467,7 +1570,7 @@
           "path": "scripts/capture_mock_screenshots.py"
         },
         {
-          "hash": "4d32583adf2df114a1285eec700c72011068d6cea556936b55247a1bddc5d314",
+          "hash": "976e9fa14650f1d1abe0eff3acd3732e2d186dc624e3eda97c7b3d872e3266cc",
           "path": "scripts/verify.sh"
         }
       ],
@@ -1544,7 +1647,7 @@
           "exports": [
             "test_e2e_browser_flow_detail_visibility_resume_and_unblind_on_mock_clips"
           ],
-          "hash": "eefeac697c02986f15729160f5ca47518f7e208ce56316632af29d8956a55548",
+          "hash": "35d95cd5875540f23d238f7eef4a589dd207fbe37cc868f78ac54fd311357dc9",
           "importsFiles": [
             "blindpanel/mock_clips.py",
             "blindpanel/server.py",
@@ -1557,10 +1660,24 @@
         },
         {
           "exports": [
+            "test_fuzz_blindpanel_deterministic_prng_sweep",
+            "test_fuzz_blindpanel_seed_corpus"
+          ],
+          "hash": "e0ec41ca2eb30ebae523ad17ea2bcfb1c04f6af6ffdc572362a95deb6aff42c0",
+          "importsFiles": [
+            "fuzz/fuzz_blindpanel.py"
+          ],
+          "path": "tests/test_fuzz_corpus.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
+        },
+        {
+          "exports": [
             "test_amendment_a_ui_shortcuts_and_700ms_curtain",
             "test_arm_map_flag_and_leak_guard_protection",
             "test_css_and_static_minimum_font_size_12px",
             "test_no_external_urls_in_static_assets",
+            "test_operator_export_prevents_http_response_splitting",
             "test_production_served_js_contains_zero_test_hooks_or_operator_code",
             "test_rater_port_full_mock_session_crawl",
             "test_repository_leak_guard_catches_all_five_leak_classes_in_scratch_dir",
@@ -1569,7 +1686,7 @@
             "test_separate_rater_and_operator_surfaces_and_export_removal",
             "test_unblind_validates_sealed_manifest_sha256_and_refuses_on_mismatch"
           ],
-          "hash": "532b3e2b38c827239cd8c3450204e993d32c6a4fab60dd7157d42239bda5b0a7",
+          "hash": "839d2c18ca020b6775e7c832180a8514565492fec03a6ffaba860b48e1ea1305",
           "importOrder": [
             "blindpanel/leak_guard.py",
             "blindpanel/server.py",
@@ -1602,7 +1719,7 @@
             "test_schema_rejects_invalid_and_unsealed_public_configs",
             "test_session_with_public_design_config_and_clips_dir"
           ],
-          "hash": "058a5a700dea4c9078743c5eed44af28d296199a3022510c42fa9f41c97b7d60",
+          "hash": "0fcd465ea11f4d9a79abb5010a32ab3d36a505b6c959655bbd5830662d4d87b4",
           "importsFiles": [
             "blindpanel/cosmos3_study.py",
             "blindpanel/mock_clips.py",
@@ -1634,25 +1751,23 @@
   ],
   "doors": [
     {
-      "checksCount": 2,
+      "checksCount": 3,
       "commands": [
         {
           "dir": "",
           "job": "lint-and-test",
           "programs": [
-            "pip",
-            "playwright",
-            "python"
+            "uv"
           ],
-          "step": "Install dependencies and Playwright Chromium"
+          "step": "Install locked dependencies and Playwright Chromium"
         },
         {
           "dir": "",
           "job": "lint-and-test",
           "programs": [
-            "bash"
+            "uv"
           ],
-          "step": "Run verification script (ruff + pytest + coverage)"
+          "step": "Run lint, leak guard, and strict test suite"
         },
         {
           "dir": "",
@@ -1726,14 +1841,19 @@
           "files": 10
         },
         {
-          "boundary": "scripts",
+          "boundary": "fuzz",
           "depth": 0,
           "files": 2
         },
         {
+          "boundary": "scripts",
+          "depth": 0,
+          "files": 1
+        },
+        {
           "boundary": "tests",
           "depth": 0,
-          "files": 5
+          "files": 6
         }
       ],
       "readers": [
@@ -1755,33 +1875,30 @@
           "directory": true,
           "job": "lint-and-test",
           "path": "blindpanel/",
-          "runKind": "checks",
-          "via": "scripts/verify.sh"
+          "runKind": "checks"
         },
         {
           "job": "lint-and-test",
           "path": "blindpanel/leak_guard.py",
-          "runKind": "executes",
-          "via": "scripts/verify.sh"
-        },
-        {
-          "directory": true,
-          "job": "lint-and-test",
-          "path": "scripts/",
-          "runKind": "checks",
-          "via": "scripts/verify.sh"
-        },
-        {
-          "job": "lint-and-test",
-          "path": "scripts/verify.sh",
           "runKind": "executes"
         },
         {
           "directory": true,
           "job": "lint-and-test",
+          "path": "fuzz/",
+          "runKind": "checks"
+        },
+        {
+          "directory": true,
+          "job": "lint-and-test",
+          "path": "scripts/",
+          "runKind": "checks"
+        },
+        {
+          "directory": true,
+          "job": "lint-and-test",
           "path": "tests/",
-          "runKind": "executes",
-          "via": "scripts/verify.sh"
+          "runKind": "executes"
         }
       ],
       "runsCount": 5,
@@ -1801,14 +1918,11 @@
         {
           "config": "pyproject.toml",
           "coverage": true,
-          "files": 5,
+          "files": 6,
           "job": "lint-and-test",
           "junit": true,
           "runner": "pytest",
-          "step": "Run verification script (ruff + pytest + coverage)",
-          "through": [
-            "scripts/verify.sh"
-          ]
+          "step": "Run lint, leak guard, and strict test suite"
         }
       ],
       "triggers": [
@@ -1826,9 +1940,11 @@
             "blindpanel/**",
             "codecov.yml",
             "configs/**",
+            "fuzz/**",
             "pyproject.toml",
             "scripts/**",
-            "tests/**"
+            "tests/**",
+            "uv.lock"
           ]
         },
         {
@@ -1839,8 +1955,78 @@
         "actions/checkout",
         "actions/setup-node",
         "actions/setup-python",
+        "astral-sh/setup-uv",
         "codecov/codecov-action",
         "codecov/test-results-action"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "37 8 * * 4",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
       ],
       "usesWorkflowToken": false
     },
@@ -2074,6 +2260,11 @@
   ],
   "edges": [
     {
+      "from": "fuzz",
+      "kind": "file",
+      "to": "blindpanel"
+    },
+    {
       "from": "scripts",
       "kind": "file",
       "to": "blindpanel"
@@ -2083,12 +2274,18 @@
       "fromTests": true,
       "kind": "file",
       "to": "blindpanel"
+    },
+    {
+      "from": "tests",
+      "fromTests": true,
+      "kind": "file",
+      "to": "fuzz"
     }
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "5601879d541e22cc4c28bdad675b66e5e60fb794",
-    "tracked": 37
+    "commit": "f5401732e6bf1487aff68f9c4972090732d0ea7d",
+    "tracked": 44
   },
   "landings": [
     {
@@ -2326,12 +2523,34 @@
           "confidence": "ast"
         }
       ]
+    },
+    {
+      "readers": [
+        {
+          "by": "CONTRIBUTING.md",
+          "call": "--ignore",
+          "confidence": "text"
+        }
+      ],
+      "target": "tests/test_display_follow_ups.py",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "CONTRIBUTING.md",
+          "call": "--ignore",
+          "confidence": "text"
+        }
+      ],
+      "target": "tests/test_e2e_browser.py",
+      "writers": []
     }
   ],
   "overlaps": [],
   "packageFacts": 1,
   "submodules": [],
   "symlinks": [],
-  "testFiles": 5,
+  "testFiles": 6,
   "unassigned": []
 }
