@@ -1,6 +1,7 @@
 # blindpanel
 
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/mcp-tool-shop-org/blindpanel/badge)](https://scorecard.dev/viewer/?uri=github.com/mcp-tool-shop-org/blindpanel)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17741/badge)](https://www.bestpractices.dev/projects/17741)
 
 **Offline, cryptographically sealed, schema-driven human blind-evaluation harness for video and visual generation studies.**
 
