@@ -426,6 +426,9 @@ def test_unblind_validates_sealed_manifest_sha256_and_refuses_on_mismatch(tmp_pa
     tampered_smap["sealed_manifest"][0]["original_sha256"] = "0" * 64
     with pytest.raises(ValueError, match="sealed_manifest|sha256|Tamper"):
         unblind_session(tampered_smap, [])
+    tampered_smap["sealed_manifest"][0]["original_sha256"] = "a" * 64
+    with pytest.raises(ValueError, match="Tamper check failed on sealed_manifest_sha256"):
+        unblind_session(tampered_smap, [])
 
 
 def test_rater_port_full_mock_session_crawl(tmp_path: Path) -> None:

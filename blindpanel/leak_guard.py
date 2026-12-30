@@ -20,6 +20,7 @@ import sys
 from pathlib import Path
 from typing import List, Optional
 
+from blindpanel._cli import input_errors
 from blindpanel.mock_clips import MOCK_CLIP_MARKER, read_png_mock_marker
 
 IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp"}
@@ -239,6 +240,7 @@ def scan_repository(repo_root: str | Path) -> List[str]:
     return all_violations
 
 
+@input_errors
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="Run blindpanel repository leak guard.")
     parser.add_argument(
@@ -249,6 +251,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     )
     args = parser.parse_args(argv)
 
+    if not os.path.isdir(args.target_dir):
+        raise ValueError(f"Missing scan directory: {args.target_dir}")
     violations = scan_repository(args.target_dir)
     if violations:
         print(f"LEAK GUARD FAILED ({len(violations)} violation(s)):", file=sys.stderr)

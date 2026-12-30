@@ -56,6 +56,8 @@ from blindpanel.unblind import (
     canonical_sealed_manifest_sha256,
     load_jsonl_safe,
     reconstruct_session_answers,
+    validate_events,
+    validate_session,
 )
 
 # Explicit route tables for the Rater port and the separate Operator port (used by handlers and crawl tests)
@@ -254,7 +256,6 @@ class BlindPanelSession:
 
         self._hydrate_item_clips(arm_map=loaded_arm_map)
         self.sealed_map = self._init_or_load_sealed_store(arm_map=loaded_arm_map)
-        self._verify_all_clips_against_sealed_manifest()
 
         # Runtime state for Live ("live") and Pilot ("pilot") modes
         self.events_by_mode: Dict[str, List[Dict[str, Any]]] = {"live": [], "pilot": []}
@@ -339,7 +340,12 @@ class BlindPanelSession:
                 and len(existing.get("rows", [])) == len(self.flat_items)
                 and isinstance(existing.get("sealed_manifest"), list)
             ):
+                if arm_map is not None and existing.get("arm_map") != arm_map:
+                    raise ValueError("Session arm map changed. Use a new sealed store.")
+                self.session_sha256 = validate_session(existing)
+                self._verify_all_clips_against_sealed_manifest(existing)
                 return existing
+            raise ValueError("Sealed session configuration changed. Use a new sealed store.")
 
         # Generate a fresh 256-bit (>= 128-bit) cryptographic secret seed via `secrets`
         secret_seed_bytes = secrets.token_bytes(32)
@@ -461,14 +467,16 @@ class BlindPanelSession:
         if arm_map is not None:
             smap["arm_map"] = dict(arm_map)
 
+        self._verify_all_clips_against_sealed_manifest(smap)
+        self.session_sha256 = validate_session(smap)
         sealed_dir = os.path.dirname(self.sealed_map_path)
         if sealed_dir:
             os.makedirs(sealed_dir, exist_ok=True)
-        with open(self.sealed_map_path, "w", encoding="utf-8") as f:
+        with open(self.sealed_map_path, "x", encoding="utf-8") as f:
             json.dump(smap, f, indent=2)
         return smap
 
-    def _verify_all_clips_against_sealed_manifest(self) -> None:
+    def _verify_all_clips_against_sealed_manifest(self, sealed_map: Dict[str, Any]) -> None:
         """Verify every clip exists on disk, matches its `original_sha256` in the sealed manifest,
         and (optionally) matches `clip_spec` geometry/frame count via ffprobe."""
         checked_cache: Dict[str, str] = {}
@@ -477,7 +485,7 @@ class BlindPanelSession:
         expected_frames = int(self.clip_spec.get("frames", 61))
         expected_fps = str(self.clip_spec.get("fps", "24.0000"))
 
-        manifest_entries = self.sealed_map.get("sealed_manifest", [])
+        manifest_entries = sealed_map.get("sealed_manifest", [])
         if not manifest_entries:
             raise ValueError("REFUSED AT LOAD: sealed_manifest is empty")
 
@@ -532,6 +540,7 @@ class BlindPanelSession:
 
     def _load_or_init_mode(self, mode: str, path: str) -> None:
         events, truncated = load_jsonl_safe(path)
+        validate_events(events, self.session_sha256)
         if truncated > 0:
             with open(path, "w", encoding="utf-8") as f:
                 for ev in events:
@@ -542,6 +551,7 @@ class BlindPanelSession:
     def _append_event(self, mode: str, event: Dict[str, Any]) -> None:
         event["ts_utc"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
         event["mode"] = mode
+        event["session_sha256"] = self.session_sha256
         path = self.answers_path if mode == "live" else self.pilot_answers_path
         out_dir = os.path.dirname(path)
         if out_dir:

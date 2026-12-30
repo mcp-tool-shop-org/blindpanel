@@ -24,6 +24,8 @@ import time
 from pathlib import Path
 from typing import Any, Dict, List, NamedTuple, Optional, Protocol, Sequence, Tuple
 
+from blindpanel._cli import input_errors
+
 # Enforce CPU-only environment before any deep-learning library import
 os.environ["CUDA_VISIBLE_DEVICES"] = "-1"
 os.environ["HIP_VISIBLE_DEVICES"] = "-1"
@@ -1520,5 +1522,8 @@ def main(
     return 0
 
 
+cli_entry = input_errors(main)
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(cli_entry())

@@ -50,6 +50,21 @@ def _make_dummy_clips(tmp_path: Path, arms: List[str], cells: List[str]) -> Dict
     return out
 
 
+def test_cli_missing_inputs(tmp_path, capsys):
+    from blindpanel import composition_divergence, cosmos3_study, leak_guard
+
+    absent = str(tmp_path / "absent")
+    sealed = tmp_path / "map.json"
+    sealed.write_text("{}", encoding="utf-8")
+    assert leak_guard.main([absent]) == 2
+    assert unblind_main(["--sealed-map", str(sealed), "--answers", absent]) == 2
+    assert cosmos3_study.main(["--out", str(tmp_path)]) == 2
+    assert composition_divergence.cli_entry([
+        "--clips", absent, "--hashes", absent, "--out-dir", str(tmp_path / "out"), "--use-stub-encoder",
+    ]) == 2
+    assert capsys.readouterr().err.count("Error:") == 4
+
+
 def test_public_study_design_config_and_session_counterbalancing() -> None:
     """Verify the public Cosmos 3 Amendment A study config holds zero study blinding data
     and that session-start counterbalancing from a fresh 256-bit secret seed satisfies all Amendment A rules:
@@ -221,6 +236,33 @@ def test_session_with_public_design_config_and_clips_dir(tmp_path: Path) -> None
     first_manifest_entry = smap["sealed_manifest"][0]
     assert {"arm", "original_sha256", "salted_name"} <= set(first_manifest_entry.keys())
     assert first_manifest_entry["salted_name"].startswith("clip_")
+
+    original = sealed_path.read_bytes()
+    kwargs = dict(config_path=str(cfg_path), clips_dir=str(clips_dir),
+                  sealed_map_path=str(sealed_path), answers_path=str(ans_path))
+    for field in ("sealed_manifest_sha256", "sealed_manifest"):
+        incomplete = {k: v for k, v in smap.items() if k != field}
+        with pytest.raises(ValueError, match="sealed_manifest"):
+            unblind_session(incomplete, [])
+        sealed_path.write_text(json.dumps(incomplete), encoding="utf-8")
+        with pytest.raises(ValueError):
+            BlindPanelSession(**kwargs)
+    sealed_path.write_bytes(original)
+    changed = dict(cfg, title="A different session")
+    cfg_path.write_text(json.dumps(changed), encoding="utf-8")
+    with pytest.raises(ValueError, match="configuration changed"):
+        BlindPanelSession(**kwargs)
+    assert sealed_path.read_bytes() == original
+    cfg_path.write_text(json.dumps(cfg), encoding="utf-8")
+    session.start_session()
+    other = BlindPanelSession(**(kwargs | {"sealed_map_path": str(tmp_path / "different.bin"),
+                                         "answers_path": str(tmp_path / "different.jsonl")}))
+    events, _ = load_jsonl_safe(str(ans_path))
+    assert events[0]["session_sha256"] == session.session_sha256
+    with pytest.raises(ValueError, match="binding"):
+        unblind_session(other.sealed_map, events)
+    with pytest.raises(ValueError, match="binding"):
+        BlindPanelSession(**(kwargs | {"sealed_map_path": other.sealed_map_path}))
 
     # Check public state uses salted clip URLs
     pub = session.get_public_state()
