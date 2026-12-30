@@ -181,7 +181,7 @@ def test_e2e_browser_flow_detail_visibility_resume_and_unblind_on_mock_clips(tmp
 
         exe = _find_browser_executable()
         with sync_playwright() as p:
-            launch_kwargs = {"headless": True}
+            launch_kwargs = {"headless": True, "args": ["--disable-gpu", "--renderer-process-limit=1"]}
             if exe:
                 launch_kwargs["executable_path"] = exe
             browser = p.chromium.launch(**launch_kwargs)
@@ -220,8 +220,20 @@ def test_e2e_browser_flow_detail_visibility_resume_and_unblind_on_mock_clips(tmp
             best0 = a2l_item0["ARM_1"]
             mid0 = a2l_item0["ARM_2"]
             worst0 = a2l_item0["ARM_3"]
+            help_btn = page.locator("#btn-shortcuts")
+            help_btn.focus()
+            page.keyboard.press("Space")
+            page.locator("dialog[open]").wait_for()
+            page.get_by_role("checkbox", name="Enable keyboard shortcuts for this session").uncheck()
+            page.keyboard.press("Escape")
+            page.wait_for_selector("#btn-shortcuts:focus")
+            page.keyboard.press("Enter")
+            page.get_by_role("checkbox", name="Enable keyboard shortcuts for this session").check()
+            page.get_by_role("button", name="Close", exact=True).click()
             page.click(f'[data-pick-role="best"][data-pick-letter="{best0}"]')
+            assert page.locator('[data-pick-role="best"]:focus').get_attribute("aria-pressed") == "true"
             page.click(f'[data-pick-role="worst"][data-pick-letter="{worst0}"]')
+            assert page.locator('[data-pick-role="worst"]:focus').get_attribute("data-pick-letter") == worst0
             assert f"Order: {best0} ≻ {mid0} ≻ {worst0}" in page.inner_text("#order-summary-badge")
 
             page.click(f'[data-q2-letter="{best0}"][data-q2-val="yes"]')

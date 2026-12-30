@@ -44,7 +44,7 @@ blindpanel = "blindpanel.server:main"
 blindpanel-unblind = "blindpanel.unblind:main"
 blindpanel-build-cosmos3 = "blindpanel.cosmos3_study:main"
 blindpanel-leak-guard = "blindpanel.leak_guard:main"
-blindpanel-composition-divergence = "blindpanel.composition_divergence:main"
+blindpanel-composition-divergence = "blindpanel.composition_divergence:cli_entry"
 
 [tool.hatch.build.targets.wheel]
 packages = ["blindpanel"]

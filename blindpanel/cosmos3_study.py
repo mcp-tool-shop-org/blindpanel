@@ -18,6 +18,7 @@ import os
 import sys
 from typing import Any, Dict, List, Optional, Tuple
 
+from blindpanel._cli import input_errors
 from blindpanel.schema import (
     AMENDMENT_A_Q2_OPTIONS,
     AMENDMENT_A_Q2_PROMPT,
@@ -367,6 +368,7 @@ def discover_clips_in_dir(
     return resolved_arms
 
 
+@input_errors
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(
         description="Write the public Cosmos 3 Amendment A study design config (no study blinding data)."

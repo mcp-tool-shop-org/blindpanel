@@ -93,4 +93,14 @@ bash scripts/verify.sh
 ## License & Third-Party Notice
 
 Licensed under the [MIT License](LICENSE).
-`blindpanel` bundles zero third-party UI libraries, fonts, or runtime dependencies; all HTML, CSS, JavaScript, and Python runtime code is original MIT-licensed code.
+The UI bundles no third-party libraries or fonts. The Python runtime requires NumPy and Pillow.
+
+The installed commands accept `--help` for arguments.
+
+- `blindpanel` serves a local session.
+- `blindpanel-build-cosmos3` builds a study.
+- `blindpanel-leak-guard` checks an existing directory.
+- `blindpanel-composition-divergence` measures composition differences.
+- `blindpanel-unblind` checks a sealed map and its matching answers before exporting results.
+
+Keep each session’s configuration, sealed store and answer log together. New events carry a digest of the sealed map. This detects mismatched files but does not authenticate the operator. Earlier unbound logs require their original reader. Preserve the original files and use fresh paths when changing a study.

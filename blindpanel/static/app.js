@@ -647,7 +647,7 @@
 
         <div class="brand-group">
           ${st.can_undo ? `<button type="button" class="btn btn-sm" id="btn-undo" title="Undo previous item rating">↶ Undo</button>` : ""}
-          <button type="button" class="btn btn-sm" id="btn-shortcuts" title="Keyboard shortcuts: 1-3 / A-C pick Best (or flip clip in 1:1 Flip mode), Shift+1-3 / Shift+A-C pick Worst, Y/P/N action progress, Space play/pause, Left/Right step frame, Enter submit, F flag flawed" aria-label="Keyboard Shortcuts">
+          <button type="button" class="btn btn-sm" id="btn-shortcuts" aria-haspopup="dialog" title="Keyboard shortcuts: 1-3 / A-C pick Best (or flip clip in 1:1 Flip mode), Shift+1-3 / Shift+A-C pick Worst, Y/P/N action progress, Space play/pause, Left/Right step frame, Enter submit, F flag flawed" aria-label="Keyboard Shortcuts">
             ? Shortcuts
           </button>
           <button type="button" class="btn btn-sm" data-action="toggle-theme">Light / Dark</button>
@@ -752,6 +752,19 @@
 
   function renderVoteClusterDom(container, st, derivedMiddle) {
     const nodes = [];
+    const active = document.activeElement;
+    const offset = Array.from(container.querySelectorAll("button")).indexOf(active);
+    function commit() {
+      for (const group of nodes) {
+        for (const button of group.querySelectorAll(".pick-btn")) {
+          button.setAttribute("aria-pressed", String([...button.classList].some(c => c.startsWith("selected"))));
+        }
+      }
+      container.replaceChildren(...nodes);
+      if (offset >= 0) {
+        container.querySelectorAll("button")[offset]?.focus({ preventScroll: true });
+      }
+    }
     const locked = !firstPlayCompleted;
     if (locked) {
       const lockBadge = document.createElement("span");
@@ -846,7 +859,7 @@
 
       const canSubmit = !locked && Boolean(draftBest && draftWorst && draftBest !== draftWorst && q2Complete);
       nodes.push(makeSubmitBtn("Submit & Next ↵", canSubmit));
-      container.replaceChildren(...nodes);
+      commit();
       return;
     }
 
@@ -880,7 +893,7 @@
 
       const canSubmit = !locked && Boolean(draftChoice) && q2Complete;
       nodes.push(makeSubmitBtn("Submit Pair ↵", canSubmit));
-      container.replaceChildren(...nodes);
+      commit();
       return;
     }
 
@@ -905,7 +918,7 @@
 
       const canSubmit = !locked && (draftChoice === "A" || draftChoice === "B") && q2Complete;
       nodes.push(makeSubmitBtn("Submit ABX ↵", canSubmit));
-      container.replaceChildren(...nodes);
+      commit();
       return;
     }
 
@@ -943,7 +956,7 @@
       const allScored = st.letters.every((l) => draftLikert[l] != null);
       const canSubmit = !locked && allScored && q2Complete;
       nodes.push(makeSubmitBtn("Submit Rating ↵", canSubmit));
-      container.replaceChildren(...nodes);
+      commit();
       return;
     }
 
@@ -1058,7 +1071,28 @@
     });
   }
 
+  let shortcutsEnabled = true;
   function bindActiveStageEvents(st) {
+    const help = document.getElementById("btn-shortcuts");
+    help.addEventListener("click", () => {
+      const dialog = document.createElement("dialog");
+      dialog.setAttribute("aria-label", "Keyboard shortcuts");
+      const text = document.createElement("p");
+      text.textContent = help.title;
+      const toggle = document.createElement("input");
+      toggle.type = "checkbox";
+      toggle.checked = shortcutsEnabled;
+      toggle.addEventListener("change", () => { shortcutsEnabled = toggle.checked; });
+      const label = document.createElement("label");
+      label.append(toggle, " Enable keyboard shortcuts for this session");
+      const close = document.createElement("button");
+      close.textContent = "Close";
+      close.addEventListener("click", () => dialog.close());
+      dialog.addEventListener("close", () => { dialog.remove(); help.focus(); });
+      dialog.append(text, label, close);
+      document.body.append(dialog);
+      dialog.showModal();
+    });
     root.querySelectorAll("[data-action='toggle-theme']").forEach((b) => b.addEventListener("click", toggleTheme));
 
     document.querySelectorAll("[data-q2-letter]").forEach((btn) => {
@@ -1390,6 +1424,11 @@
 
   // Global keyboard shortcuts (Card tm item 5: Y/P/N for Q2, Shift+1-3 for Worst in 3-up, F for flag flawed)
   window.addEventListener("keydown", (ev) => {
+    if (!shortcutsEnabled || ev.defaultPrevented || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+    if (ev.target instanceof Element) {
+      if (ev.target.closest("dialog, input, textarea, select, [contenteditable]")) return;
+      if ([" ", "Enter"].includes(ev.key) && ev.target.closest("button, a, [role=button]")) return;
+    }
     if (!serverState || serverState.interstitial) {
       if (ev.key === "Enter" && serverState) {
         const beginBtn = document.getElementById("btn-begin-session");

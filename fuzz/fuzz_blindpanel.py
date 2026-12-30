@@ -145,7 +145,16 @@ def _fuzz_structured_schema_and_replay(cur: _ByteCursor) -> None:
     # Exercise deterministic replay and tamper verification on a 3-arm sealed map
     l2a = {"A": "SYNTH_1", "B": "SYNTH_2", "C": "SYNTH_3"}
     row_tok = "fuzz_commit_token"
+    from blindpanel.unblind import canonical_sealed_manifest_sha256, validate_session
+
+    manifest = [
+        {"global_index": 0, "cell_id": "C1", "arm": arm, "letter": letter,
+         "original_sha256": "ab" * 32, "salted_name": f"{letter}.mp4"}
+        for letter, arm in l2a.items()
+    ]
     sealed_map = {
+        "sealed_manifest": manifest,
+        "sealed_manifest_sha256": canonical_sealed_manifest_sha256(manifest),
         "study_id": "fuzz-replay",
         "secret_seed": "aa" * 32,
         "rows": [
@@ -168,6 +177,7 @@ def _fuzz_structured_schema_and_replay(cur: _ByteCursor) -> None:
         ],
     }
 
+    binding = validate_session(sealed_map)
     events: List[Dict[str, Any]] = []
     event_count = (cur.uint8() % 6) + 1
     letters = ("A", "B", "C", "Z")
@@ -178,6 +188,7 @@ def _fuzz_structured_schema_and_replay(cur: _ByteCursor) -> None:
         events.append(
             {
                 "event": etype,
+                "session_sha256": binding,
                 "global_index": cur.uint8() % 2,
                 "best_letter": b_let,
                 "worst_letter": w_let,

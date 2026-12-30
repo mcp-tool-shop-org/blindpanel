@@ -22,6 +22,8 @@ import statistics
 import sys
 from typing import Any, Dict, List, Optional, Tuple
 
+from blindpanel._cli import input_errors
+
 _HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
 
 
@@ -55,26 +57,23 @@ def canonical_sealed_manifest_sha256(sealed_manifest: List[Dict[str, Any]]) -> s
 def validate_sealed_manifest_integrity(sealed_map: Dict[str, Any]) -> None:
     """Validate the sealed manifest's integrity (sha256) before unblinding, and refuse on any mismatch."""
     manifest = sealed_map.get("sealed_manifest")
-    if manifest is not None:
-        if not isinstance(manifest, list) or len(manifest) == 0:
-            raise ValueError("Tamper check failed: sealed_manifest must be a non-empty list")
-
-        for idx, entry in enumerate(manifest):
-            if not isinstance(entry, dict):
-                raise ValueError(f"Tamper check failed: sealed_manifest[{idx}] is not a dict")
-            orig_sha = str(entry.get("original_sha256", "")).lower()
-            if not _HEX64_RE.match(orig_sha) or orig_sha == ("0" * 64):
-                raise ValueError(
-                    f"Tamper check failed on sealed_manifest[{idx}]: invalid original_sha256 '{orig_sha}'"
-                )
-
-        expected_manifest_sha = sealed_map.get("sealed_manifest_sha256")
-        actual_manifest_sha = canonical_sealed_manifest_sha256(manifest)
-        if expected_manifest_sha is not None and actual_manifest_sha != expected_manifest_sha:
+    if not isinstance(manifest, list) or len(manifest) == 0:
+        raise ValueError("Tamper check failed: sealed_manifest must be a non-empty list")
+    for idx, entry in enumerate(manifest):
+        if not isinstance(entry, dict):
+            raise ValueError(f"Tamper check failed: sealed_manifest[{idx}] is not a dict")
+        orig_sha = str(entry.get("original_sha256", "")).lower()
+        if not _HEX64_RE.match(orig_sha) or orig_sha == ("0" * 64):
             raise ValueError(
-                "Tamper check failed on sealed_manifest_sha256: "
-                f"expected {expected_manifest_sha}, got {actual_manifest_sha}"
+                f"Tamper check failed on sealed_manifest[{idx}]: invalid original_sha256 '{orig_sha}'"
             )
+    expected_manifest_sha = sealed_map.get("sealed_manifest_sha256")
+    actual_manifest_sha = canonical_sealed_manifest_sha256(manifest)
+    if actual_manifest_sha != expected_manifest_sha:
+        raise ValueError(
+            "Tamper check failed on sealed_manifest_sha256: "
+            f"expected {expected_manifest_sha}, got {actual_manifest_sha}"
+        )
 
 
 def load_jsonl_safe(path: str) -> Tuple[List[Dict[str, Any]], int]:
@@ -237,10 +236,9 @@ def reconstruct_session_answers(
     return item_states
 
 
-def unblind_session(sealed_map: Dict[str, Any], events: List[Dict[str, Any]]) -> Dict[str, Any]:
-    """Verify cryptographic hashes (both per-row map_hash and sealed_manifest sha256) and unblind all completed items."""
+def validate_session(sealed_map: Dict[str, Any]) -> str:
+    """Check the manifest and rows, then bind the full stored assignment to its events."""
     validate_sealed_manifest_integrity(sealed_map)
-
     rows_meta = sealed_map.get("rows", [])
     for idx, rmeta in enumerate(rows_meta):
         g_idx = rmeta.get("global_index", rmeta.get("row_index", idx))
@@ -251,6 +249,22 @@ def unblind_session(sealed_map: Dict[str, Any], events: List[Dict[str, Any]]) ->
                 f"expected map_hash {expected_hash}, got {rmeta.get('map_hash')}"
             )
 
+    if not rows_meta:
+        raise ValueError("Tamper check failed: missing session rows")
+    canonical = json.dumps(sealed_map, sort_keys=True, separators=(",", ":"), allow_nan=False)
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
+def validate_events(events: List[Dict[str, Any]], binding: str) -> None:
+    for idx, event in enumerate(events, 1):
+        if not isinstance(event, dict) or event.get("session_sha256") != binding:
+            raise ValueError(f"Answer event {idx} has a missing or mismatched session binding")
+
+
+def unblind_session(sealed_map: Dict[str, Any], events: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """Verify cryptographic hashes (both per-row map_hash and sealed_manifest sha256) and unblind all completed items."""
+    validate_events(events, validate_session(sealed_map))
+    rows_meta = sealed_map["rows"]
     item_states = reconstruct_session_answers(sealed_map, events)
 
     all_arms: List[str] = []
@@ -488,6 +502,7 @@ def unblind_session(sealed_map: Dict[str, Any], events: List[Dict[str, Any]]) ->
     }
 
 
+@input_errors
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="Unblind blindpanel session answers using the sealed store.")
     parser.add_argument("--sealed-map", required=True, help="Path to sealed_map_*.bin (in sealed_store/)")
@@ -498,6 +513,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     with open(args.sealed_map, "r", encoding="utf-8") as f:
         sealed_map = json.load(f)
 
+    if not os.path.isfile(args.answers):
+        raise ValueError(f"Missing answers file: {args.answers}")
     events, _ = load_jsonl_safe(args.answers)
     result = unblind_session(sealed_map, events)
 
