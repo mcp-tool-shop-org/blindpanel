@@ -28,7 +28,14 @@ from blindpanel.schema import (
     verify_no_adjacent_prompts,
 )
 from blindpanel.server import BlindPanelSession
-from blindpanel.unblind import load_jsonl_safe, unblind_session
+from blindpanel.unblind import (
+    canonical_map_hash,
+    canonical_sealed_manifest_sha256,
+    compute_likert_ranks,
+    load_jsonl_safe,
+    unblind_session,
+    validate_session,
+)
 from blindpanel.unblind import main as unblind_main
 
 
@@ -770,3 +777,252 @@ def test_cli_entrypoints_and_http_endpoints_and_validation_branches(tmp_path: Pa
     out_cosmos = tmp_path / "cosmos_out.json"
     assert cosmos_main(["--out", str(out_cosmos)]) == 0
     assert out_cosmos.is_file()
+
+
+def test_compute_likert_ranks_tie_aware_midranks() -> None:
+    """Verify compute_likert_ranks assigns symmetric average ranks (midranks) without alphabetical bias."""
+    assert compute_likert_ranks({}) == {}
+    assert compute_likert_ranks({"A": 4.0}) == {"A": 1}
+    assert compute_likert_ranks({"A": 5.0, "B": 3.0}) == {"A": 1, "B": 2}
+    assert compute_likert_ranks({"A": 3.0, "B": 5.0}) == {"A": 2, "B": 1}
+    assert compute_likert_ranks({"A": 4.0, "B": 4.0}) == {"A": 1.5, "B": 1.5}
+    assert compute_likert_ranks({"A": 5.0, "B": 5.0, "C": 2.0}) == {"A": 1.5, "B": 1.5, "C": 3}
+    assert compute_likert_ranks({"A": 2.0, "B": 5.0, "C": 5.0}) == {"A": 3, "B": 1.5, "C": 1.5}
+    assert compute_likert_ranks({"A": 5.0, "B": 2.0, "C": 2.0}) == {"A": 1, "B": 2.5, "C": 2.5}
+    assert compute_likert_ranks({"A": 3.0, "B": 3.0, "C": 3.0}) == {"A": 2, "B": 2, "C": 2}
+    assert compute_likert_ranks({"A": 5.0, "B": 5.0, "C": 3.0, "D": 3.0}) == {
+        "A": 1.5,
+        "B": 1.5,
+        "C": 3.5,
+        "D": 3.5,
+    }
+
+
+def _build_sealed_mos_map(slot_orders: List[Dict[str, str]], repeat_flags: List[bool]) -> Dict[str, object]:
+    """Construct a valid sealed_map with explicit letter_to_arm slot orders for deterministic symmetry tests."""
+    rows = []
+    manifest = []
+    all_arms = sorted({arm for l2a in slot_orders for arm in l2a.values()})
+    for idx, (l2a, is_rep) in enumerate(zip(slot_orders, repeat_flags)):
+        salt = f"salt-{idx:02d}"
+        cid = "MOS-rep" if is_rep else f"MOS-{idx}"
+        for let, arm in sorted(l2a.items()):
+            manifest.append({
+                "global_index": idx,
+                "cell_id": cid,
+                "letter": let,
+                "arm": arm,
+                "original_sha256": f"{(idx + 1):064x}",
+                "salted_name": f"clip_{idx}_{let}.mp4",
+            })
+        rows.append({
+            "global_index": idx,
+            "row_index": idx,
+            "block_id": "b_mos",
+            "item_index": idx,
+            "cell_id": cid,
+            "base_cell_id": "MOS-0",
+            "prompt_id": f"P{idx + 1}",
+            "prompt_type": "scene",
+            "variant_id": 1,
+            "method": "mos_likert",
+            "is_warmup": False,
+            "is_repeat": is_rep,
+            "repeat_of_cell_id": "MOS-0" if is_rep else None,
+            "ask_q2": False,
+            "salt": salt,
+            "map_hash": canonical_map_hash(l2a, salt),
+            "letter_to_arm": l2a,
+            "arm_to_letter": {arm: let for let, arm in l2a.items()},
+        })
+    return {
+        "schema": "blindpanel-sealed-map-v1",
+        "study_id": "mos-tie-symmetry",
+        "config_sha256": "1" * 64,
+        "sealed_manifest_sha256": canonical_sealed_manifest_sha256(manifest),
+        "secret_seed": "2" * 64,
+        "arms": all_arms,
+        "sealed_manifest": manifest,
+        "rows": rows,
+    }
+
+
+def test_mos_likert_ties_symmetric_across_alphabetical_and_reversed_slot_orders() -> None:
+    """Equal Likert scores across alphabetical and reversed slot orders must produce identical symmetric
+    ranks, Borda scores, zero fabricated wins, and accurate pairwise tie counts."""
+    alpha_map = _build_sealed_mos_map(
+        [{"A": "ARM_1", "B": "ARM_2", "C": "ARM_3"}],
+        [False],
+    )
+    rev_map = _build_sealed_mos_map(
+        [{"A": "ARM_3", "B": "ARM_2", "C": "ARM_1"}],
+        [False],
+    )
+
+    # Full 3-way tie (all score 4)
+    for smap in (alpha_map, rev_map):
+        binding = validate_session(smap)
+        events = [{
+            "event": "item_complete",
+            "session_sha256": binding,
+            "global_index": 0,
+            "method": "mos_likert",
+            "likert_by_letter": {"A": 4.0, "B": 4.0, "C": 4.0},
+            "ranks_by_letter": compute_likert_ranks({"A": 4.0, "B": 4.0, "C": 4.0}),
+        }]
+        res = unblind_session(smap, events)
+        for arm in ("ARM_1", "ARM_2", "ARM_3"):
+            s = res["summary_by_arm"][arm]
+            assert s["mean_rank"] == 2.0
+            assert s["median_rank"] == 2
+            assert s["borda_score"] == 1
+            assert s["best_count"] == 0
+            assert s["best_share"] == 0.0
+            assert s["mean_mos_likert"] == 4.0
+            assert all(w == 0 for w in res["pairwise_wins"][arm].values())
+        assert res["pairwise_ties"] == 3
+
+    # Partial tie: ARM_1=5, ARM_2=5, ARM_3=2 under both alphabetical and reversed slot orders
+    arm_scores = {"ARM_1": 5.0, "ARM_2": 5.0, "ARM_3": 2.0}
+    results = []
+    for smap in (alpha_map, rev_map):
+        binding = validate_session(smap)
+        l2a = smap["rows"][0]["letter_to_arm"]
+        likert_by_letter = {let: arm_scores[arm] for let, arm in l2a.items()}
+        events = [{
+            "event": "item_complete",
+            "session_sha256": binding,
+            "global_index": 0,
+            "method": "mos_likert",
+            "likert_by_letter": likert_by_letter,
+            "ranks_by_letter": compute_likert_ranks(likert_by_letter),
+        }]
+        results.append(unblind_session(smap, events))
+
+    res_alpha, res_rev = results
+    assert res_alpha["summary_by_arm"] == res_rev["summary_by_arm"]
+    assert res_alpha["pairwise_wins"] == res_rev["pairwise_wins"]
+    assert res_alpha["pairwise_ties"] == res_rev["pairwise_ties"] == 1
+
+    assert res_alpha["summary_by_arm"]["ARM_1"]["mean_rank"] == 1.5
+    assert res_alpha["summary_by_arm"]["ARM_2"]["mean_rank"] == 1.5
+    assert res_alpha["summary_by_arm"]["ARM_3"]["mean_rank"] == 3.0
+    assert res_alpha["summary_by_arm"]["ARM_1"]["borda_score"] == 1.5
+    assert res_alpha["summary_by_arm"]["ARM_2"]["borda_score"] == 1.5
+    assert res_alpha["summary_by_arm"]["ARM_3"]["borda_score"] == 0
+    assert res_alpha["pairwise_wins"]["ARM_1"]["ARM_2"] == 0
+    assert res_alpha["pairwise_wins"]["ARM_2"]["ARM_1"] == 0
+    assert res_alpha["pairwise_wins"]["ARM_1"]["ARM_3"] == 1
+    assert res_alpha["pairwise_wins"]["ARM_2"]["ARM_3"] == 1
+
+
+def test_mos_likert_rotated_repeat_skips_tied_pairs_and_heals_legacy_ranks(tmp_path: Path) -> None:
+    """End-to-end BlindPanelSession.submit_rating -> unblind_session test verifying:
+    1. Tied Likert scores in submit_rating record tie-aware midranks (no alphabetical bias).
+    2. Rotated repeat trials skip tied pairs during concordance computation.
+    3. Legacy answers.jsonl with fabricated sequential ranks are healed from likert_by_letter.
+    """
+    arms = ["ARM_1", "ARM_2", "ARM_3"]
+    clips = _make_dummy_clips(tmp_path, arms, ["MOS1", "MOS2"])
+    cfg = {
+        "schema_version": "blindpanel-config-v1",
+        "study_id": "mos-repeat-study",
+        "blocks": [
+            {
+                "block_id": "b_mos",
+                "method": "mos_likert",
+                "arms": arms,
+                "items": [
+                    {"cell_id": "MOS1", "prompt_id": "P1", "arms": clips["MOS1"]},
+                    {"cell_id": "MOS2", "prompt_id": "P2", "arms": clips["MOS2"]},
+                    {
+                        "cell_id": "MOS1-rep",
+                        "repeat_of_cell_id": "MOS1",
+                        "prompt_id": "P1",
+                        "is_repeat": True,
+                        "arms": clips["MOS1"],
+                    },
+                    {
+                        "cell_id": "MOS2-rep",
+                        "repeat_of_cell_id": "MOS2",
+                        "prompt_id": "P2",
+                        "is_repeat": True,
+                        "arms": clips["MOS2"],
+                    },
+                ],
+            }
+        ],
+    }
+    cfg_path = tmp_path / "cfg.json"
+    cfg_path.write_text(json.dumps(cfg), encoding="utf-8")
+    sealed_path = tmp_path / "sealed_map.bin"
+    ans_path = tmp_path / "answers.jsonl"
+
+    session = BlindPanelSession(
+        config_path=str(cfg_path),
+        sealed_map_path=str(sealed_path),
+        answers_path=str(ans_path),
+    )
+    session.start_session(mode="live")
+    smap = json.loads(sealed_path.read_text(encoding="utf-8"))
+
+    # Confirm repeats are rotated relative to Pass 1
+    assert smap["rows"][0]["arm_to_letter"] != smap["rows"][2]["arm_to_letter"]
+    assert smap["rows"][1]["arm_to_letter"] != smap["rows"][3]["arm_to_letter"]
+
+    # MOS1 + MOS1-rep: full 3-way tie (4, 4, 4) -> all tied pairs skipped in concordance
+    session.submit_rating({"global_index": 0, "likert_by_letter": {"A": 4, "B": 4, "C": 4}})
+
+    # MOS2 + MOS2-rep: partial tie (ARM_1=5, ARM_2=5, ARM_3=2) -> (ARM_1, ARM_2) skipped, 2 strict pairs agree
+    partial_scores = {"ARM_1": 5, "ARM_2": 5, "ARM_3": 2}
+    l2a_1 = smap["rows"][1]["letter_to_arm"]
+    session.submit_rating({
+        "global_index": 1,
+        "likert_by_letter": {let: partial_scores[arm] for let, arm in l2a_1.items()},
+    })
+
+    session.submit_rating({"global_index": 2, "likert_by_letter": {"A": 4, "B": 4, "C": 4}})
+
+    l2a_3 = smap["rows"][3]["letter_to_arm"]
+    session.submit_rating({
+        "global_index": 3,
+        "likert_by_letter": {let: partial_scores[arm] for let, arm in l2a_3.items()},
+    })
+
+    events, _ = load_jsonl_safe(str(ans_path))
+    item_events = [ev for ev in events if ev.get("event") == "item_complete"]
+    assert item_events[0]["ranks_by_letter"] == {"A": 2, "B": 2, "C": 2}
+    assert sorted(item_events[1]["ranks_by_letter"].values()) == [1.5, 1.5, 3]
+
+    unblinded = unblind_session(smap, events)
+    assert unblinded["pairwise_wins"]["ARM_1"]["ARM_2"] == 0
+    assert unblinded["pairwise_wins"]["ARM_2"]["ARM_1"] == 0
+    assert unblinded["pairwise_wins"]["ARM_1"]["ARM_3"] == 2
+    assert unblinded["pairwise_wins"]["ARM_2"]["ARM_3"] == 2
+    assert unblinded["pairwise_ties"] == 8  # 3 + 3 (full ties) + 1 + 1 (partial ties)
+
+    assert unblinded["summary_by_arm"]["ARM_1"]["borda_score"] == 5
+    assert unblinded["summary_by_arm"]["ARM_2"]["borda_score"] == 5
+    assert unblinded["summary_by_arm"]["ARM_3"]["borda_score"] == 2
+
+    rc = unblinded["repeat_concordance"]
+    assert rc["total_pairs"] == 2
+    assert rc["agreeing_pairs"] == 2
+    assert rc["concordance"] == 1.0
+    by_cell = {entry["cell_id"]: entry for entry in rc["repeats"]}
+    assert by_cell["MOS1"]["pairwise_total"] == 0
+    assert by_cell["MOS1"]["concordance"] is None
+    assert by_cell["MOS2"]["pairwise_total"] == 2
+    assert by_cell["MOS2"]["pairwise_agree"] == 2
+    assert by_cell["MOS2"]["concordance"] == 1.0
+
+    # Legacy event compatibility: even if ranks_by_letter had fabricated sequential ranks,
+    # unblind_session derives tie-aware midranks from likert_by_letter.
+    legacy_events = [dict(ev) for ev in events]
+    for ev in legacy_events:
+        if ev.get("event") == "item_complete":
+            ev["ranks_by_letter"] = {"A": 1, "B": 2, "C": 3}
+    healed = unblind_session(smap, legacy_events)
+    assert healed["summary_by_arm"] == unblinded["summary_by_arm"]
+    assert healed["pairwise_wins"] == unblinded["pairwise_wins"]
+    assert healed["repeat_concordance"] == unblinded["repeat_concordance"]

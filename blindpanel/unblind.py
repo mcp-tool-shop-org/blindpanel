@@ -27,6 +27,36 @@ from blindpanel._cli import input_errors
 _HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
 
 
+def _normalize_rank(value: int | float) -> int | float:
+    """Return an int for whole-number ranks (e.g. 1.0 -> 1) and float for fractional midranks (e.g. 1.5)."""
+    fval = float(value)
+    return int(fval) if fval.is_integer() else fval
+
+
+def compute_likert_ranks(likert_by_letter: Dict[str, float]) -> Dict[str, int | float]:
+    """Convert per-letter Likert scores (higher is better) into tie-aware average ranks (midranks).
+
+    Equal scores receive the exact average of the 1-based rank positions they span,
+    eliminating alphabetical slot bias and preserving Borda sum invariance.
+    """
+    if not likert_by_letter:
+        return {}
+    by_score: Dict[float, List[str]] = {}
+    for let, sc in likert_by_letter.items():
+        by_score.setdefault(float(sc), []).append(str(let))
+
+    ranks: Dict[str, int | float] = {}
+    pos = 1
+    for score in sorted(by_score.keys(), reverse=True):
+        tied_letters = by_score[score]
+        m = len(tied_letters)
+        avg_rank = _normalize_rank(pos + (m - 1) / 2.0)
+        for let in tied_letters:
+            ranks[let] = avg_rank
+        pos += m
+    return ranks
+
+
 def canonical_map_hash(letter_to_arm: Dict[str, str], salt: str) -> str:
     """Compute SHA-256 over canonical JSON {"map": letter_to_arm, "salt": salt}."""
     payload = json.dumps(
@@ -196,7 +226,7 @@ def reconstruct_session_answers(
         elif etype == "item_complete":
             method = st["method"]
             if "ranks_by_letter" in ev and isinstance(ev["ranks_by_letter"], dict):
-                st["ranks_by_letter"] = {str(k): int(v) for k, v in ev["ranks_by_letter"].items()}
+                st["ranks_by_letter"] = {str(k): _normalize_rank(v) for k, v in ev["ranks_by_letter"].items()}
             elif method == "bws_3" and ev.get("best_letter") and ev.get("worst_letter"):
                 b_let = str(ev["best_letter"])
                 w_let = str(ev["worst_letter"])
@@ -224,6 +254,8 @@ def reconstruct_session_answers(
                     st["likert_by_letter"] = {str(k): float(v) for k, v in ev["likert_by_letter"].items()}
                 elif "score" in ev and st["letters"]:
                     st["likert_by_letter"] = {st["letters"][0]: float(ev["score"])}
+                if st["likert_by_letter"]:
+                    st["ranks_by_letter"] = compute_likert_ranks(st["likert_by_letter"])
 
             if isinstance(ev.get("q2_by_letter"), dict):
                 st["q2_by_letter"] = {str(k): str(v) for k, v in ev["q2_by_letter"].items()}
@@ -277,8 +309,8 @@ def unblind_session(sealed_map: Dict[str, Any], events: List[Dict[str, Any]]) ->
             if a not in all_arms:
                 all_arms.append(a)
 
-    arm_ranks: Dict[str, List[int]] = {a: [] for a in all_arms}
-    arm_borda: Dict[str, int] = {a: 0 for a in all_arms}
+    arm_ranks: Dict[str, List[int | float]] = {a: [] for a in all_arms}
+    arm_borda: Dict[str, int | float] = {a: 0 for a in all_arms}
     arm_q2_counts: Dict[str, Dict[str, int]] = {
         a: {"yes": 0, "partly": 0, "no": 0, "total": 0} for a in all_arms
     }
@@ -311,10 +343,10 @@ def unblind_session(sealed_map: Dict[str, Any], events: List[Dict[str, Any]]) ->
             else:
                 recorded_completed_count += 1
 
-        ranks_by_arm: Dict[str, int] = {}
+        ranks_by_arm: Dict[str, int | float] = {}
         for let, rnk in st["ranks_by_letter"].items():
             if let in l2a:
-                ranks_by_arm[l2a[let]] = int(rnk)
+                ranks_by_arm[l2a[let]] = _normalize_rank(rnk)
 
         q2_by_arm: Dict[str, str] = {}
         for let, qval in st["q2_by_letter"].items():
@@ -351,6 +383,8 @@ def unblind_session(sealed_map: Dict[str, Any], events: List[Dict[str, Any]]) ->
                             pairwise_wins.setdefault(a1, {})[a2] = pairwise_wins.get(a1, {}).get(a2, 0) + 1
                         elif ranks_by_arm[a2] < ranks_by_arm[a1]:
                             pairwise_wins.setdefault(a2, {})[a1] = pairwise_wins.get(a2, {}).get(a1, 0) + 1
+                        else:
+                            pairwise_ties += 1
             elif method == "pairwise" and chosen_arm == "unsure":
                 pairwise_ties += 1
 
@@ -371,7 +405,7 @@ def unblind_session(sealed_map: Dict[str, Any], events: List[Dict[str, Any]]) ->
                     abx_results["incorrect"] += 1
 
         ordering = [
-            arm for arm, _ in sorted(ranks_by_arm.items(), key=lambda kv: kv[1])
+            arm for arm, _ in sorted(ranks_by_arm.items(), key=lambda kv: (kv[1], kv[0]))
         ] if ranks_by_arm else []
 
         row_entry = {
@@ -426,7 +460,7 @@ def unblind_session(sealed_map: Dict[str, Any], events: List[Dict[str, Any]]) ->
             "n_rows": len(rlist),
             "mean_rank": round(statistics.mean(rlist), 4) if rlist else None,
             "median_rank": statistics.median(rlist) if rlist else None,
-            "borda_score": arm_borda.get(arm, 0),
+            "borda_score": _normalize_rank(round(float(arm_borda.get(arm, 0)), 4)),
             "rank_counts": rcounts,
             "best_count": rcounts.get("1", 0),
             "best_share": round(rcounts.get("1", 0) / len(rlist), 4) if rlist else None,

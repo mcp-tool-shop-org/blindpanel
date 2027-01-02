@@ -54,6 +54,7 @@ from blindpanel.schema import (
 from blindpanel.unblind import (
     canonical_map_hash,
     canonical_sealed_manifest_sha256,
+    compute_likert_ranks,
     load_jsonl_safe,
     reconstruct_session_answers,
     validate_events,
@@ -1076,8 +1077,7 @@ class BlindPanelSession:
                 else:
                     raise ValueError("MOS/Likert submission requires 'likert_by_letter' or 'score'")
 
-                sorted_lets = sorted(letters, key=lambda let: -likert_by_letter[let])
-                ranks = {let: idx + 1 for idx, let in enumerate(sorted_lets)}
+                ranks = compute_likert_ranks(likert_by_letter)
                 self._append_event(
                     mode,
                     {
