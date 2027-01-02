@@ -1,23 +1,14 @@
 # blindpanel: how it works
 
-Mapped at 2026-12-08 from commit f540173 by Atlas 1.28.0.
+Mapped at 2027-01-02 from commit 92a2c00 by Atlas 1.28.0.
 
 ## What this is
 
-8 parts, mostly Python (18 files), CSS (1), HTML (1), JavaScript (1) and shell (1). Work enters through 7 doors; the busiest is CI, which reaches 4 parts. People run blindpanel, blindpanel-build-cosmos3, blindpanel-composition-divergence, blindpanel-leak-guard and blindpanel-unblind.
+8 parts, mostly Python (20 files), CSS (1), HTML (1), JavaScript (1) and shell (1). Work enters through 7 doors; the busiest is CI, which reaches 4 parts. People run blindpanel, blindpanel-build-cosmos3, blindpanel-composition-divergence, blindpanel-leak-guard and blindpanel-unblind.
 
-## What changed since 2026-12-05 (5601879)
+## What changed since 2026-12-08 (f540173)
 
-- fuzz now imports blindpanel.
-- tests now imports fuzz.
-- CI's push trigger now also names `fuzz/**` and `uv.lock`.
-- CI now also checks fuzz/.
-- CI no longer runs scripts/verify.sh.
-- And 1 more change to a door.
-- tests/test_display_follow_ups.py is now read by CONTRIBUTING.md.
-- tests/test_e2e_browser.py is now read by CONTRIBUTING.md.
-- fuzz is a new part, drawn from `fuzz/**`.
-- 7 files added and 11 changed content, across 6 parts.
+Nothing structural changed since 2026-12-08; 2 files added and 13 changed content.
 
 ## What comes in
 

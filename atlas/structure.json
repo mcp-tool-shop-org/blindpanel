@@ -58,8 +58,22 @@
           "path": "blindpanel/__main__.py"
         },
         {
+          "exports": [
+            "input_errors"
+          ],
+          "failurePaths": [
+            {
+              "in": "run",
+              "kind": "except",
+              "line": 12
+            }
+          ],
+          "hash": "9c492ef2200f9578c1107c2c02bd61a76f2f94706b655234920ab98d59d27a7c",
+          "path": "blindpanel/_cli.py"
+        },
+        {
           "entry": "main",
-          "entryRule": 0,
+          "entryRule": 3,
           "exports": [
             "allocate_sealed_output_paths",
             "assert_path_outside_repo",
@@ -92,57 +106,52 @@
             {
               "in": "_try_import_torch",
               "kind": "except",
-              "line": 163
+              "line": 165
             },
             {
               "in": "validate_revision_pin",
               "kind": "raise",
-              "line": 171
+              "line": 173
             },
             {
               "in": "validate_revision_pin",
               "kind": "raise",
-              "line": 175
+              "line": 177
             },
             {
               "in": "enforce_cpu_only",
               "kind": "raise",
-              "line": 188
+              "line": 190
             },
             {
               "in": "enforce_cpu_only",
               "kind": "raise",
-              "line": 192
+              "line": 194
             },
             {
               "in": "enforce_cpu_only",
               "kind": "raise",
-              "line": 209
+              "line": 211
             },
             {
               "in": "enforce_cpu_only",
               "kind": "raise",
-              "line": 214
+              "line": 216
             },
             {
               "in": "parse_sha256sums",
               "kind": "raise",
-              "line": 283
+              "line": 285
             },
             {
               "in": "parse_sha256sums",
               "kind": "raise",
-              "line": 290
+              "line": 292
             },
             {
               "in": "parse_sha256sums",
               "kind": "raise",
-              "line": 296
-            },
-            {
-              "in": "verify_and_resolve_super_clips",
-              "kind": "raise",
-              "line": 349
+              "line": 298
             },
             {
               "in": "verify_and_resolve_super_clips",
@@ -152,231 +161,239 @@
             {
               "in": "verify_and_resolve_super_clips",
               "kind": "raise",
-              "line": 370
+              "line": 353
             },
             {
               "in": "verify_and_resolve_super_clips",
               "kind": "raise",
-              "line": 381
+              "line": 372
             },
             {
               "in": "verify_and_resolve_super_clips",
               "kind": "raise",
-              "line": 390
+              "line": 383
             },
             {
               "in": "verify_and_resolve_super_clips",
               "kind": "raise",
-              "line": 399
+              "line": 392
             },
             {
               "in": "verify_and_resolve_super_clips",
               "kind": "raise",
-              "line": 414
+              "line": 401
+            },
+            {
+              "in": "verify_and_resolve_super_clips",
+              "kind": "raise",
+              "line": 416
             },
             {
               "in": "decode_clip_frames",
               "kind": "raise",
-              "line": 430
+              "line": 432
             },
             {
               "in": "decode_clip_frames",
               "kind": "raise",
-              "line": 449
+              "line": 451
             },
             {
               "in": "decode_clip_frames",
               "kind": "raise",
-              "line": 453
+              "line": 455
             },
             {
               "in": "decode_clip_frames",
               "kind": "raise",
-              "line": 471
+              "line": 473
             },
             {
               "in": "decode_clip_frames",
               "kind": "raise",
-              "line": 476
+              "line": 478
             },
             {
               "in": "decode_clip_frames",
               "kind": "except",
-              "line": 480
+              "line": 482
             },
             {
               "in": "decode_clip_frames",
               "kind": "raise",
-              "line": 485
+              "line": 487
             },
             {
               "in": "decode_clip_frames",
               "kind": "raise",
-              "line": 505
+              "line": 507
             },
             {
               "in": "decode_clip_frames",
               "kind": "raise",
-              "line": 511
+              "line": 513
             },
             {
               "in": "preprocess_frame_rgb",
               "kind": "raise",
-              "line": 528
+              "line": 530
             },
             {
               "in": "preprocess_frame_rgb",
               "kind": "raise",
-              "line": 531
+              "line": 533
             },
             {
               "in": "preprocess_frame_rgb",
               "kind": "raise",
-              "line": 542
+              "line": 544
             },
             {
               "in": "__init__",
               "kind": "raise",
-              "line": 571
+              "line": 573
             },
             {
               "in": "__init__",
               "kind": "raise",
-              "line": 591
+              "line": 593
             },
             {
               "in": "encode_preprocessed",
               "kind": "raise",
-              "line": 600
+              "line": 602
             },
             {
               "in": "encode_preprocessed",
               "kind": "raise",
-              "line": 606
+              "line": 608
             },
             {
               "in": "encode_preprocessed",
               "kind": "raise",
-              "line": 613
+              "line": 615
             },
             {
               "in": "encode_preprocessed",
               "kind": "raise",
-              "line": 617
+              "line": 619
             },
             {
               "in": "encode_preprocessed",
               "kind": "raise",
-              "line": 652
+              "line": 654
             },
             {
               "in": "compute_patch_distance",
               "kind": "raise",
-              "line": 683
+              "line": 685
             },
             {
               "in": "compute_patch_distance",
               "kind": "raise",
-              "line": 693
+              "line": 695
             },
             {
               "in": "compute_cls_distance",
               "kind": "raise",
-              "line": 708
+              "line": 710
             },
             {
               "in": "compute_cls_distance",
               "kind": "raise",
-              "line": 716
+              "line": 718
             },
             {
               "in": "type7_percentile",
               "kind": "raise",
-              "line": 724
+              "line": 726
             },
             {
               "in": "type7_percentile_rank",
               "kind": "raise",
-              "line": 738
+              "line": 740
             },
             {
               "in": "compute_robust_null_stats",
               "kind": "raise",
-              "line": 775
+              "line": 777
             },
             {
               "in": "load_noise_floor",
               "kind": "raise",
-              "line": 830
+              "line": 832
             },
             {
               "in": "load_noise_floor",
               "kind": "raise",
-              "line": 837
+              "line": 839
             },
             {
               "in": "assert_path_outside_repo",
               "kind": "raise",
-              "line": 853
+              "line": 855
             },
             {
               "in": "validate_divergence_output_schema",
               "kind": "raise",
-              "line": 863
+              "line": 865
             },
             {
               "in": "_walk",
               "kind": "raise",
-              "line": 888
+              "line": 890
             },
             {
               "in": "_walk",
               "kind": "raise",
-              "line": 892
+              "line": 894
             },
             {
               "in": "validate_divergence_output_schema",
               "kind": "raise",
-              "line": 900
+              "line": 902
             },
             {
               "in": "compute_composition_divergence",
               "kind": "raise",
-              "line": 995
+              "line": 997
             },
             {
               "in": "write_json_exclusive",
               "kind": "raise",
-              "line": 1158
+              "line": 1160
             },
             {
               "in": "write_json_exclusive",
               "kind": "except",
-              "line": 1163
+              "line": 1165
             },
             {
               "in": "write_json_exclusive",
               "kind": "raise",
-              "line": 1164
+              "line": 1166
             },
             {
               "in": "allocate_sealed_output_paths",
               "kind": "raise",
-              "line": 1185
+              "line": 1187
             },
             {
               "in": "_encode_synthetic_rgb_clip",
               "kind": "raise",
-              "line": 1302
+              "line": 1304
             }
           ],
-          "hash": "b5abfefe948409d4878c8ee2ce61a243a06168e6be3fce51fce8f2ff5c7a10cc",
+          "hash": "71bb1acc4bd0871ddd8ad2e8711a18a2a8f7a5a41f4aa0277657c4a5075bc49e",
+          "importsFiles": [
+            "blindpanel/_cli.py"
+          ],
           "path": "blindpanel/composition_divergence.py",
           "sequences": [
             {
               "calls": [
                 {
-                  "line": 261,
+                  "line": 263,
                   "name": "splitlines",
                   "target": null
                 }
@@ -389,7 +406,7 @@
             {
               "calls": [
                 {
-                  "line": 277,
+                  "line": 279,
                   "name": "splitlines",
                   "target": null
                 }
@@ -402,7 +419,7 @@
             {
               "calls": [
                 {
-                  "line": 277,
+                  "line": 279,
                   "name": "splitlines",
                   "target": null,
                   "via": "parse_sha256sums"
@@ -416,7 +433,7 @@
             {
               "calls": [
                 {
-                  "line": 277,
+                  "line": 279,
                   "name": "splitlines",
                   "target": null,
                   "via": "parse_sha256sums"
@@ -430,7 +447,7 @@
             {
               "calls": [
                 {
-                  "line": 1157,
+                  "line": 1159,
                   "name": "exists",
                   "target": null
                 }
@@ -443,13 +460,13 @@
             {
               "calls": [
                 {
-                  "line": 277,
+                  "line": 279,
                   "name": "splitlines",
                   "target": null,
                   "via": "parse_sha256sums"
                 },
                 {
-                  "line": 1157,
+                  "line": 1159,
                   "name": "exists",
                   "target": null,
                   "via": "write_json_exclusive"
@@ -463,7 +480,7 @@
             {
               "calls": [
                 {
-                  "line": 1329,
+                  "line": 1331,
                   "name": "tobytes",
                   "target": null
                 }
@@ -476,7 +493,7 @@
             {
               "calls": [
                 {
-                  "line": 1329,
+                  "line": 1331,
                   "name": "tobytes",
                   "target": null,
                   "via": "_encode_synthetic_rgb_clip"
@@ -490,20 +507,20 @@
             {
               "calls": [
                 {
-                  "line": 277,
+                  "line": 279,
                   "name": "splitlines",
                   "target": null,
                   "via": "parse_sha256sums"
                 },
                 {
-                  "line": 1157,
+                  "line": 1159,
                   "name": "exists",
                   "target": null,
                   "via": "write_json_exclusive"
                 }
               ],
               "exported": true,
-              "invokedAtTopLevel": true,
+              "invokedAtTopLevel": false,
               "isDefaultExport": false,
               "name": "main"
             }
@@ -521,16 +538,17 @@
             {
               "in": "discover_clips_in_dir",
               "kind": "raise",
-              "line": 340
+              "line": 341
             },
             {
               "in": "discover_clips_in_dir",
               "kind": "raise",
-              "line": 357
+              "line": 358
             }
           ],
-          "hash": "20eee95c025214be8432effbc141b355353a46d14e3330f1d04fc676a0fcf510",
+          "hash": "5c97f6be281f1d57cd89827b2b4ec293c968c64427a60d85083fb04d91bbef8e",
           "importsFiles": [
+            "blindpanel/_cli.py",
             "blindpanel/schema.py"
           ],
           "path": "blindpanel/cosmos3_study.py",
@@ -538,7 +556,7 @@
             {
               "calls": [
                 {
-                  "line": 290,
+                  "line": 291,
                   "name": "AMENDMENT_A_Q2_OPTIONS",
                   "passed": true,
                   "target": {
@@ -546,7 +564,7 @@
                   }
                 },
                 {
-                  "line": 324,
+                  "line": 325,
                   "name": "validate_and_normalize_config",
                   "target": {
                     "file": "blindpanel/schema.py"
@@ -561,7 +579,7 @@
             {
               "calls": [
                 {
-                  "line": 290,
+                  "line": 291,
                   "name": "AMENDMENT_A_Q2_OPTIONS",
                   "passed": true,
                   "target": {
@@ -570,7 +588,7 @@
                   "via": "build_public_study_design_config"
                 },
                 {
-                  "line": 324,
+                  "line": 325,
                   "name": "validate_and_normalize_config",
                   "target": {
                     "file": "blindpanel/schema.py"
@@ -599,21 +617,27 @@
             {
               "in": "list_tracked_files",
               "kind": "except",
-              "line": 102
+              "line": 103
             },
             {
               "in": "validate_docs_image",
               "kind": "except",
-              "line": 209
+              "line": 210
             },
             {
               "in": "scan_repository",
               "kind": "except",
-              "line": 234
+              "line": 235
+            },
+            {
+              "in": "main",
+              "kind": "raise",
+              "line": 255
             }
           ],
-          "hash": "db8d91627d4b4d388af27f92ed1df1b13e12a64d05c803448c2db5047fd43dd6",
+          "hash": "5e84b0857c9a65e36647c0228b58cb508e80f5c62082a59bb7155a4769dbfba3",
           "importsFiles": [
+            "blindpanel/_cli.py",
             "blindpanel/mock_clips.py"
           ],
           "path": "blindpanel/leak_guard.py",
@@ -621,14 +645,14 @@
             {
               "calls": [
                 {
-                  "line": 185,
+                  "line": 186,
                   "name": "read_png_mock_marker",
                   "target": {
                     "file": "blindpanel/mock_clips.py"
                   }
                 },
                 {
-                  "line": 203,
+                  "line": 204,
                   "name": "read_bytes",
                   "target": null
                 }
@@ -641,7 +665,7 @@
             {
               "calls": [
                 {
-                  "line": 185,
+                  "line": 186,
                   "name": "read_png_mock_marker",
                   "target": {
                     "file": "blindpanel/mock_clips.py"
@@ -649,7 +673,7 @@
                   "via": "validate_docs_image"
                 },
                 {
-                  "line": 203,
+                  "line": 204,
                   "name": "read_bytes",
                   "target": null,
                   "via": "validate_docs_image"
@@ -663,7 +687,7 @@
             {
               "calls": [
                 {
-                  "line": 185,
+                  "line": 186,
                   "name": "read_png_mock_marker",
                   "target": {
                     "file": "blindpanel/mock_clips.py"
@@ -671,7 +695,7 @@
                   "via": "validate_docs_image"
                 },
                 {
-                  "line": 203,
+                  "line": 204,
                   "name": "read_bytes",
                   "target": null,
                   "via": "validate_docs_image"
@@ -946,87 +970,92 @@
             {
               "in": "probe_clip_shape",
               "kind": "raise",
-              "line": 154
+              "line": 157
             },
             {
               "in": "_load_arm_map_at_session_start",
               "kind": "raise",
-              "line": 187
+              "line": 190
             },
             {
               "in": "_load_arm_map_at_session_start",
               "kind": "raise",
-              "line": 191
+              "line": 194
             },
             {
               "in": "_load_arm_map_at_session_start",
               "kind": "raise",
-              "line": 197
+              "line": 200
             },
             {
               "in": "_hydrate_item_clips",
               "kind": "raise",
-              "line": 297
+              "line": 299
             },
             {
               "in": "_hydrate_item_clips",
               "kind": "except",
-              "line": 310
+              "line": 312
             },
             {
               "in": "_hydrate_item_clips",
               "kind": "raise",
-              "line": 311
+              "line": 313
+            },
+            {
+              "in": "_init_or_load_sealed_store",
+              "kind": "raise",
+              "line": 345
+            },
+            {
+              "in": "_init_or_load_sealed_store",
+              "kind": "raise",
+              "line": 349
             },
             {
               "in": "_verify_all_clips_against_sealed_manifest",
               "kind": "raise",
-              "line": 482
+              "line": 491
             },
             {
               "in": "_verify_all_clips_against_sealed_manifest",
               "kind": "raise",
-              "line": 494
+              "line": 503
             },
             {
               "in": "_verify_all_clips_against_sealed_manifest",
               "kind": "raise",
-              "line": 497
+              "line": 506
             },
             {
               "in": "_verify_all_clips_against_sealed_manifest",
               "kind": "raise",
-              "line": 504
+              "line": 513
             },
             {
               "in": "_verify_all_clips_against_sealed_manifest",
               "kind": "raise",
-              "line": 516
+              "line": 525
             },
             {
               "in": "_verify_all_clips_against_sealed_manifest",
               "kind": "raise",
-              "line": 524
+              "line": 533
             },
             {
               "in": "record_preflight_override",
               "kind": "raise",
-              "line": 686
+              "line": 697
             },
             {
               "in": "start_session",
               "kind": "raise",
-              "line": 881
+              "line": 892
             },
             {
               "in": "submit_rating",
               "kind": "raise",
-              "line": 913
-            },
-            {
-              "in": "submit_rating",
-              "kind": "raise",
-              "line": 917
+              "line": 924
             },
             {
               "in": "submit_rating",
@@ -1036,52 +1065,42 @@
             {
               "in": "submit_rating",
               "kind": "raise",
-              "line": 933
+              "line": 939
             },
             {
               "in": "submit_rating",
               "kind": "raise",
-              "line": 945
+              "line": 944
             },
             {
               "in": "submit_rating",
               "kind": "raise",
-              "line": 947
+              "line": 956
             },
             {
               "in": "submit_rating",
               "kind": "raise",
-              "line": 975
+              "line": 958
             },
             {
               "in": "submit_rating",
               "kind": "raise",
-              "line": 977
+              "line": 986
             },
             {
               "in": "submit_rating",
               "kind": "raise",
-              "line": 998
+              "line": 988
             },
             {
               "in": "submit_rating",
               "kind": "raise",
-              "line": 1030
+              "line": 1009
             },
             {
               "in": "submit_rating",
               "kind": "raise",
-              "line": 1056
-            },
-            {
-              "in": "submit_rating",
-              "kind": "raise",
-              "line": 1059
-            },
-            {
-              "in": "submit_rating",
-              "kind": "raise",
-              "line": 1064
+              "line": 1041
             },
             {
               "in": "submit_rating",
@@ -1091,37 +1110,47 @@
             {
               "in": "submit_rating",
               "kind": "raise",
-              "line": 1092
+              "line": 1070
+            },
+            {
+              "in": "submit_rating",
+              "kind": "raise",
+              "line": 1075
+            },
+            {
+              "in": "submit_rating",
+              "kind": "raise",
+              "line": 1078
+            },
+            {
+              "in": "submit_rating",
+              "kind": "raise",
+              "line": 1102
             },
             {
               "in": "_sanitize_header_filename",
               "kind": "raise",
-              "line": 1229
+              "line": 1239
             },
             {
               "in": "_send_file",
               "kind": "raise",
-              "line": 1282
+              "line": 1292
             },
             {
               "in": "_send_file",
               "kind": "except",
-              "line": 1294
+              "line": 1304
             },
             {
               "in": "do_POST",
               "kind": "except",
-              "line": 1386
+              "line": 1396
             },
             {
               "in": "do_POST",
               "kind": "except",
-              "line": 1426
-            },
-            {
-              "in": "do_POST",
-              "kind": "except",
-              "line": 1497
+              "line": 1436
             },
             {
               "in": "do_POST",
@@ -1129,17 +1158,22 @@
               "line": 1507
             },
             {
-              "in": "main",
+              "in": "do_POST",
               "kind": "except",
-              "line": 1612
+              "line": 1517
             },
             {
               "in": "main",
               "kind": "except",
-              "line": 1642
+              "line": 1622
+            },
+            {
+              "in": "main",
+              "kind": "except",
+              "line": 1652
             }
           ],
-          "hash": "cea67cb485ee5d98748a940321dce4a98db4648c069430b232d672e3f36d1b19",
+          "hash": "54efd052641040b0f5148a003fe2d61f076519c16e106a3d26fe7b2b5291f5d9",
           "importsFiles": [
             "blindpanel/cosmos3_study.py",
             "blindpanel/schema.py",
@@ -1153,60 +1187,55 @@
             {
               "in": "apiGet",
               "kind": "throw",
-              "line": 131
+              "line": 133
             },
             {
               "in": "apiPost",
               "kind": "throw",
-              "line": 144
-            },
-            {
-              "in": "restore",
-              "kind": "catch",
-              "line": 1163
+              "line": 146
             },
             {
               "in": "syncFollowersToLead",
               "kind": "catch",
-              "line": 1197
+              "line": 1234
             },
             {
               "in": "updateScrubberAndUnlock",
               "kind": "catch",
-              "line": 1223
+              "line": 1263
             },
             {
               "in": "setupSynchronizedVideos",
               "kind": "catch",
-              "line": 1237
+              "line": 1277
             },
             {
               "in": "setupSynchronizedVideos",
               "kind": "catch",
-              "line": 1272
+              "line": 1312
             },
             {
               "in": "setupSynchronizedVideos",
               "kind": "catch",
-              "line": 1303
+              "line": 1343
             },
             {
               "in": "stepFrames",
               "kind": "catch",
-              "line": 1317
+              "line": 1357
             },
             {
               "in": "setupSynchronizedVideos",
               "kind": "catch",
-              "line": 1338
+              "line": 1388
             },
             {
               "in": "submitCurrentItem",
               "kind": "catch",
-              "line": 1373
+              "line": 1423
             }
           ],
-          "hash": "827cbb1d1ef33fd92ec6d6a8f133007c241d38dcb7264054fa9da258c33c56ac",
+          "hash": "2c00884205af412a20901e948ee1d1104e5fe04ec4712b1abbe1e416a226a668",
           "path": "blindpanel/static/app.js"
         },
         {
@@ -1214,7 +1243,7 @@
           "path": "blindpanel/static/index.html"
         },
         {
-          "hash": "93ee38858fa38a6c1057c30d8d19be0473c0fc29e657453dbf9c1332045e9283",
+          "hash": "d35f4d08853c78633c0cb6f036d5f6a83048686815d394cf92e85e5eaf3f4b84",
           "path": "blindpanel/static/styles.css"
         },
         {
@@ -1223,50 +1252,71 @@
           "exports": [
             "canonical_map_hash",
             "canonical_sealed_manifest_sha256",
+            "compute_likert_ranks",
             "load_jsonl_safe",
             "main",
             "reconstruct_session_answers",
             "unblind_session",
-            "validate_sealed_manifest_integrity"
+            "validate_events",
+            "validate_sealed_manifest_integrity",
+            "validate_session"
           ],
           "failurePaths": [
             {
               "in": "validate_sealed_manifest_integrity",
               "kind": "raise",
-              "line": 60
+              "line": 91
             },
             {
               "in": "validate_sealed_manifest_integrity",
               "kind": "raise",
-              "line": 64
+              "line": 94
             },
             {
               "in": "validate_sealed_manifest_integrity",
               "kind": "raise",
-              "line": 67
+              "line": 97
             },
             {
               "in": "validate_sealed_manifest_integrity",
               "kind": "raise",
-              "line": 74
+              "line": 103
             },
             {
               "in": "load_jsonl_safe",
               "kind": "except",
-              "line": 97
+              "line": 126
             },
             {
               "in": "load_jsonl_safe",
               "kind": "raise",
-              "line": 101
+              "line": 130
             },
             {
-              "in": "unblind_session",
+              "in": "validate_session",
               "kind": "raise",
-              "line": 249
+              "line": 279
+            },
+            {
+              "in": "validate_session",
+              "kind": "raise",
+              "line": 285
+            },
+            {
+              "in": "validate_events",
+              "kind": "raise",
+              "line": 293
+            },
+            {
+              "in": "main",
+              "kind": "raise",
+              "line": 551
             }
           ],
-          "hash": "174ec2c435846a91955f685c5736718b5e5b5ea6df020079ad2fb56df4b148d7",
+          "hash": "fab5f676edf754e76614f2fa27ff09dfff91f43637d9ae27bddc814af581b4b9",
+          "importsFiles": [
+            "blindpanel/_cli.py"
+          ],
           "path": "blindpanel/unblind.py",
           "sequences": []
         }
@@ -1462,10 +1512,10 @@
             {
               "in": "main",
               "kind": "raise",
-              "line": 209
+              "line": 220
             }
           ],
-          "hash": "04a430f1f5b5d48c0934c93dcbc86b6916801484f2630460b766850265f41069",
+          "hash": "83f81eaf8358f72bfdb56eb5ce1a6c4570d913a416ec3e9b14c8a3cc216984fc",
           "importsFiles": [
             "blindpanel/leak_guard.py",
             "blindpanel/schema.py",
@@ -1513,7 +1563,7 @@
           "path": "LICENSE"
         },
         {
-          "hash": "dce0d35123d9bdb35963560101938fd9647b973ea5e16b01c23ae67b721d4a55",
+          "hash": "ba9a44387d2fe6d4a2542ed64ce468711ddf9e517e8ff492f8512dc380c2f1fc",
           "path": "README.md"
         },
         {
@@ -1525,7 +1575,7 @@
           "path": "codecov.yml"
         },
         {
-          "hash": "5753ae09ba6d20a0770e8b32fe47acb860e4263a2667e049e212ef90c3c88c7b",
+          "hash": "60dc9fb1c67594784033a0fef648f84a1efe8678f1e53dbfa1a917af75997cc2",
           "path": "pyproject.toml"
         },
         {
@@ -1647,7 +1697,7 @@
           "exports": [
             "test_e2e_browser_flow_detail_visibility_resume_and_unblind_on_mock_clips"
           ],
-          "hash": "35d95cd5875540f23d238f7eef4a589dd207fbe37cc868f78ac54fd311357dc9",
+          "hash": "d68d1c68ee809f8a6cd76343da041f0362ba394bd71a5f27011ea7fef28725a0",
           "importsFiles": [
             "blindpanel/mock_clips.py",
             "blindpanel/server.py",
@@ -1673,6 +1723,22 @@
         },
         {
           "exports": [
+            "page",
+            "test_layout_focus_and_flip_visibility",
+            "test_load_error_uses_alert_and_theme_colors",
+            "test_segmented_focus_and_pressed_states",
+            "test_timeline_unlock_ranking_and_transitions"
+          ],
+          "hash": "03ac81b422337c84b9a536e6eab95f5ff5b873e4bcc501731ee4656c895ce33f",
+          "names": [
+            "blindpanel/static/app.js"
+          ],
+          "path": "tests/test_rating_accessibility.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
+        },
+        {
+          "exports": [
             "test_amendment_a_ui_shortcuts_and_700ms_curtain",
             "test_arm_map_flag_and_leak_guard_protection",
             "test_css_and_static_minimum_font_size_12px",
@@ -1686,7 +1752,7 @@
             "test_separate_rater_and_operator_surfaces_and_export_removal",
             "test_unblind_validates_sealed_manifest_sha256_and_refuses_on_mismatch"
           ],
-          "hash": "839d2c18ca020b6775e7c832180a8514565492fec03a6ffaba860b48e1ea1305",
+          "hash": "a93e88eabca332ce147e0ce8d33e05bca33dd3f6e0f6b48ed7f9cc2adc28e5a1",
           "importOrder": [
             "blindpanel/leak_guard.py",
             "blindpanel/server.py",
@@ -1712,16 +1778,33 @@
           "exports": [
             "test_all_six_methods_and_unblinding_and_crash_resume",
             "test_cli_entrypoints_and_http_endpoints_and_validation_branches",
+            "test_cli_missing_inputs",
+            "test_compute_likert_ranks_tie_aware_midranks",
             "test_mock_clips_and_png_marker_utilities",
+            "test_mos_likert_rotated_repeat_skips_tied_pairs_and_heals_legacy_ranks",
+            "test_mos_likert_ties_symmetric_across_alphabetical_and_reversed_slot_orders",
             "test_preflight_gate_and_logged_override_and_pilot_isolation",
             "test_public_study_design_config_and_session_counterbalancing",
             "test_refused_at_load_on_sealed_manifest_sha256_mismatch_and_missing_file",
             "test_schema_rejects_invalid_and_unsealed_public_configs",
             "test_session_with_public_design_config_and_clips_dir"
           ],
-          "hash": "0fcd465ea11f4d9a79abb5010a32ab3d36a505b6c959655bbd5830662d4d87b4",
-          "importsFiles": [
+          "hash": "0999407d9aa2d64013bd79b10e3e943d2105f0c44cfcd16919da0efd493c715d",
+          "importOrder": [
             "blindpanel/cosmos3_study.py",
+            "blindpanel/mock_clips.py",
+            "blindpanel/schema.py",
+            "blindpanel/server.py",
+            "blindpanel/unblind.py",
+            "blindpanel/__init__.py",
+            "blindpanel/composition_divergence.py",
+            "blindpanel/leak_guard.py"
+          ],
+          "importsFiles": [
+            "blindpanel/__init__.py",
+            "blindpanel/composition_divergence.py",
+            "blindpanel/cosmos3_study.py",
+            "blindpanel/leak_guard.py",
             "blindpanel/mock_clips.py",
             "blindpanel/schema.py",
             "blindpanel/server.py",
@@ -1838,7 +1921,7 @@
         {
           "boundary": "blindpanel",
           "depth": 0,
-          "files": 10
+          "files": 11
         },
         {
           "boundary": "fuzz",
@@ -1853,7 +1936,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 6
+          "files": 7
         }
       ],
       "readers": [
@@ -1918,7 +2001,7 @@
         {
           "config": "pyproject.toml",
           "coverage": true,
-          "files": 6,
+          "files": 7,
           "job": "lint-and-test",
           "junit": true,
           "runner": "pytest",
@@ -2045,7 +2128,7 @@
         {
           "boundary": "blindpanel",
           "depth": 0,
-          "files": 4
+          "files": 5
         }
       ],
       "readers": [],
@@ -2087,7 +2170,7 @@
         {
           "boundary": "blindpanel",
           "depth": 0,
-          "files": 2
+          "files": 3
         }
       ],
       "readers": [],
@@ -2129,7 +2212,7 @@
         {
           "boundary": "blindpanel",
           "depth": 0,
-          "files": 1
+          "files": 2
         }
       ],
       "readers": [],
@@ -2175,7 +2258,7 @@
         {
           "boundary": "blindpanel",
           "depth": 0,
-          "files": 2
+          "files": 3
         }
       ],
       "readers": [
@@ -2230,7 +2313,7 @@
         {
           "boundary": "blindpanel",
           "depth": 0,
-          "files": 1
+          "files": 2
         }
       ],
       "readers": [],
@@ -2284,8 +2367,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "f5401732e6bf1487aff68f9c4972090732d0ea7d",
-    "tracked": 44
+    "commit": "92a2c005e7aa7b6d4046b30c00fbde9613d9f550",
+    "tracked": 46
   },
   "landings": [
     {
@@ -2551,6 +2634,6 @@
   "packageFacts": 1,
   "submodules": [],
   "symlinks": [],
-  "testFiles": 6,
+  "testFiles": 7,
   "unassigned": []
 }

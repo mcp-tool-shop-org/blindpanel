@@ -31,102 +31,35 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 7,
+      "added": 2,
       "assigned": 0,
-      "changed": 11,
+      "changed": 13,
       "moved": 0,
-      "parts": 6,
+      "parts": 4,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "import-added",
-        "sentence": "fuzz now imports blindpanel.",
-        "subjects": [
-          "fuzz",
-          "blindpanel"
-        ]
-      },
-      {
-        "kind": "import-added",
-        "sentence": "tests now imports fuzz.",
-        "subjects": [
-          "tests",
-          "fuzz"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "CI's push trigger now also names `fuzz/**` and `uv.lock`.",
-        "subjects": [
-          ".github/workflows/ci.yml"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "CI now also checks fuzz/.",
-        "subjects": [
-          ".github/workflows/ci.yml",
-          "fuzz/"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "CI no longer runs scripts/verify.sh.",
-        "subjects": [
-          ".github/workflows/ci.yml",
-          "scripts/verify.sh"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "And 1 more change to a door.",
-        "subjects": []
-      },
-      {
-        "kind": "landing",
-        "sentence": "tests/test_display_follow_ups.py is now read by CONTRIBUTING.md.",
-        "subjects": [
-          "tests/test_display_follow_ups.py",
-          "CONTRIBUTING.md"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "tests/test_e2e_browser.py is now read by CONTRIBUTING.md.",
-        "subjects": [
-          "tests/test_e2e_browser.py",
-          "CONTRIBUTING.md"
-        ]
-      },
-      {
-        "kind": "part",
-        "sentence": "fuzz is a new part, drawn from `fuzz/**`.",
-        "subjects": [
-          "fuzz"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "7 files added and 11 changed content, across 6 parts.",
+        "sentence": "Nothing structural changed since 2026-12-08; 2 files added and 13 changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "5601879d541e22cc4c28bdad675b66e5e60fb794",
-      "generatedAt": "2026-12-05T18:31:03.664Z"
+      "commit": "f5401732e6bf1487aff68f9c4972090732d0ea7d",
+      "generatedAt": "2026-12-08T07:42:37.285Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "f5401732e6bf1487aff68f9c4972090732d0ea7d",
+  "commit": "92a2c005e7aa7b6d4046b30c00fbde9613d9f550",
   "defaultBranch": "main",
-  "derived": "8 parts, mostly Python (18 files), CSS (1), HTML (1), JavaScript (1) and shell (1). Work enters through 7 doors; the busiest is CI, which reaches 4 parts. People run blindpanel, blindpanel-build-cosmos3, blindpanel-composition-divergence, blindpanel-leak-guard and blindpanel-unblind.",
+  "derived": "8 parts, mostly Python (20 files), CSS (1), HTML (1), JavaScript (1) and shell (1). Work enters through 7 doors; the busiest is CI, which reaches 4 parts. People run blindpanel, blindpanel-build-cosmos3, blindpanel-composition-divergence, blindpanel-leak-guard and blindpanel-unblind.",
   "doors": [
     {
       "checks": [
@@ -149,7 +82,7 @@
         {
           "boundary": "blindpanel",
           "depth": 0,
-          "files": 10
+          "files": 11
         },
         {
           "boundary": "fuzz",
@@ -164,7 +97,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 6
+          "files": 7
         }
       ],
       "runs": [
@@ -220,7 +153,7 @@
         {
           "boundary": "blindpanel",
           "depth": 0,
-          "files": 4
+          "files": 5
         }
       ],
       "runs": [
@@ -246,7 +179,7 @@
         {
           "boundary": "blindpanel",
           "depth": 0,
-          "files": 2
+          "files": 3
         }
       ],
       "runs": [
@@ -272,7 +205,7 @@
         {
           "boundary": "blindpanel",
           "depth": 0,
-          "files": 1
+          "files": 2
         }
       ],
       "runs": [
@@ -302,7 +235,7 @@
         {
           "boundary": "blindpanel",
           "depth": 0,
-          "files": 2
+          "files": 3
         }
       ],
       "runs": [
@@ -328,7 +261,7 @@
         {
           "boundary": "blindpanel",
           "depth": 0,
-          "files": 1
+          "files": 2
         }
       ],
       "runs": [
@@ -372,7 +305,7 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-08T07:42:37.285Z",
+  "generatedAt": "2027-01-02T03:43:50.436Z",
   "limits": [
     "8 writes and 5 reads use paths built at run time and are not named here.",
     "6 writes and 18 reads go to a path their caller passes, not to this repository.",
@@ -412,7 +345,7 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 6,
+  "testFiles": 7,
   "testedBy": {
     "blindpanel": 6,
     "scripts": 0

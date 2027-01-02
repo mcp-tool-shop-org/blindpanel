@@ -37,7 +37,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "blindpanel",
-      "qualifyingSourceCommits": 1,
+      "qualifyingSourceCommits": 2,
       "rebaseline": null
     },
     {
@@ -135,7 +135,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "tests",
-      "qualifyingSourceCommits": 1,
+      "qualifyingSourceCommits": 2,
       "rebaseline": null
     }
   ],
@@ -143,8 +143,13 @@
     "definition": "commits is how many commits in the window touch the file, including merges and commits dropped from coupling. lines is added plus deleted in those commits.",
     "files": [
       {
-        "commits": 2,
-        "lines": 70,
+        "commits": 1,
+        "lines": 19,
+        "path": ".github/dependabot.yml"
+      },
+      {
+        "commits": 3,
+        "lines": 104,
         "path": ".github/workflows/ci.yml"
       },
       {
@@ -164,42 +169,47 @@
       },
       {
         "commits": 1,
+        "lines": 65,
+        "path": "CONTRIBUTING.md"
+      },
+      {
+        "commits": 1,
         "lines": 21,
         "path": "LICENSE"
       },
       {
-        "commits": 3,
-        "lines": 105,
+        "commits": 6,
+        "lines": 120,
         "path": "README.md"
       },
       {
-        "commits": 1,
-        "lines": 20,
+        "commits": 2,
+        "lines": 43,
         "path": "SECURITY.md"
       },
       {
-        "commits": 1,
-        "lines": 92,
+        "commits": 2,
+        "lines": 131,
         "path": "atlas/README.md"
       },
       {
-        "commits": 1,
-        "lines": 30,
+        "commits": 2,
+        "lines": 34,
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 1,
-        "lines": 320,
+        "commits": 2,
+        "lines": 483,
         "path": "atlas/page.json"
       },
       {
-        "commits": 1,
-        "lines": 370,
+        "commits": 2,
+        "lines": 441,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 1,
-        "lines": 2337,
+        "commits": 2,
+        "lines": 2792,
         "path": "atlas/structure.json"
       },
       {
@@ -214,17 +224,22 @@
       },
       {
         "commits": 1,
-        "lines": 1524,
-        "path": "blindpanel/composition_divergence.py"
-      },
-      {
-        "commits": 1,
-        "lines": 391,
-        "path": "blindpanel/cosmos3_study.py"
+        "lines": 16,
+        "path": "blindpanel/_cli.py"
       },
       {
         "commits": 2,
-        "lines": 270,
+        "lines": 1531,
+        "path": "blindpanel/composition_divergence.py"
+      },
+      {
+        "commits": 2,
+        "lines": 393,
+        "path": "blindpanel/cosmos3_study.py"
+      },
+      {
+        "commits": 3,
+        "lines": 274,
         "path": "blindpanel/leak_guard.py"
       },
       {
@@ -233,18 +248,18 @@
         "path": "blindpanel/mock_clips.py"
       },
       {
-        "commits": 1,
-        "lines": 611,
+        "commits": 2,
+        "lines": 615,
         "path": "blindpanel/schema.py"
       },
       {
-        "commits": 2,
-        "lines": 1636,
+        "commits": 5,
+        "lines": 1683,
         "path": "blindpanel/server.py"
       },
       {
-        "commits": 2,
-        "lines": 1515,
+        "commits": 4,
+        "lines": 2015,
         "path": "blindpanel/static/app.js"
       },
       {
@@ -258,8 +273,8 @@
         "path": "blindpanel/static/styles.css"
       },
       {
-        "commits": 1,
-        "lines": 518,
+        "commits": 3,
+        "lines": 625,
         "path": "blindpanel/unblind.py"
       },
       {
@@ -318,8 +333,18 @@
         "path": "docs/screenshots/mock_manifest.json"
       },
       {
+        "commits": 1,
+        "lines": 1,
+        "path": "fuzz/__init__.py"
+      },
+      {
         "commits": 2,
-        "lines": 72,
+        "lines": 226,
+        "path": "fuzz/fuzz_blindpanel.py"
+      },
+      {
+        "commits": 4,
+        "lines": 81,
         "path": "pyproject.toml"
       },
       {
@@ -328,8 +353,8 @@
         "path": "scripts/capture_mock_screenshots.py"
       },
       {
-        "commits": 1,
-        "lines": 17,
+        "commits": 2,
+        "lines": 23,
         "path": "scripts/verify.sh"
       },
       {
@@ -343,19 +368,29 @@
         "path": "tests/test_display_follow_ups.py"
       },
       {
-        "commits": 2,
-        "lines": 326,
+        "commits": 4,
+        "lines": 345,
         "path": "tests/test_e2e_browser.py"
       },
       {
         "commits": 1,
-        "lines": 600,
+        "lines": 65,
+        "path": "tests/test_fuzz_corpus.py"
+      },
+      {
+        "commits": 3,
+        "lines": 680,
         "path": "tests/test_security_and_leaks.py"
       },
       {
-        "commits": 1,
-        "lines": 728,
+        "commits": 4,
+        "lines": 1034,
         "path": "tests/test_unit.py"
+      },
+      {
+        "commits": 1,
+        "lines": 1864,
+        "path": "uv.lock"
       }
     ]
   },
@@ -363,9 +398,9 @@
     "level": "low",
     "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
   },
-  "generatedAt": "2026-12-08T07:42:37.285Z",
+  "generatedAt": "2027-01-02T03:43:50.436Z",
   "generatedFrom": {
-    "commit": "f5401732e6bf1487aff68f9c4972090732d0ea7d"
+    "commit": "92a2c005e7aa7b6d4046b30c00fbde9613d9f550"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -377,7 +412,7 @@
   },
   "pairs": [],
   "parameters": {
-    "appliedChangesetLimit": 12.25,
+    "appliedChangesetLimit": 12.75,
     "changeset": 50,
     "changesetFraction": 0.25,
     "cohesionDrop": 0.2,
@@ -386,16 +421,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "both",
-    "headDate": "2026-12-07T09:36:38-05:00",
-    "inScopeFiles": 49,
+    "headDate": "2027-01-01T19:39:01-05:00",
+    "inScopeFiles": 51,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 4,
+    "qualifyingCommits": 6,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-10T14:36:38.000Z",
+    "since": "2026-07-06T00:39:01.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

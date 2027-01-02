@@ -93,6 +93,8 @@
   function updateThemeButtons() {
     const btns = document.querySelectorAll("[data-action='toggle-theme']");
     btns.forEach((b) => {
+      b.setAttribute("aria-label", "Dark theme");
+      b.setAttribute("aria-pressed", String(currentTheme === "dark"));
       b.textContent = currentTheme === "light" ? "Light / Dark" : "Dark / Light";
     });
   }
@@ -180,6 +182,7 @@
     }
 
     renderRaterOrPilotScreen();
+    root.querySelector("h1")?.focus();
   }
 
   // ------------------------------------------------------------------
@@ -246,7 +249,7 @@
               <span class="mono" style="font-size: calc(12px * var(--ui-scale)); color: var(--text-secondary);">${escapeHtml(st.counter_label)}</span>
             </div>
 
-            <h2 id="start-heading">Practice items first</h2>
+            <h1 tabindex="-1" id="start-heading">Practice items first</h1>
 
             <p style="color: var(--text-secondary); font-size: calc(13px * var(--ui-scale)); line-height: 1.48;">
               The opening practice items let you adjust to the video clips and playback controls, followed by the rest of the <strong>${escapeHtml(totalInBlock)} items</strong> in this session.
@@ -332,9 +335,9 @@
               <span class="mono" style="font-size: calc(12px * var(--ui-scale)); color: var(--text-secondary);">Item ${escapeHtml(savedCount)} / ${escapeHtml(savedTotal)} Saved</span>
             </div>
 
-            <h2 id="break-heading">
+            <h1 tabindex="-1" id="break-heading">
               ${isBlockTransition ? `Block ${escapeHtml(prevBlockNumber)} Complete — Take a Break (Block ${escapeHtml(st.block_number)} Optional)` : "Mid-Block Rest Break — Take a Short Break"}
-            </h2>
+            </h1>
 
             <p style="color: var(--text-secondary); font-size: calc(13px * var(--ui-scale)); line-height: 1.48;">
               ${
@@ -452,7 +455,7 @@
               <span class="mono" style="font-size: calc(12px * var(--ui-scale)); color: var(--text-secondary);">Item ${escapeHtml(totalDone)} / ${escapeHtml(totalDone)}</span>
             </div>
 
-            <h2 id="rater-complete-heading">Session Complete — ${escapeHtml(ratedHeading)}</h2>
+            <h1 tabindex="-1" id="rater-complete-heading">Session Complete — ${escapeHtml(ratedHeading)}</h1>
 
             <div class="progress-cluster">
               <div class="progress-track" style="width: 160px;" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Item ${escapeHtml(totalDone)} of ${escapeHtml(totalDone)} complete">
@@ -558,7 +561,7 @@
           effZoom === "1:1" ? "zoom-1to1" : effZoom === "2x" ? "zoom-2x" : "";
 
         return `
-          <div class="video-tile ${pickClass} ${flipHiddenClass} ${zoomClass}" data-tile-letter="${escapeHtml(letKey)}" role="group" aria-label="${escapeHtml(ariaDesc)}">
+          <div class="video-tile ${pickClass} ${flipHiddenClass} ${zoomClass}" data-tile-letter="${escapeHtml(letKey)}" aria-hidden="${Boolean(flipHiddenClass)}" role="group" aria-label="${escapeHtml(ariaDesc)}">
             <video
               id="video-clip-${escapeHtml(letKey)}"
               data-clip-letter="${escapeHtml(letKey)}"
@@ -580,18 +583,14 @@
           <button type="button" class="seg-btn ${effLayout === "flip" ? "active" : ""}" data-layout-mode="flip" title="1:1 Single-Clip Flip Mode (keys 1 / 2 / 3)">1:1 Flip</button>
           <button type="button" class="seg-btn ${effLayout === "3up" || effLayout === "native" ? "active" : ""}" data-layout-mode="3up" title="3-Up Side-by-Side Grid">3-Up</button>
         </div>
-        ${
-          effLayout === "flip"
-            ? `<div class="segmented-control" role="group" aria-label="Active Flip Clip">
+        <div id="flip-controls" class="segmented-control ${effLayout === "flip" ? "" : "hidden"}" role="group" aria-label="Active Flip Clip">
                 ${st.letters
                   .map(
                     (l, idx) =>
                       `<button type="button" class="seg-btn ${activeFlipLetter === l ? "active" : ""}" data-flip-letter="${escapeHtml(l)}" title="Show Clip ${escapeHtml(l)} (Key ${idx + 1})">${escapeHtml(l)} (${idx + 1})</button>`
                   )
                   .join("")}
-               </div>`
-            : ""
-        }
+        </div>
       `
       : "";
 
@@ -607,7 +606,7 @@
               const isSel = curAns === opt.id;
               const selClass = isSel ? `selected-${escapeHtml(opt.id)}` : "";
               const prefix = isSel ? "✓ " : "";
-              return `<button type="button" class="action-btn ${selClass}" data-q2-letter="${escapeHtml(letKey)}" data-q2-val="${escapeHtml(opt.id)}" ${q2Locked ? "disabled" : ""}>${prefix}${escapeHtml(opt.label)}</button>`;
+              return `<button type="button" class="action-btn ${selClass}" aria-pressed="${isSel}" data-q2-letter="${escapeHtml(letKey)}" data-q2-val="${escapeHtml(opt.id)}" ${q2Locked ? "disabled" : ""}>${prefix}${escapeHtml(opt.label)}</button>`;
             })
             .join("");
           return `
@@ -657,7 +656,7 @@
       <div class="prompt-strip" role="region" aria-label="Current Prompt and Visual Cue">
         <div class="prompt-main">
           <span class="prompt-id mono">${escapeHtml(st.prompt_id)}</span>
-          <span class="prompt-text">${escapeHtml(st.prompt)}</span>
+          <h1 tabindex="-1" class="prompt-text">${escapeHtml(st.prompt)}</h1>
         </div>
         <div class="prompt-moment" id="cue-strip">
           <strong>Look at:</strong> ${escapeHtml(st.rater_cue)}
@@ -684,7 +683,7 @@
           </div>
 
           <div class="scrubber-box" aria-label="Synchronized Scrubber">
-            <div class="scrubber-bar" id="scrubber-bar" role="slider" aria-label="Playback Timeline" aria-valuenow="1" aria-valuemin="0" aria-valuemax="61" tabindex="0">
+            <div class="scrubber-bar" id="scrubber-bar" role="slider" aria-label="Playback Timeline" aria-valuenow="1" aria-valuetext="Frame 1 of 61" aria-valuemin="1" aria-valuemax="61" tabindex="0">
               <div class="scrubber-fill" id="scrubber-fill" style="width: 0%;"></div>
             </div>
           </div>
@@ -711,6 +710,7 @@
         ${q2Html}
 
         <div class="decision-row">
+          <span class="sr-only" id="vote-status" role="status" aria-atomic="true"></span>
           <div class="vote-cluster" id="vote-cluster"></div>
 
           <div class="notes-cluster">
@@ -721,7 +721,7 @@
               placeholder="Notes (optional)…"
               aria-label="Item notes"
             >
-            <button type="button" class="btn btn-sm btn-flawed ${st.flawed ? "active-flawed" : ""}" id="btn-flag-flawed" title="Flag this item if flawed or action cannot be shown (Key F)">
+            <button type="button" class="btn btn-sm btn-flawed ${st.flawed ? "active-flawed" : ""}" id="btn-flag-flawed" aria-pressed="${Boolean(st.flawed)}" title="Flag this item if flawed or action cannot be shown (Key F)">
               ⚑ ${st.flawed ? "Flagged Flawed" : "Flag flawed item"}
             </button>
           </div>
@@ -739,6 +739,9 @@
     }
 
     updateThemeButtons();
+    root.querySelectorAll("button.seg-btn[data-layout-mode], button[data-flip-letter], button[data-zoom], button[data-speed], button[data-loop-mode]").forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(btn.classList.contains("active")));
+    });
     bindActiveStageEvents(st);
     setupSynchronizedVideos(st);
   }
@@ -761,6 +764,10 @@
         }
       }
       container.replaceChildren(...nodes);
+      const status = document.getElementById("vote-status");
+      const order = container.querySelector("#order-summary-badge")?.textContent || "";
+      const message = locked ? "Voting locked until one full play" : `Voting unlocked. ${order}`;
+      if (status.textContent !== message) status.textContent = message;
       if (offset >= 0) {
         container.querySelectorAll("button")[offset]?.focus({ preventScroll: true });
       }
@@ -964,6 +971,11 @@
   }
 
   // Update selection UI in-place without recreating <video> elements (preserves exact playback frame!)
+  function setActive(button, selected) {
+    button.classList.toggle("active", selected);
+    button.setAttribute("aria-pressed", String(selected));
+  }
+
   function refreshSelectionAndLayoutInPlace() {
     const st = serverState;
     if (!st) return;
@@ -1003,6 +1015,7 @@
       if (effLayout === "flip" && is3Clip && letKey !== activeFlipLetter) {
         tile.classList.add("flip-inactive");
       }
+      tile.setAttribute("aria-hidden", String(tile.classList.contains("flip-inactive")));
       if (effZoom === "1:1") tile.classList.add("zoom-1to1");
       if (effZoom === "2x") tile.classList.add("zoom-2x");
 
@@ -1047,6 +1060,7 @@
         const opt = st.question2.options.find((o) => o.id === rawVal);
         const isSel = Boolean(l && opt && draftQ2[l] === opt.id);
         btn.disabled = q2Locked;
+        btn.setAttribute("aria-pressed", String(isSel));
         btn.className = isSel && opt ? `action-btn selected-${opt.id}` : "action-btn";
         btn.textContent = `${isSel ? "✓ " : ""}${opt ? opt.label : ""}`;
       });
@@ -1058,16 +1072,23 @@
       renderVoteClusterDom(voteCluster, st, derivedMiddle);
     }
 
-    // Update layout & flip toolbar buttons
+    // Keep the toolbar and videos mounted. A resize can hide the focused flip button.
+    const flips = document.getElementById("flip-controls");
+    if (flips) {
+      if (effLayout !== "flip" && flips.contains(document.activeElement)) {
+        root.querySelector('[data-layout-mode="3up"]').focus();
+      }
+      flips.classList.toggle("hidden", effLayout !== "flip");
+    }
     document.querySelectorAll("[data-layout-mode]").forEach((btn) => {
       const m = btn.getAttribute("data-layout-mode");
-      btn.classList.toggle("active", (m === "flip" && effLayout === "flip") || (m === "3up" && effLayout !== "flip"));
+      setActive(btn, (m === "flip" && effLayout === "flip") || (m === "3up" && effLayout !== "flip"));
     });
     document.querySelectorAll("[data-flip-letter]").forEach((btn) => {
-      btn.classList.toggle("active", btn.getAttribute("data-flip-letter") === activeFlipLetter);
+      setActive(btn, btn.getAttribute("data-flip-letter") === activeFlipLetter);
     });
     document.querySelectorAll("[data-zoom]").forEach((btn) => {
-      btn.classList.toggle("active", btn.getAttribute("data-zoom") === effZoom);
+      setActive(btn, btn.getAttribute("data-zoom") === effZoom);
     });
   }
 
@@ -1110,8 +1131,7 @@
     document.querySelectorAll("[data-layout-mode]").forEach((btn) => {
       btn.addEventListener("click", () => {
         manualLayoutOverride = normalizeLayoutOverride(btn.getAttribute("data-layout-mode"));
-        // Re-render transport row if switching to/from flip so flip A/B/C buttons appear, while preserving currentTime
-        preserveVideoTimeAcrossRerender(() => renderActiveRatingStage(serverState));
+        refreshSelectionAndLayoutInPlace();
       });
     });
 
@@ -1138,7 +1158,7 @@
           v.playbackRate = playbackSpeed;
         });
         document.querySelectorAll("[data-speed]").forEach((b) => {
-          b.classList.toggle("active", parseFloat(b.getAttribute("data-speed")) === playbackSpeed);
+          setActive(b, parseFloat(b.getAttribute("data-speed")) === playbackSpeed);
         });
       });
     });
@@ -1147,7 +1167,7 @@
       btn.addEventListener("click", () => {
         loopMode = btn.getAttribute("data-loop-mode") === "bounce" ? "bounce" : "loop";
         document.querySelectorAll("[data-loop-mode]").forEach((b) => {
-          b.classList.toggle("active", b.getAttribute("data-loop-mode") === loopMode);
+          setActive(b, b.getAttribute("data-loop-mode") === loopMode);
         });
       });
     });
@@ -1169,6 +1189,7 @@
           reason: draftNotes || "Flagged by rater",
         });
         serverState.flawed = nextSt.flawed;
+        btnFlag.setAttribute("aria-pressed", String(nextSt.flawed));
         btnFlag.classList.toggle("active-flawed", nextSt.flawed);
         btnFlag.textContent = `⚑ ${nextSt.flawed ? "Flagged Flawed" : "Flag flawed item"}`;
       });
@@ -1181,24 +1202,6 @@
         applyNewServerState(nextSt);
       });
     }
-  }
-
-  function preserveVideoTimeAcrossRerender(fn) {
-    const lead = Object.values(videoElements)[0];
-    const savedTime = lead ? lead.currentTime : 0;
-    const savedPaused = lead ? lead.paused : false;
-    fn();
-    Object.values(videoElements).forEach((v) => {
-      const restore = () => {
-        try {
-          v.currentTime = savedTime;
-          if (savedPaused) v.pause();
-          else v.play().catch(() => {});
-        } catch (_) {}
-      };
-      if (v.readyState >= 1) restore();
-      else v.addEventListener("loadedmetadata", restore, { once: true });
-    });
   }
 
   function setupSynchronizedVideos(st) {
@@ -1242,7 +1245,10 @@
       const frameNum = Math.min(totalFrames, Math.max(1, Math.round((cur / dur) * totalFrames) + 1));
       if (frameReadout) frameReadout.textContent = `Frame ${frameNum} / ${totalFrames}`;
       if (scrubberFill) scrubberFill.style.width = `${Math.min(100, (cur / dur) * 100).toFixed(1)}%`;
-      if (scrubberBar) scrubberBar.setAttribute("aria-valuenow", String(frameNum));
+      if (scrubberBar) {
+        scrubberBar.setAttribute("aria-valuenow", String(frameNum));
+        scrubberBar.setAttribute("aria-valuetext", `Frame ${frameNum} of ${totalFrames}`);
+      }
 
       if (!firstPlayCompleted && (cur >= dur - 0.12 || maxWatchedTime >= dur - 0.12)) {
         firstPlayCompleted = true;
@@ -1361,6 +1367,16 @@
     if (stepFwdBtn) stepFwdBtn.addEventListener("click", () => stepFrames(1));
 
     if (scrubberBar) {
+      scrubberBar.addEventListener("keydown", (ev) => {
+        if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+        const steps = {
+          ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1,
+          PageDown: -10, PageUp: 10, Home: -Infinity, End: Infinity,
+        };
+        if (!Object.hasOwn(steps, ev.key)) return;
+        ev.preventDefault();
+        stepFrames(steps[ev.key]);
+      });
       scrubberBar.addEventListener("click", (ev) => {
         const rect = scrubberBar.getBoundingClientRect();
         const ratio = Math.max(0, Math.min(1, (ev.clientX - rect.left) / rect.width));
@@ -1418,7 +1434,7 @@
     const prevLayout = gridEl ? gridEl.getAttribute("data-effective-layout") : null;
     const nextLayout = computeEffective3ClipLayout();
     if (prevLayout !== nextLayout) {
-      preserveVideoTimeAcrossRerender(() => renderActiveRatingStage(serverState));
+      refreshSelectionAndLayoutInPlace();
     }
   });
 
@@ -1552,7 +1568,9 @@
   loadViewData().catch((err) => {
     const errDiv = document.createElement("div");
     errDiv.style.padding = "20px";
-    errDiv.style.color = "red";
+    errDiv.setAttribute("role", "alert");
+    errDiv.style.color = "var(--status-flag-text)";
+    errDiv.style.background = "var(--status-flag-bg)";
     errDiv.textContent = `Failed to load session: ${err && err.message ? err.message : String(err)}`;
     root.replaceChildren(errDiv);
   });
