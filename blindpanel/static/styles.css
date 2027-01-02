@@ -1267,3 +1267,60 @@ body {
     max-height: calc(100vh - 220px);
   }
 }
+
+/* Shortcuts dialog — WCAG 2.2 AA >= 24x24px targets and >= 12px spacing at 320px width */
+dialog.shortcuts-dialog {
+  margin: auto;
+  padding: 16px 20px;
+  max-width: min(480px, calc(100vw - 24px));
+  width: calc(100vw - 24px);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: calc(13px * var(--ui-scale));
+  line-height: 1.45;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+dialog.shortcuts-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.shortcuts-dialog-text {
+  margin: 0 0 14px 0;
+  color: var(--text-secondary);
+}
+
+.shortcuts-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.shortcuts-toggle-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: calc(28px * var(--ui-scale));
+  padding: 2px 0;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.shortcuts-toggle-input {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  min-height: 24px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.shortcuts-close-btn {
+  min-width: 68px;
+  min-height: calc(28px * var(--ui-scale));
+  padding: 0 14px;
+}

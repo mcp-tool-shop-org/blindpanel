@@ -31,33 +31,45 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 1,
+      "added": 0,
       "assigned": 0,
-      "changed": 2,
+      "changed": 7,
       "moved": 0,
-      "parts": 2,
+      "parts": 4,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "door",
+        "sentence": "CI now also runs tests/test_composition_divergence.py, tests/test_fuzz_corpus.py, tests/test_security_and_leaks.py and 2 more.",
+        "subjects": [
+          ".github/workflows/ci.yml",
+          "tests/test_composition_divergence.py",
+          "tests/test_fuzz_corpus.py",
+          "tests/test_security_and_leaks.py",
+          "tests/test_session_clip_reads.py",
+          "tests/test_unit.py"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2027-01-02; 1 file added and 2 changed content.",
+        "sentence": "7 files changed content, across 4 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "92a2c005e7aa7b6d4046b30c00fbde9613d9f550",
-      "generatedAt": "2027-01-02T03:43:50.436Z"
+      "commit": "100e0e3e0a596fc04ba11bb63b9310587d359c41",
+      "generatedAt": "2027-01-02T04:52:18.474Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "100e0e3e0a596fc04ba11bb63b9310587d359c41",
+  "commit": "7a4da3b97018b6e70a973f4b3ea2277f640e5251",
   "defaultBranch": "main",
   "derived": "8 parts, mostly Python (21 files), CSS (1), HTML (1), JavaScript (1) and shell (1). Work enters through 7 doors; the busiest is CI, which reaches 4 parts. People run blindpanel, blindpanel-build-cosmos3, blindpanel-composition-divergence, blindpanel-leak-guard and blindpanel-unblind.",
   "doors": [
@@ -305,7 +317,7 @@
       ]
     }
   ],
-  "generatedAt": "2027-01-02T04:52:18.474Z",
+  "generatedAt": "2027-01-02T08:22:52.360Z",
   "limits": [
     "8 writes and 5 reads use paths built at run time and are not named here.",
     "6 writes and 17 reads go to a path their caller passes, not to this repository.",
@@ -334,7 +346,82 @@
     }
   ],
   "repo": "mcp-tool-shop-org/blindpanel",
-  "sequences": [],
+  "sequences": [
+    {
+      "entry": "test_cpu_only_and_thread_cap",
+      "file": "tests/test_composition_divergence.py",
+      "inner": [],
+      "part": "tests",
+      "partLabel": "tests",
+      "phrase": "`test_cpu_only_and_thread_cap`",
+      "steps": [
+        {
+          "count": 4,
+          "name": null,
+          "part": "blindpanel",
+          "partLabel": "blindpanel",
+          "phrase": "`composition_divergence.py`"
+        }
+      ]
+    },
+    {
+      "entry": "test_incremental_state_updates_avoid_full_replay_and_match_reconstruct_parity",
+      "file": "tests/test_security_and_leaks.py",
+      "inner": [],
+      "part": "tests",
+      "partLabel": "tests",
+      "phrase": "`test_incremental_state_updates_avoid_full_replay_and_match_reconstruct_parity`",
+      "steps": [
+        {
+          "name": "BlindPanelSession",
+          "part": "blindpanel",
+          "partLabel": "blindpanel",
+          "phrase": "`BlindPanelSession`"
+        },
+        {
+          "name": "create_http_server",
+          "part": "blindpanel",
+          "partLabel": "blindpanel",
+          "phrase": "`create_http_server`"
+        },
+        {
+          "name": "reconstruct_session_answers",
+          "part": "blindpanel",
+          "partLabel": "blindpanel",
+          "phrase": "`reconstruct_session_answers`"
+        }
+      ]
+    },
+    {
+      "entry": "test_all_six_methods_and_unblinding_and_crash_resume",
+      "file": "tests/test_unit.py",
+      "inner": [],
+      "part": "tests",
+      "partLabel": "tests",
+      "phrase": "`test_all_six_methods_and_unblinding_and_crash_resume`",
+      "steps": [
+        {
+          "count": 18,
+          "name": null,
+          "part": "blindpanel",
+          "partLabel": "blindpanel",
+          "phrase": "`server.py`"
+        },
+        {
+          "name": "load_jsonl_safe",
+          "part": "blindpanel",
+          "partLabel": "blindpanel",
+          "phrase": "`load_jsonl_safe`"
+        },
+        {
+          "name": "unblind_session",
+          "part": "blindpanel",
+          "partLabel": "blindpanel",
+          "phrase": "`unblind_session`"
+        }
+      ]
+    }
+  ],
   "startDoor": ".github/workflows/ci.yml",
   "startHere": [
     ".github/workflows/ci.yml",

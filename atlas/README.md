@@ -1,14 +1,15 @@
 # blindpanel: how it works
 
-Mapped at 2027-01-02 from commit 100e0e3 by Atlas 1.28.0.
+Mapped at 2027-01-02 from commit 7a4da3b by Atlas 1.28.0.
 
 ## What this is
 
 8 parts, mostly Python (21 files), CSS (1), HTML (1), JavaScript (1) and shell (1). Work enters through 7 doors; the busiest is CI, which reaches 4 parts. People run blindpanel, blindpanel-build-cosmos3, blindpanel-composition-divergence, blindpanel-leak-guard and blindpanel-unblind.
 
-## What changed since 2027-01-02 (92a2c00)
+## What changed since 2027-01-02 (100e0e3)
 
-Nothing structural changed since 2027-01-02; 1 file added and 2 changed content.
+- CI now also runs tests/test_composition_divergence.py, tests/test_fuzz_corpus.py, tests/test_security_and_leaks.py and 2 more.
+- 7 files changed content, across 4 parts.
 
 ## What comes in
 
@@ -23,6 +24,9 @@ Nothing structural changed since 2027-01-02; 1 file added and 2 changed content.
 ## What happens through CI
 
 1. The workflow runs blindpanel/leak_guard.py in blindpanel and tests/ in tests; it checks blindpanel/ in blindpanel, fuzz/ in fuzz and scripts/ in scripts.
+   1. Inside tests/test_composition_divergence.py, `test_cpu_only_and_thread_cap` does, in order: `composition_divergence.py` (blindpanel, 4 steps).
+   2. Inside tests/test_security_and_leaks.py, `test_incremental_state_updates_avoid_full_replay_and_match_reconstruct_parity` does, in order: `BlindPanelSession` (blindpanel), `create_http_server` and `reconstruct_session_answers`.
+   3. Inside tests/test_unit.py, `test_all_six_methods_and_unblinding_and_crash_resume` does, in order: `server.py` (blindpanel, 18 steps), `load_jsonl_safe` and `unblind_session`.
 2. It writes to docs/screenshots/block1-mock-clips-*-*x*.png, docs/screenshots/block2-card-mock-clips-*x*.png and docs/screenshots/mock_manifest.json.
 3. It uploads coverage to Codecov.
 

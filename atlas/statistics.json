@@ -37,7 +37,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "blindpanel",
-      "qualifyingSourceCommits": 4,
+      "qualifyingSourceCommits": 5,
       "rebaseline": null
     },
     {
@@ -135,7 +135,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "tests",
-      "qualifyingSourceCommits": 4,
+      "qualifyingSourceCommits": 5,
       "rebaseline": null
     }
   ],
@@ -188,8 +188,8 @@
         "path": "SECURITY.md"
       },
       {
-        "commits": 3,
-        "lines": 148,
+        "commits": 4,
+        "lines": 158,
         "path": "atlas/README.md"
       },
       {
@@ -198,18 +198,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 3,
-        "lines": 586,
+        "commits": 4,
+        "lines": 612,
         "path": "atlas/page.json"
       },
       {
-        "commits": 3,
-        "lines": 568,
+        "commits": 4,
+        "lines": 617,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 3,
-        "lines": 3219,
+        "commits": 4,
+        "lines": 3368,
         "path": "atlas/structure.json"
       },
       {
@@ -233,8 +233,8 @@
         "path": "blindpanel/composition_divergence.py"
       },
       {
-        "commits": 2,
-        "lines": 393,
+        "commits": 3,
+        "lines": 429,
         "path": "blindpanel/cosmos3_study.py"
       },
       {
@@ -253,8 +253,8 @@
         "path": "blindpanel/schema.py"
       },
       {
-        "commits": 5,
-        "lines": 1683,
+        "commits": 6,
+        "lines": 1754,
         "path": "blindpanel/server.py"
       },
       {
@@ -388,6 +388,11 @@
         "path": "tests/test_security_and_leaks.py"
       },
       {
+        "commits": 1,
+        "lines": 159,
+        "path": "tests/test_session_clip_reads.py"
+      },
+      {
         "commits": 4,
         "lines": 1034,
         "path": "tests/test_unit.py"
@@ -403,9 +408,9 @@
     "level": "low",
     "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
   },
-  "generatedAt": "2027-01-02T04:52:18.474Z",
+  "generatedAt": "2027-01-02T08:22:52.360Z",
   "generatedFrom": {
-    "commit": "100e0e3e0a596fc04ba11bb63b9310587d359c41"
+    "commit": "7a4da3b97018b6e70a973f4b3ea2277f640e5251"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -426,16 +431,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "both",
-    "headDate": "2027-01-01T22:46:40-05:00",
+    "headDate": "2027-01-01T23:57:39-05:00",
     "inScopeFiles": 52,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 8,
+    "qualifyingCommits": 9,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-07-06T03:46:40.000Z",
+    "since": "2026-07-06T04:57:39.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",
