@@ -33,43 +33,31 @@
     "fileCounts": {
       "added": 0,
       "assigned": 0,
-      "changed": 7,
+      "changed": 1,
       "moved": 0,
-      "parts": 4,
+      "parts": 1,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "CI now also runs tests/test_composition_divergence.py, tests/test_fuzz_corpus.py, tests/test_security_and_leaks.py and 2 more.",
-        "subjects": [
-          ".github/workflows/ci.yml",
-          "tests/test_composition_divergence.py",
-          "tests/test_fuzz_corpus.py",
-          "tests/test_security_and_leaks.py",
-          "tests/test_session_clip_reads.py",
-          "tests/test_unit.py"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "7 files changed content, across 4 parts.",
+        "sentence": "Nothing structural changed since 2027-01-02; 1 file changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "100e0e3e0a596fc04ba11bb63b9310587d359c41",
-      "generatedAt": "2027-01-02T04:52:18.474Z"
+      "commit": "7a4da3b97018b6e70a973f4b3ea2277f640e5251",
+      "generatedAt": "2027-01-02T08:22:52.360Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "7a4da3b97018b6e70a973f4b3ea2277f640e5251",
+  "commit": "08f0f8550fae60583415ab52d27e7b81331f9b77",
   "defaultBranch": "main",
   "derived": "8 parts, mostly Python (21 files), CSS (1), HTML (1), JavaScript (1) and shell (1). Work enters through 7 doors; the busiest is CI, which reaches 4 parts. People run blindpanel, blindpanel-build-cosmos3, blindpanel-composition-divergence, blindpanel-leak-guard and blindpanel-unblind.",
   "doors": [
@@ -317,7 +305,7 @@
       ]
     }
   ],
-  "generatedAt": "2027-01-02T08:22:52.360Z",
+  "generatedAt": "2027-01-02T08:27:42.506Z",
   "limits": [
     "8 writes and 5 reads use paths built at run time and are not named here.",
     "6 writes and 17 reads go to a path their caller passes, not to this repository.",

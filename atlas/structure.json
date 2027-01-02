@@ -13,7 +13,7 @@
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "ed421184e4ce8a7602ba78ddef5b4d9e7f54545617343f213dbcdb50ad44d167",
+          "hash": "837f1b2b43d0f8ef176a9a256a31f1e836a8820d5dc4044651e2ff4a54a41ed0",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -4310,14 +4310,6 @@
           "programs": [
             "uv"
           ],
-          "step": "Audit locked dependencies with pip-audit"
-        },
-        {
-          "dir": "",
-          "job": "lint-and-test",
-          "programs": [
-            "uv"
-          ],
           "step": "Run lint, leak guard, and strict test suite"
         },
         {
@@ -4911,7 +4903,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "7a4da3b97018b6e70a973f4b3ea2277f640e5251",
+    "commit": "08f0f8550fae60583415ab52d27e7b81331f9b77",
     "tracked": 47
   },
   "landings": [

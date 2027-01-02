@@ -1,15 +1,14 @@
 # blindpanel: how it works
 
-Mapped at 2027-01-02 from commit 7a4da3b by Atlas 1.28.0.
+Mapped at 2027-01-02 from commit 08f0f85 by Atlas 1.28.0.
 
 ## What this is
 
 8 parts, mostly Python (21 files), CSS (1), HTML (1), JavaScript (1) and shell (1). Work enters through 7 doors; the busiest is CI, which reaches 4 parts. People run blindpanel, blindpanel-build-cosmos3, blindpanel-composition-divergence, blindpanel-leak-guard and blindpanel-unblind.
 
-## What changed since 2027-01-02 (100e0e3)
+## What changed since 2027-01-02 (7a4da3b)
 
-- CI now also runs tests/test_composition_divergence.py, tests/test_fuzz_corpus.py, tests/test_security_and_leaks.py and 2 more.
-- 7 files changed content, across 4 parts.
+Nothing structural changed since 2027-01-02; 1 file changed content.
 
 ## What comes in
 

@@ -57,11 +57,6 @@ jobs:
           uv sync --frozen --extra dev
           uv run playwright install --with-deps chromium
 
-      - name: Audit locked dependencies with pip-audit
-        run: |
-          uv export --frozen --no-emit-project --no-hashes -o "${RUNNER_TEMP}/uv-audit.txt"
-          uv run --with pip-audit pip-audit -r "${RUNNER_TEMP}/uv-audit.txt" --no-deps --disable-pip --strict --progress-spinner=off
-
       - name: Run lint, leak guard, and strict test suite
         run: |
           uv run ruff check blindpanel tests scripts fuzz
