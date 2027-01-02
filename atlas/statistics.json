@@ -37,7 +37,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "blindpanel",
-      "qualifyingSourceCommits": 2,
+      "qualifyingSourceCommits": 4,
       "rebaseline": null
     },
     {
@@ -87,7 +87,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "fuzz",
-      "qualifyingSourceCommits": 0,
+      "qualifyingSourceCommits": 1,
       "rebaseline": null
     },
     {
@@ -135,7 +135,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "tests",
-      "qualifyingSourceCommits": 2,
+      "qualifyingSourceCommits": 4,
       "rebaseline": null
     }
   ],
@@ -188,8 +188,8 @@
         "path": "SECURITY.md"
       },
       {
-        "commits": 2,
-        "lines": 131,
+        "commits": 3,
+        "lines": 148,
         "path": "atlas/README.md"
       },
       {
@@ -198,18 +198,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 2,
-        "lines": 483,
+        "commits": 3,
+        "lines": 586,
         "path": "atlas/page.json"
       },
       {
-        "commits": 2,
-        "lines": 441,
+        "commits": 3,
+        "lines": 568,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 2,
-        "lines": 2792,
+        "commits": 3,
+        "lines": 3219,
         "path": "atlas/structure.json"
       },
       {
@@ -258,8 +258,8 @@
         "path": "blindpanel/server.py"
       },
       {
-        "commits": 4,
-        "lines": 2015,
+        "commits": 5,
+        "lines": 2121,
         "path": "blindpanel/static/app.js"
       },
       {
@@ -268,8 +268,8 @@
         "path": "blindpanel/static/index.html"
       },
       {
-        "commits": 2,
-        "lines": 1391,
+        "commits": 3,
+        "lines": 1411,
         "path": "blindpanel/static/styles.css"
       },
       {
@@ -378,6 +378,11 @@
         "path": "tests/test_fuzz_corpus.py"
       },
       {
+        "commits": 1,
+        "lines": 146,
+        "path": "tests/test_rating_accessibility.py"
+      },
+      {
         "commits": 3,
         "lines": 680,
         "path": "tests/test_security_and_leaks.py"
@@ -398,9 +403,9 @@
     "level": "low",
     "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
   },
-  "generatedAt": "2027-01-02T03:43:50.436Z",
+  "generatedAt": "2027-01-02T04:52:18.474Z",
   "generatedFrom": {
-    "commit": "92a2c005e7aa7b6d4046b30c00fbde9613d9f550"
+    "commit": "100e0e3e0a596fc04ba11bb63b9310587d359c41"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -412,7 +417,7 @@
   },
   "pairs": [],
   "parameters": {
-    "appliedChangesetLimit": 12.75,
+    "appliedChangesetLimit": 13,
     "changeset": 50,
     "changesetFraction": 0.25,
     "cohesionDrop": 0.2,
@@ -421,16 +426,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "both",
-    "headDate": "2027-01-01T19:39:01-05:00",
-    "inScopeFiles": 51,
+    "headDate": "2027-01-01T22:46:40-05:00",
+    "inScopeFiles": 52,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 6,
+    "qualifyingCommits": 8,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-07-06T00:39:01.000Z",
+    "since": "2026-07-06T03:46:40.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",
