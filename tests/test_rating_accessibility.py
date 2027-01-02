@@ -144,3 +144,50 @@ def test_load_error_uses_alert_and_theme_colors(page):
     expect(alert).to_contain_text("Unavailable")
     expect(alert).to_have_css("color", "rgb(127, 29, 29)")
     expect(alert).to_have_css("background-color", "rgb(254, 226, 226)")
+
+
+def test_shortcuts_dialog_meets_wcag_target_size_and_spacing_at_320px(page):
+    page.set_viewport_size({"width": 320, "height": 640})
+    page.locator("#btn-shortcuts").click()
+    dialog = page.locator("dialog.shortcuts-dialog[open]")
+    expect(dialog).to_be_visible()
+
+    checkbox = dialog.locator("input[type='checkbox']")
+    close_btn = dialog.get_by_role("button", name="Close", exact=True)
+    cb_box = checkbox.bounding_box()
+    btn_box = close_btn.bounding_box()
+    assert cb_box is not None and btn_box is not None
+    assert cb_box["width"] >= 24 and cb_box["height"] >= 24
+    assert btn_box["width"] >= 24 and btn_box["height"] >= 24
+
+    # Verify controls do not overlap and maintain >= 8px separation
+    label_box = dialog.locator(".shortcuts-toggle-label").bounding_box()
+    assert label_box is not None
+    vertical_gap = btn_box["y"] - (label_box["y"] + label_box["height"])
+    horizontal_gap = btn_box["x"] - (label_box["x"] + label_box["width"])
+    assert vertical_gap >= 8 or horizontal_gap >= 8, (label_box, btn_box)
+
+    close_btn.click()
+    expect(page.locator("#btn-shortcuts")).to_be_focused()
+
+
+def test_bounce_loop_mode_reverses_playback_at_end_instead_of_jumping_to_zero(page):
+    bounce_btn = page.locator('[data-loop-mode="bounce"]')
+    bounce_btn.click()
+    expect(bounce_btn).to_have_attribute("aria-pressed", "true")
+
+    # Simulate lead video reaching the end and firing 'ended' while playing in Bounce mode
+    page.evaluate("""() => {
+        const v = document.querySelector('video[data-clip-letter="A"]');
+        v.currentTime = v.duration - 0.01;
+        v.dispatchEvent(new Event('ended'));
+    }""")
+    page.wait_for_timeout(260)
+    t_after = page.evaluate("() => document.querySelector('video[data-clip-letter=\"A\"]').currentTime")
+    dur = page.evaluate("() => document.querySelector('video[data-clip-letter=\"A\"]').duration")
+    assert 0.05 < t_after < dur - 0.05, f"Expected reverse bounce position between 0.05 and {dur - 0.05}, got {t_after}"
+
+    # Switching back to Loop mode resets forward looping
+    loop_btn = page.locator('[data-loop-mode="loop"]')
+    loop_btn.click()
+    expect(loop_btn).to_have_attribute("aria-pressed", "true")

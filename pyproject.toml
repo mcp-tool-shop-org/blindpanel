@@ -46,11 +46,14 @@ blindpanel-build-cosmos3 = "blindpanel.cosmos3_study:main"
 blindpanel-leak-guard = "blindpanel.leak_guard:main"
 blindpanel-composition-divergence = "blindpanel.composition_divergence:cli_entry"
 
+[project.urls]
+Homepage = "https://github.com/mcp-tool-shop-org/blindpanel"
+Repository = "https://github.com/mcp-tool-shop-org/blindpanel"
+Changelog = "https://github.com/mcp-tool-shop-org/blindpanel/blob/main/CHANGELOG.md"
+Issues = "https://github.com/mcp-tool-shop-org/blindpanel/issues"
+
 [tool.hatch.build.targets.wheel]
 packages = ["blindpanel"]
-
-[tool.hatch.build.targets.wheel.force-include]
-"blindpanel/static" = "blindpanel/static"
 
 [tool.ruff]
 line-length = 120

@@ -268,9 +268,19 @@ class BlindPanelSession:
         self.cursor_by_mode: Dict[str, int] = {"live": 0, "pilot": 0}
         self.interstitial_by_mode: Dict[str, Optional[str]] = {"live": "session_start", "pilot": "session_start"}
         self.block2_declined_by_mode: Dict[str, bool] = {"live": False, "pilot": False}
+        self.session_started_by_mode: Dict[str, bool] = {"live": False, "pilot": False}
+        self.last_break_ack_by_mode: Dict[str, Set[int]] = {"live": set(), "pilot": set()}
+        self.block2_started_by_mode: Dict[str, bool] = {"live": False, "pilot": False}
+        self._applied_events_by_mode: Dict[str, List[Dict[str, Any]]] = {"live": [], "pilot": []}
+        self._undoable_count_by_mode: Dict[str, int] = {"live": 0, "pilot": 0}
+        self._block_completed_counts_by_mode: Dict[str, List[int]] = {
+            "live": [0] * len(self.blocks),
+            "pilot": [0] * len(self.blocks),
+        }
 
-        # Load audit events (operator pre-flight overrides, etc.)
+        # Load audit events (operator pre-flight overrides, etc.) and cache static preflight metadata
         self.audit_events, _ = load_jsonl_safe(self.audit_log_path)
+        self._init_preflight_cache()
 
         # Resume live and pilot logs safely
         self._load_or_init_mode("live", self.answers_path)
@@ -582,81 +592,8 @@ class BlindPanelSession:
         self.events_by_mode[mode] = events
         self._rebuild_mode_state(mode)
 
-    def _append_event(self, mode: str, event: Dict[str, Any]) -> None:
-        event["ts_utc"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
-        event["mode"] = mode
-        event["session_sha256"] = self.session_sha256
-        path = self.answers_path if mode == "live" else self.pilot_answers_path
-        out_dir = os.path.dirname(path)
-        if out_dir:
-            os.makedirs(out_dir, exist_ok=True)
-        with open(path, "a", encoding="utf-8") as f:
-            f.write(json.dumps(event, separators=(",", ":")) + "\n")
-            f.flush()
-        self.events_by_mode[mode].append(event)
-        self._rebuild_mode_state(mode)
-
-    def _rebuild_mode_state(self, mode: str) -> None:
-        events = self.events_by_mode[mode]
-        states = reconstruct_session_answers(self.sealed_map, events)
-        self.item_states_by_mode[mode] = states
-
-        session_started = any(ev.get("event") in ("session_start", "item_complete", "step") for ev in events)
-        block2_declined = False
-        last_break_ack: Set[int] = set()
-        block2_started = False
-
-        for ev in events:
-            et = ev.get("event")
-            if et == "break_resume":
-                last_break_ack.add(int(ev.get("global_index", -1)))
-            elif et == "block2_start":
-                block2_started = True
-                block2_declined = False
-            elif et == "block2_decline":
-                block2_declined = True
-
-        self.block2_declined_by_mode[mode] = block2_declined
-
-        cursor = len(self.flat_items) - 1
-        all_done = True
-        for idx, item in enumerate(self.flat_items):
-            if item["block_index"] > 0 and block2_declined:
-                continue
-            if not states[idx]["completed"]:
-                cursor = idx
-                all_done = False
-                break
-
-        self.cursor_by_mode[mode] = cursor
-
-        if not session_started:
-            self.interstitial_by_mode[mode] = "session_start"
-            return
-
-        if all_done:
-            self.interstitial_by_mode[mode] = "session_complete"
-            return
-
-        if cursor > 0:
-            prev_idx = cursor - 1
-            prev_item = self.flat_items[prev_idx]
-            cur_item = self.flat_items[cursor]
-            if states[prev_idx]["completed"]:
-                if prev_item["break_after"] and prev_idx not in last_break_ack:
-                    self.interstitial_by_mode[mode] = "rest_break"
-                    return
-                if prev_item["block_index"] != cur_item["block_index"] and not block2_started:
-                    self.interstitial_by_mode[mode] = "block_break"
-                    return
-
-        self.interstitial_by_mode[mode] = None
-
-    # ------------------------------------------------------------------
-    # Pre-Flight & Audit methods (Operator surface only)
-    # ------------------------------------------------------------------
-    def get_preflight_status(self) -> Dict[str, Any]:
-        """Build operator pre-flight report. Served ONLY on the separate operator port."""
+    def _init_preflight_cache(self) -> None:
+        """Build immutable preflight rows and block summaries once at session load."""
         seen_prompts: Dict[str, Dict[str, Any]] = {}
         for item in self.flat_items:
             if item["is_warmup"]:
@@ -689,11 +626,313 @@ class BlindPanelSession:
                 "flagged": bool(extra.get("flagged", True)),
                 "status": "flagged" if extra.get("flagged", True) else "pass",
             })
-
-        flagged_rows = [r for r in rows if r["flagged"]]
+        self._preflight_rows: List[Dict[str, Any]] = rows
+        self._preflight_flagged_ids: List[str] = [r["prompt_id"] for r in rows if r["flagged"]]
+        self._preflight_blocks_summary: List[Dict[str, Any]] = [
+            {
+                "block_id": b["block_id"],
+                "title": b["title"],
+                "method": b["method"],
+                "arms": b["arms"],
+                "optional": b["optional"],
+                "num_items": b["num_items"],
+                "num_warmup": b["num_warmup"],
+                "num_recorded": b["num_recorded"],
+                "num_repeats": b["num_repeats"],
+            }
+            for b in self.blocks
+        ]
         overrides = [ev for ev in self.audit_events if ev.get("event") == "preflight_override"]
-        latest_override = overrides[-1] if overrides else None
-        live_blocked = len(flagged_rows) > 0 and latest_override is None
+        self._latest_preflight_override: Optional[Dict[str, Any]] = overrides[-1] if overrides else None
+
+    def _new_empty_item_state(self, g_idx: int) -> Dict[str, Any]:
+        rmeta = self.sealed_map["rows"][g_idx]
+        l2a = rmeta["letter_to_arm"]
+        k = len(l2a)
+        letters = sorted(l2a.keys())
+        return {
+            "global_index": g_idx,
+            "block_id": rmeta.get("block_id", "block1"),
+            "item_index": rmeta.get("item_index", g_idx),
+            "cell_id": rmeta.get("cell_id", f"row-{g_idx}"),
+            "prompt_id": rmeta.get("prompt_id", ""),
+            "prompt_type": rmeta.get("prompt_type", "general"),
+            "variant_id": rmeta.get("variant_id", 0),
+            "method": rmeta.get("method", "bws" if k >= 3 else "2afc"),
+            "is_warmup": bool(rmeta.get("is_warmup", False)),
+            "is_repeat": bool(rmeta.get("is_repeat", False)),
+            "repeat_of_cell_id": rmeta.get("repeat_of_cell_id"),
+            "ask_q2": bool(rmeta.get("ask_q2", False)),
+            "k": k,
+            "letters": letters,
+            "remaining": list(letters),
+            "ranks_by_letter": {},
+            "choice_letter": None,
+            "choice_outcome": None,
+            "likert_by_letter": {},
+            "q2_by_letter": {},
+            "flawed": False,
+            "flaw_reason": "",
+            "notes": "",
+            "completed": False,
+        }
+
+    @staticmethod
+    def _apply_item_event(st: Dict[str, Any], ev: Dict[str, Any]) -> None:
+        etype = ev.get("event")
+        if etype == "flag_flawed":
+            st["flawed"] = bool(ev.get("flawed", True))
+            st["flaw_reason"] = str(ev.get("reason", ""))
+        elif etype == "note":
+            st["notes"] = str(ev.get("notes", ""))
+        elif etype == "step":
+            rem = st["remaining"]
+            step_idx = int(ev.get("step_index", 0))
+            best_l = ev.get("best_letter")
+            worst_l = ev.get("worst_letter")
+            top_rank = 1 + step_idx
+            bot_rank = st["k"] - step_idx
+            if best_l in rem and worst_l in rem and best_l != worst_l:
+                st["ranks_by_letter"][best_l] = top_rank
+                st["ranks_by_letter"][worst_l] = bot_rank
+                rem.remove(best_l)
+                rem.remove(worst_l)
+                if len(rem) == 1:
+                    st["ranks_by_letter"][rem[0]] = top_rank + 1
+                    rem.clear()
+                if len(rem) == 0:
+                    st["completed"] = True
+            if ev.get("q2_by_letter"):
+                st["q2_by_letter"].update(ev["q2_by_letter"])
+        elif etype == "item_complete":
+            method = st["method"]
+            if "ranks_by_letter" in ev and isinstance(ev["ranks_by_letter"], dict):
+                st["ranks_by_letter"] = {
+                    str(k): (int(float(v)) if float(v).is_integer() else float(v))
+                    for k, v in ev["ranks_by_letter"].items()
+                }
+            elif method == "bws_3" and ev.get("best_letter") and ev.get("worst_letter"):
+                b_let = str(ev["best_letter"])
+                w_let = str(ev["worst_letter"])
+                mid_candidates = [let for let in st["letters"] if let not in (b_let, w_let)]
+                if len(mid_candidates) == 1 and b_let != w_let:
+                    st["ranks_by_letter"] = {b_let: 1, mid_candidates[0]: 2, w_let: 3}
+
+            if method in ("2afc", "pairwise"):
+                choice = str(ev.get("choice", ev.get("choice_letter", "")))
+                st["choice_outcome"] = choice
+                if choice in st["letters"]:
+                    st["choice_letter"] = choice
+                    other = [let for let in st["letters"] if let != choice]
+                    st["ranks_by_letter"] = {choice: 1}
+                    if other:
+                        st["ranks_by_letter"][other[0]] = 2
+                elif choice == "unsure":
+                    st["ranks_by_letter"] = {let: 1 for let in st["letters"]}
+            elif method == "abx":
+                choice = str(ev.get("choice", ev.get("choice_letter", "")))
+                st["choice_outcome"] = choice
+                st["choice_letter"] = choice
+            elif method == "mos_likert":
+                if isinstance(ev.get("likert_by_letter"), dict):
+                    st["likert_by_letter"] = {str(k): float(v) for k, v in ev["likert_by_letter"].items()}
+                elif "score" in ev and st["letters"]:
+                    st["likert_by_letter"] = {st["letters"][0]: float(ev["score"])}
+                if st["likert_by_letter"]:
+                    st["ranks_by_letter"] = compute_likert_ranks(st["likert_by_letter"])
+
+            if isinstance(ev.get("q2_by_letter"), dict):
+                st["q2_by_letter"] = {str(k): str(v) for k, v in ev["q2_by_letter"].items()}
+            if "flawed" in ev:
+                st["flawed"] = bool(ev["flawed"])
+            if "notes" in ev and ev["notes"]:
+                st["notes"] = str(ev["notes"])
+            st["completed"] = True
+
+    def _recompute_cursor_and_interstitial(self, mode: str, scan_from: int = 0) -> None:
+        states = self.item_states_by_mode[mode]
+        block2_declined = self.block2_declined_by_mode[mode]
+        session_started = self.session_started_by_mode[mode]
+        last_break_ack = self.last_break_ack_by_mode[mode]
+        block2_started = self.block2_started_by_mode[mode]
+
+        start = max(0, min(scan_from, len(self.flat_items)))
+        cursor = len(self.flat_items) - 1
+        all_done = True
+        for idx in range(start, len(self.flat_items)):
+            item = self.flat_items[idx]
+            if item["block_index"] > 0 and block2_declined:
+                continue
+            if not states[idx]["completed"]:
+                cursor = idx
+                all_done = False
+                break
+
+        self.cursor_by_mode[mode] = cursor
+
+        if not session_started:
+            self.interstitial_by_mode[mode] = "session_start"
+            return
+
+        if all_done:
+            self.interstitial_by_mode[mode] = "session_complete"
+            return
+
+        if cursor > 0:
+            prev_idx = cursor - 1
+            prev_item = self.flat_items[prev_idx]
+            cur_item = self.flat_items[cursor]
+            if states[prev_idx]["completed"]:
+                if prev_item["break_after"] and prev_idx not in last_break_ack:
+                    self.interstitial_by_mode[mode] = "rest_break"
+                    return
+                if prev_item["block_index"] != cur_item["block_index"] and not block2_started:
+                    self.interstitial_by_mode[mode] = "block_break"
+                    return
+
+        self.interstitial_by_mode[mode] = None
+
+    def _append_event(self, mode: str, event: Dict[str, Any]) -> None:
+        event["ts_utc"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+        event["mode"] = mode
+        event["session_sha256"] = self.session_sha256
+        path = self.answers_path if mode == "live" else self.pilot_answers_path
+        out_dir = os.path.dirname(path)
+        if out_dir:
+            os.makedirs(out_dir, exist_ok=True)
+        with open(path, "a", encoding="utf-8") as f:
+            f.write(json.dumps(event, separators=(",", ":")) + "\n")
+            f.flush()
+        self.events_by_mode[mode].append(event)
+        self._apply_event_incrementally(mode, event)
+
+    def _apply_event_incrementally(self, mode: str, ev: Dict[str, Any]) -> None:
+        """Apply a single appended event in O(1) amortized time without replaying history."""
+        etype = ev.get("event")
+        states = self.item_states_by_mode[mode]
+        blk_counts = self._block_completed_counts_by_mode[mode]
+
+        if etype == "session_start":
+            self.session_started_by_mode[mode] = True
+            self._recompute_cursor_and_interstitial(mode, scan_from=self.cursor_by_mode[mode])
+            return
+        if etype == "break_resume":
+            self.last_break_ack_by_mode[mode].add(int(ev.get("global_index", -1)))
+            self._recompute_cursor_and_interstitial(mode, scan_from=self.cursor_by_mode[mode])
+            return
+        if etype == "block2_start":
+            self.block2_started_by_mode[mode] = True
+            self.block2_declined_by_mode[mode] = False
+            self._recompute_cursor_and_interstitial(mode, scan_from=0)
+            return
+        if etype == "block2_decline":
+            self.block2_declined_by_mode[mode] = True
+            self._recompute_cursor_and_interstitial(mode, scan_from=0)
+            return
+
+        if etype in ("item_complete", "step", "flag_flawed", "note", "row_complete"):
+            self._applied_events_by_mode[mode].append(ev)
+            if etype in ("item_complete", "step"):
+                self.session_started_by_mode[mode] = True
+                self._undoable_count_by_mode[mode] += 1
+            g_idx = int(ev.get("global_index", ev.get("row_index", 0)))
+            if g_idx in states:
+                st = states[g_idx]
+                was_completed = st["completed"]
+                self._apply_item_event(st, ev)
+                if not was_completed and st["completed"]:
+                    blk_counts[self.flat_items[g_idx]["block_index"]] += 1
+            self._recompute_cursor_and_interstitial(mode, scan_from=self.cursor_by_mode[mode])
+            return
+
+        if etype == "undo":
+            target_global = ev.get("global_index", ev.get("row_index"))
+            applied = self._applied_events_by_mode[mode]
+            removed_g: Optional[int] = None
+            for i in range(len(applied) - 1, -1, -1):
+                prev = applied[i]
+                prev_g = prev.get("global_index", prev.get("row_index"))
+                if prev.get("event") in ("item_complete", "step") and (
+                    target_global is None or prev_g == target_global
+                ):
+                    applied.pop(i)
+                    self._undoable_count_by_mode[mode] = max(0, self._undoable_count_by_mode[mode] - 1)
+                    removed_g = int(prev_g) if prev_g is not None else 0
+                    break
+            if removed_g is not None and removed_g in states:
+                was_completed = states[removed_g]["completed"]
+                fresh_st = self._new_empty_item_state(removed_g)
+                for aev in applied:
+                    if int(aev.get("global_index", aev.get("row_index", 0))) == removed_g:
+                        self._apply_item_event(fresh_st, aev)
+                states[removed_g] = fresh_st
+                if was_completed and not fresh_st["completed"]:
+                    blk_counts[self.flat_items[removed_g]["block_index"]] -= 1
+                self._recompute_cursor_and_interstitial(mode, scan_from=min(self.cursor_by_mode[mode], removed_g))
+            else:
+                self._recompute_cursor_and_interstitial(mode, scan_from=self.cursor_by_mode[mode])
+            return
+
+        self._recompute_cursor_and_interstitial(mode, scan_from=self.cursor_by_mode[mode])
+
+    def _rebuild_mode_state(self, mode: str) -> None:
+        events = self.events_by_mode[mode]
+        states = reconstruct_session_answers(self.sealed_map, events)
+        self.item_states_by_mode[mode] = states
+
+        session_started = False
+        block2_declined = False
+        last_break_ack: Set[int] = set()
+        block2_started = False
+        applied_events: List[Dict[str, Any]] = []
+        undoable = 0
+
+        for ev in events:
+            et = ev.get("event")
+            if et in ("session_start", "item_complete", "step"):
+                session_started = True
+            if et == "break_resume":
+                last_break_ack.add(int(ev.get("global_index", -1)))
+            elif et == "block2_start":
+                block2_started = True
+                block2_declined = False
+            elif et == "block2_decline":
+                block2_declined = True
+            elif et in ("item_complete", "step", "flag_flawed", "note", "row_complete"):
+                applied_events.append(ev)
+                if et in ("item_complete", "step"):
+                    undoable += 1
+            elif et == "undo":
+                target_global = ev.get("global_index", ev.get("row_index"))
+                for i in range(len(applied_events) - 1, -1, -1):
+                    prev = applied_events[i]
+                    prev_g = prev.get("global_index", prev.get("row_index"))
+                    if prev.get("event") in ("item_complete", "step") and (
+                        target_global is None or prev_g == target_global
+                    ):
+                        applied_events.pop(i)
+                        undoable = max(0, undoable - 1)
+                        break
+
+        self.session_started_by_mode[mode] = session_started
+        self.last_break_ack_by_mode[mode] = last_break_ack
+        self.block2_started_by_mode[mode] = block2_started
+        self.block2_declined_by_mode[mode] = block2_declined
+        self._applied_events_by_mode[mode] = applied_events
+        self._undoable_count_by_mode[mode] = undoable
+        self._block_completed_counts_by_mode[mode] = [
+            sum(1 for bit in b["items"] if states[bit["global_index"]]["completed"])
+            for b in self.blocks
+        ]
+        self._recompute_cursor_and_interstitial(mode, scan_from=0)
+
+    # ------------------------------------------------------------------
+    # Pre-Flight & Audit methods (Operator surface only)
+    # ------------------------------------------------------------------
+    def get_preflight_status(self) -> Dict[str, Any]:
+        """Build operator pre-flight report in O(1) from cached static study metadata."""
+        latest_override = self._latest_preflight_override
+        live_blocked = len(self._preflight_flagged_ids) > 0 and latest_override is None
 
         return {
             "study_id": self.study_id,
@@ -701,23 +940,10 @@ class BlindPanelSession:
             "config_sha256": self.config_sha256,
             "verified_clip_count": self.verified_clip_count,
             "clip_spec": self.clip_spec,
-            "blocks_summary": [
-                {
-                    "block_id": b["block_id"],
-                    "title": b["title"],
-                    "method": b["method"],
-                    "arms": b["arms"],
-                    "optional": b["optional"],
-                    "num_items": b["num_items"],
-                    "num_warmup": b["num_warmup"],
-                    "num_recorded": b["num_recorded"],
-                    "num_repeats": b["num_repeats"],
-                }
-                for b in self.blocks
-            ],
-            "rows": rows,
-            "flagged_count": len(flagged_rows),
-            "flagged_prompt_ids": [r["prompt_id"] for r in flagged_rows],
+            "blocks_summary": self._preflight_blocks_summary,
+            "rows": self._preflight_rows,
+            "flagged_count": len(self._preflight_flagged_ids),
+            "flagged_prompt_ids": list(self._preflight_flagged_ids),
             "override_recorded": latest_override is not None,
             "latest_override": latest_override,
             "live_start_blocked": live_blocked,
@@ -741,6 +967,7 @@ class BlindPanelSession:
                 f.write(json.dumps(ev, separators=(",", ":")) + "\n")
                 f.flush()
             self.audit_events.append(ev)
+            self._latest_preflight_override = ev
             return self.get_preflight_status()
 
     def get_operator_audit(self) -> Dict[str, Any]:
@@ -836,10 +1063,8 @@ class BlindPanelSession:
                     "X": f"/clip/{l2salted['X']}",
                 }
 
-            block_items = blk["items"]
-            block_completed = sum(
-                1 for bit in block_items if states[bit["global_index"]]["completed"]
-            )
+            blk_counts = self._block_completed_counts_by_mode[mode]
+            block_completed = blk_counts[item["block_index"]]
 
             # Figures for the interstitial cards (display follow-ups): the block before the active one, and
             # every block whose items are all rated. Totals are the same `num_items` the session counter uses
@@ -850,12 +1075,10 @@ class BlindPanelSession:
             completed_blocks = [
                 {"block_number": b_idx + 1, "total_items": int(b["num_items"])}
                 for b_idx, b in enumerate(self.blocks)
-                if b["items"] and all(states[bit["global_index"]]["completed"] for bit in b["items"])
+                if b["items"] and blk_counts[b_idx] == len(b["items"])
             ]
 
-            can_undo = any(
-                ev.get("event") in ("item_complete", "step") for ev in self.events_by_mode[mode]
-            )
+            can_undo = self._undoable_count_by_mode[mode] > 0
 
             pub_q2 = None
             if item["ask_q2"] and item["question2_spec"]:
@@ -1221,17 +1444,17 @@ class BlindPanelSession:
                 srow = self.sealed_map["rows"][idx]
                 writer.writerow([
                     idx,
-                    item["block_id"],
+                    _neutralize_csv_formula(item["block_id"]),
                     item["item_number_in_block"],
-                    item["prompt_id"],
-                    item["method"],
+                    _neutralize_csv_formula(item["prompt_id"]),
+                    _neutralize_csv_formula(item["method"]),
                     st["completed"],
                     json.dumps(st["ranks_by_letter"], sort_keys=True),
-                    st["choice_outcome"] or "",
+                    _neutralize_csv_formula(st["choice_outcome"] or ""),
                     json.dumps(st["q2_by_letter"], sort_keys=True),
                     json.dumps(st["likert_by_letter"], sort_keys=True),
                     st["flawed"],
-                    st["notes"],
+                    _neutralize_csv_formula(st["notes"]),
                     srow["map_hash"],
                 ])
             return buf.getvalue()
@@ -1260,6 +1483,50 @@ def _render_rater_app_js(static_dir: str, enable_test_hooks: bool = False) -> st
 
 
 _SAFE_FILENAME_CHARS_RE = re.compile(r"[^A-Za-z0-9._-]+")
+MAX_POST_BODY_BYTES = 64 * 1024
+_LOOPBACK_HOSTS = frozenset({"127.0.0.1", "localhost", "::1"})
+_FORMULA_PREFIXES = ("=", "+", "-", "@", "\t", "\r")
+
+
+def _neutralize_csv_formula(value: Any) -> Any:
+    """Neutralize leading spreadsheet formula characters (including after leading whitespace)."""
+    if not isinstance(value, str) or not value:
+        return value
+    stripped = value.lstrip(" \t\r\n")
+    if value[0] in _FORMULA_PREFIXES or (stripped and stripped[0] in _FORMULA_PREFIXES):
+        return "'" + value
+    return value
+
+
+def _parse_host_port(netloc: str) -> Tuple[Optional[str], Optional[int]]:
+    """Extract lowercase hostname and optional integer port from a host[:port] or netloc string."""
+    if not netloc or "@" in netloc or "/" in netloc or "\\" in netloc:
+        return None, None
+    try:
+        parsed = urlparse(f"http://{netloc.strip()}")
+        host = parsed.hostname.lower() if parsed.hostname else None
+        port = parsed.port
+    except ValueError:
+        return None, None
+    return host, port
+
+
+def _is_same_origin_url(raw_url: str, server_port: int) -> bool:
+    """Verify an Origin or Referer URL points to this loopback server's origin (same scheme/host/port)."""
+    cleaned = raw_url.strip()
+    if not cleaned or cleaned.lower() == "null":
+        return False
+    try:
+        parsed = urlparse(cleaned)
+        host = parsed.hostname.lower() if parsed.hostname else None
+        port = parsed.port
+    except ValueError:
+        return False
+    if parsed.scheme not in ("http", "https") or host not in _LOOPBACK_HOSTS:
+        return False
+    if server_port and port != server_port:
+        return False
+    return True
 
 
 def _sanitize_header_filename(filename: str) -> str:
@@ -1307,6 +1574,73 @@ class _BaseBlindPanelHTTPHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
+
+    def _validate_post_origin_and_headers(self, *, require_json_content_type: bool = True) -> bool:
+        """Enforce loopback Host, same-origin Origin/Referer/Sec-Fetch-Site, and JSON Content-Type."""
+        server_port = int(self.server.server_address[1])
+        host_hdr = self.headers.get("Host")
+        if host_hdr:
+            hdr_host, hdr_port = _parse_host_port(host_hdr)
+            if hdr_host not in _LOOPBACK_HOSTS or (hdr_port is not None and server_port and hdr_port != server_port):
+                self._send_json({"error": "Forbidden: invalid Host header"}, status=HTTPStatus.FORBIDDEN)
+                return False
+
+        sec_fetch_site = (self.headers.get("Sec-Fetch-Site") or "").strip().lower()
+        if sec_fetch_site and sec_fetch_site not in ("same-origin", "none"):
+            self._send_json({"error": "Forbidden: cross-site request rejected"}, status=HTTPStatus.FORBIDDEN)
+            return False
+
+        origin = self.headers.get("Origin")
+        if origin is not None:
+            if not _is_same_origin_url(origin, server_port):
+                self._send_json({"error": "Forbidden: cross-origin request rejected"}, status=HTTPStatus.FORBIDDEN)
+                return False
+        else:
+            referer = self.headers.get("Referer")
+            if referer is not None and not _is_same_origin_url(referer, server_port):
+                self._send_json({"error": "Forbidden: cross-origin referer rejected"}, status=HTTPStatus.FORBIDDEN)
+                return False
+
+        if require_json_content_type:
+            ctype = (self.headers.get("Content-Type") or "").split(";", 1)[0].strip().lower()
+            if ctype != "application/json":
+                self._send_json(
+                    {"error": "Unsupported Media Type: Content-Type must be application/json"},
+                    status=HTTPStatus.UNSUPPORTED_MEDIA_TYPE,
+                )
+                return False
+
+        return True
+
+    def _read_json_body(self) -> Optional[Dict[str, Any]]:
+        """Parse and bound Content-Length before reading a JSON object body."""
+        raw_len = self.headers.get("Content-Length")
+        if raw_len is None:
+            length = 0
+        else:
+            stripped_len = raw_len.strip()
+            if not re.fullmatch(r"\d+", stripped_len):
+                self._send_json({"error": "Invalid Content-Length header"}, status=HTTPStatus.BAD_REQUEST)
+                return None
+            length = int(stripped_len)
+
+        if length > MAX_POST_BODY_BYTES:
+            self._send_json(
+                {"error": f"Request body exceeds limit of {MAX_POST_BODY_BYTES} bytes"},
+                status=HTTPStatus.REQUEST_ENTITY_TOO_LARGE,
+            )
+            return None
+
+        raw = self.rfile.read(length) if length > 0 else b"{}"
+        try:
+            payload = json.loads(raw.decode("utf-8"))
+        except Exception as exc:
+            self._send_json({"error": f"Invalid JSON: {exc}"}, status=HTTPStatus.BAD_REQUEST)
+            return None
+        if not isinstance(payload, dict):
+            self._send_json({"error": "JSON body must be an object"}, status=HTTPStatus.BAD_REQUEST)
+            return None
+        return payload
 
     def _send_file(self, path: str, content_type: str) -> None:
         if not os.path.isfile(path):
@@ -1422,12 +1756,11 @@ class BlindPanelRequestHandler(_BaseBlindPanelHTTPHandler):
             self.send_error(HTTPStatus.NOT_FOUND, "Not Found")
             return
 
-        length = int(self.headers.get("Content-Length", "0"))
-        raw = self.rfile.read(length) if length > 0 else b"{}"
-        try:
-            payload = json.loads(raw.decode("utf-8"))
-        except Exception as exc:
-            self._send_json({"error": f"Invalid JSON: {exc}"}, status=HTTPStatus.BAD_REQUEST)
+        if not self._validate_post_origin_and_headers(require_json_content_type=True):
+            return
+
+        payload = self._read_json_body()
+        if payload is None:
             return
 
         mode = str(payload.get("mode", "live"))
@@ -1533,12 +1866,11 @@ class BlindPanelOperatorRequestHandler(_BaseBlindPanelHTTPHandler):
             self._send_json({"error": "Forbidden: valid operator token required"}, status=HTTPStatus.FORBIDDEN)
             return
 
-        length = int(self.headers.get("Content-Length", "0"))
-        raw = self.rfile.read(length) if length > 0 else b"{}"
-        try:
-            payload = json.loads(raw.decode("utf-8"))
-        except Exception as exc:
-            self._send_json({"error": f"Invalid JSON: {exc}"}, status=HTTPStatus.BAD_REQUEST)
+        if not self._validate_post_origin_and_headers(require_json_content_type=True):
+            return
+
+        payload = self._read_json_body()
+        if payload is None:
             return
 
         try:

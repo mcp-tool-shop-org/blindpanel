@@ -662,3 +662,227 @@ def test_operator_export_prevents_http_response_splitting(tmp_path: Path) -> Non
         op_httpd.server_close()
         httpd.shutdown()
         httpd.server_close()
+
+
+def test_rater_post_csrf_origin_host_and_content_type_guards(tmp_path: Path) -> None:
+    """Verify rater POST routes reject cross-site Origin/Referer/Sec-Fetch-Site, foreign Host, and non-JSON Content-Type."""
+    import http.client
+
+    from blindpanel.server import _is_same_origin_url, _parse_host_port
+
+    assert _parse_host_port("") == (None, None)
+    assert _parse_host_port("user@127.0.0.1:8765") == (None, None)
+    assert _parse_host_port("127.0.0.1:notaport") == (None, None)
+    assert _is_same_origin_url("", 8765) is False
+    assert _is_same_origin_url("null", 8765) is False
+    assert _is_same_origin_url("ftp://127.0.0.1:8765", 8765) is False
+    assert _is_same_origin_url("http://[::1:8765", 8765) is False
+
+    httpd, base_url, session = _start_test_server(tmp_path)
+    port = httpd.server_address[1]
+    try:
+        # 1. Cross-site text/plain simple POST (classic browser CSRF PoC) -> 415, never persisted
+        req_text = urllib.request.Request(
+            base_url + "/api/note",
+            data=json.dumps({"global_index": 0, "notes": "pwned"}).encode("utf-8"),
+            headers={"Content-Type": "text/plain"},
+            method="POST",
+        )
+        with pytest.raises(urllib.error.HTTPError) as exc:
+            urllib.request.urlopen(req_text)
+        try:
+            assert exc.value.code == 415
+        finally:
+            exc.value.close()
+
+        # 2. Cross-origin Origin, null Origin, cross-port loopback Origin, Sec-Fetch-Site, Referer -> 403
+        for bad_headers in (
+            {"Content-Type": "application/json", "Origin": "https://evil.example"},
+            {"Content-Type": "application/json", "Origin": "null"},
+            {"Content-Type": "application/json", "Origin": f"http://127.0.0.1:{port + 1}"},
+            {"Content-Type": "application/json", "Sec-Fetch-Site": "cross-site"},
+            {"Content-Type": "application/json", "Referer": "https://evil.example/attack"},
+            {"Content-Type": "application/json", "Referer": f"http://127.0.0.1:{port + 1}/x"},
+        ):
+            req = urllib.request.Request(
+                base_url + "/api/note",
+                data=json.dumps({"global_index": 0, "notes": "pwned"}).encode("utf-8"),
+                headers=bad_headers,
+                method="POST",
+            )
+            with pytest.raises(urllib.error.HTTPError) as exc:
+                urllib.request.urlopen(req)
+            try:
+                assert exc.value.code == 403, f"Expected 403 for {bad_headers}, got {exc.value.code}"
+            finally:
+                exc.value.close()
+
+        # 3. Foreign Host header (DNS rebinding guard) -> 403
+        conn = http.client.HTTPConnection("127.0.0.1", port, timeout=5)
+        try:
+            body = json.dumps({"global_index": 0, "notes": "pwned"}).encode("utf-8")
+            conn.request(
+                "POST",
+                "/api/note",
+                body=body,
+                headers={"Host": "evil.example:8765", "Content-Type": "application/json", "Content-Length": str(len(body))},
+            )
+            resp = conn.getresponse()
+            assert resp.status == 403
+            resp.read()
+        finally:
+            conn.close()
+
+        # Confirm zero unauthorized notes were persisted
+        assert session.item_states_by_mode["live"][0]["notes"] == ""
+
+        # 4. Same-origin JSON POST succeeds
+        ok_req = urllib.request.Request(
+            base_url + "/api/note",
+            data=json.dumps({"global_index": 0, "notes": "legit rater note"}).encode("utf-8"),
+            headers={
+                "Content-Type": "application/json; charset=utf-8",
+                "Origin": f"http://127.0.0.1:{port}",
+                "Sec-Fetch-Site": "same-origin",
+            },
+            method="POST",
+        )
+        with urllib.request.urlopen(ok_req) as resp:
+            assert resp.status == 200
+        assert session.item_states_by_mode["live"][0]["notes"] == "legit rater note"
+    finally:
+        httpd.shutdown()
+        httpd.server_close()
+
+
+def test_post_body_bounds_and_malformed_content_length_on_both_servers(tmp_path: Path) -> None:
+    """Verify both rater and operator POST handlers reject oversized bodies (413) and malformed Content-Length (400)."""
+    import http.client
+
+    from blindpanel.server import MAX_POST_BODY_BYTES, create_operator_http_server
+
+    httpd, _base_url, session = _start_test_server(tmp_path)
+    op_httpd, op_token = create_operator_http_server(session, host="127.0.0.1", port=0)
+    op_thread = threading.Thread(target=op_httpd.serve_forever, daemon=True)
+    op_thread.start()
+    rater_port = httpd.server_address[1]
+    op_port = op_httpd.server_address[1]
+
+    def raw_post(port: int, path: str, headers: dict, body: bytes = b"") -> int:
+        conn = http.client.HTTPConnection("127.0.0.1", port, timeout=5)
+        try:
+            conn.putrequest("POST", path, skip_host=False, skip_accept_encoding=True)
+            for k, v in headers.items():
+                conn.putheader(k, v)
+            conn.endheaders()
+            if body:
+                conn.send(body)
+            resp = conn.getresponse()
+            resp.read()
+            return resp.status
+        finally:
+            conn.close()
+
+    try:
+        oversized = str(MAX_POST_BODY_BYTES + 1)
+        for port, path, extra in (
+            (rater_port, "/api/note", {}),
+            (op_port, "/api/operator/override", {"X-Operator-Token": op_token}),
+        ):
+            assert raw_post(port, path, {"Content-Type": "application/json", "Content-Length": oversized, **extra}) == 413
+            assert raw_post(port, path, {"Content-Type": "application/json", "Content-Length": "not-a-number", **extra}) == 400
+            assert raw_post(port, path, {"Content-Type": "application/json", "Content-Length": "-10", **extra}) == 400
+            assert raw_post(port, path, {"Content-Type": "application/json", "Content-Length": "2", **extra}, b"[]") == 400
+            assert raw_post(port, path, {"Content-Type": "application/json", "Content-Length": "4", **extra}, b"{bad") == 400
+    finally:
+        op_httpd.shutdown()
+        op_httpd.server_close()
+        httpd.shutdown()
+        httpd.server_close()
+
+
+def test_export_blind_csv_neutralizes_formula_injection(tmp_path: Path) -> None:
+    """Verify export_blind_csv prefixes spreadsheet formula payloads (including after whitespace) with an apostrophe."""
+    import csv
+    import io
+
+    from blindpanel.server import _neutralize_csv_formula
+
+    assert _neutralize_csv_formula(42) == 42
+    assert _neutralize_csv_formula("") == ""
+    assert _neutralize_csv_formula("clean note") == "clean note"
+    for payload in ("=CMD|'/C calc'!A0", "+1+1", "-2+3", "@SUM(A1)", "  =1+1", "\t=1+1", "\r=1+1"):
+        neutralized = _neutralize_csv_formula(payload)
+        assert neutralized == "'" + payload
+
+    httpd, _base_url, session = _start_test_server(tmp_path)
+    try:
+        session.record_note(0, '=HYPERLINK("http://evil","click")', mode="live")
+        session.record_note(1, "  +cmd|' /C calc'!A0", mode="live")
+        csv_text = session.export_blind_csv(mode="live")
+        rows = list(csv.DictReader(io.StringIO(csv_text)))
+        assert rows[0]["notes"].startswith("'=")
+        assert rows[1]["notes"].startswith("'+")
+    finally:
+        httpd.shutdown()
+        httpd.server_close()
+
+
+def test_incremental_state_updates_avoid_full_replay_and_match_reconstruct_parity(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Verify rater writes update state incrementally without calling reconstruct_session_answers,
+    and match full log replay bit-for-bit across submits, notes, flags, breaks, and undos."""
+    from blindpanel import server as srv_mod
+    from blindpanel.unblind import reconstruct_session_answers as real_reconstruct
+
+    httpd, _base_url, session = _start_test_server(tmp_path)
+    try:
+        def forbid_replay(*_args, **_kwargs):
+            raise AssertionError("reconstruct_session_answers must not be called on incremental writes")
+
+        monkeypatch.setattr(srv_mod, "reconstruct_session_answers", forbid_replay)
+
+        session.start_session("live")
+        session.record_note(0, "initial note", mode="live")
+        session.record_flag_flawed(0, flawed=True, reason="artifact", mode="live")
+        session.submit_rating({
+            "mode": "live",
+            "global_index": 0,
+            "best_letter": "A",
+            "worst_letter": "C",
+            "q2_by_letter": {"A": "yes", "B": "partly", "C": "no"},
+            "notes": "submitted note",
+        })
+        assert session.get_public_state("live")["can_undo"] is True
+
+        # Undo item 0 and re-submit with different order
+        session.record_undo("live")
+        assert session.get_public_state("live")["can_undo"] is False
+        assert session.item_states_by_mode["live"][0]["completed"] is False
+
+        # Undo when nothing is left is a clean no-op
+        session.record_undo("live")
+        assert session.get_public_state("live")["can_undo"] is False
+
+        session.submit_rating({
+            "mode": "live",
+            "global_index": 0,
+            "best_letter": "B",
+            "worst_letter": "A",
+            "q2_by_letter": {"A": "no", "B": "yes", "C": "partly"},
+        })
+        session.submit_rating({
+            "mode": "live",
+            "global_index": 1,
+            "best_letter": "C",
+            "worst_letter": "B",
+            "q2_by_letter": {"A": "partly", "B": "no", "C": "yes"},
+        })
+        assert session.get_public_state("live")["interstitial"] == "session_complete"
+
+        expected = real_reconstruct(session.sealed_map, session.events_by_mode["live"])
+        assert session.item_states_by_mode["live"] == expected
+    finally:
+        httpd.shutdown()
+        httpd.server_close()

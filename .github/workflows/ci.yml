@@ -44,6 +44,8 @@ jobs:
 
       - name: Set up uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          enable-cache: true
 
       - name: Set up Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
@@ -59,7 +61,11 @@ jobs:
         run: |
           uv run ruff check blindpanel tests scripts fuzz
           uv run python -m blindpanel.leak_guard .
-          uv run pytest -W error --cov=blindpanel --cov-report=term-missing --cov-report=xml:coverage.xml --junitxml=junit.xml
+          uv run pytest -W error --cov=blindpanel --cov-fail-under=75 --cov-report=term-missing --cov-report=xml:coverage.xml --junitxml=junit.xml
+
+      - name: Build sdist and wheel
+        run: |
+          uv build
 
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5  # v7.1.1
@@ -70,11 +76,38 @@ jobs:
 
       - name: Upload test results to Codecov
         if: ${{ !cancelled() }}
-        uses: codecov/test-results-action@0fa95f0e1eeaafde2c782583b36b28ad0d8c77d3  # v1.2.1
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5  # v7.1.1
         with:
           use_oidc: true
+          report_type: test_results
           files: ./junit.xml
           fail_ci_if_error: false
 
       - name: Atlas check
         run: npx --yes @dogfood-lab/atlas@1.28.0 check
+
+  compat-py311:
+    name: Python 3.11 Compatibility
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.11"
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          enable-cache: true
+
+      - name: Install locked dependencies and run non-browser tests
+        run: |
+          uv sync --frozen --extra dev --python 3.11
+          uv run pytest -W error tests/test_unit.py tests/test_security_and_leaks.py tests/test_fuzz_corpus.py tests/test_composition_divergence.py tests/test_session_clip_reads.py

@@ -13,7 +13,7 @@
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "ac539ee9435be214303b4a0ee73df2af62157f553931f184b96ce0ddc2203c98",
+          "hash": "837f1b2b43d0f8ef176a9a256a31f1e836a8820d5dc4044651e2ff4a54a41ed0",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -992,207 +992,226 @@
             {
               "in": "_hydrate_item_clips",
               "kind": "raise",
-              "line": 304
+              "line": 314
             },
             {
               "in": "_hydrate_item_clips",
               "kind": "except",
-              "line": 320
+              "line": 330
             },
             {
               "in": "_hydrate_item_clips",
               "kind": "raise",
-              "line": 321
+              "line": 331
             },
             {
               "in": "_init_or_load_sealed_store",
               "kind": "raise",
-              "line": 352
+              "line": 362
             },
             {
               "in": "_init_or_load_sealed_store",
               "kind": "raise",
-              "line": 356
+              "line": 366
             },
             {
               "in": "_init_or_load_sealed_store",
               "kind": "except",
-              "line": 369
+              "line": 379
             },
             {
               "in": "_init_or_load_sealed_store",
               "kind": "raise",
-              "line": 370
+              "line": 380
             },
             {
               "in": "_verify_all_clips_against_sealed_manifest",
               "kind": "raise",
-              "line": 517
+              "line": 527
             },
             {
               "in": "_verify_all_clips_against_sealed_manifest",
               "kind": "raise",
-              "line": 529
+              "line": 539
             },
             {
               "in": "_verify_all_clips_against_sealed_manifest",
               "kind": "raise",
-              "line": 532
+              "line": 542
             },
             {
               "in": "_verify_all_clips_against_sealed_manifest",
               "kind": "raise",
-              "line": 545
+              "line": 555
             },
             {
               "in": "_verify_all_clips_against_sealed_manifest",
               "kind": "raise",
-              "line": 557
+              "line": 567
             },
             {
               "in": "_verify_all_clips_against_sealed_manifest",
               "kind": "raise",
-              "line": 565
+              "line": 575
             },
             {
               "in": "record_preflight_override",
               "kind": "raise",
-              "line": 730
+              "line": 956
             },
             {
               "in": "start_session",
               "kind": "raise",
-              "line": 925
+              "line": 1148
             },
             {
               "in": "submit_rating",
               "kind": "raise",
-              "line": 957
+              "line": 1180
             },
             {
               "in": "submit_rating",
               "kind": "raise",
-              "line": 961
+              "line": 1184
             },
             {
               "in": "submit_rating",
               "kind": "raise",
-              "line": 972
+              "line": 1195
             },
             {
               "in": "submit_rating",
               "kind": "raise",
-              "line": 977
+              "line": 1200
             },
             {
               "in": "submit_rating",
               "kind": "raise",
-              "line": 989
+              "line": 1212
             },
             {
               "in": "submit_rating",
               "kind": "raise",
-              "line": 991
+              "line": 1214
             },
             {
               "in": "submit_rating",
               "kind": "raise",
-              "line": 1019
+              "line": 1242
             },
             {
               "in": "submit_rating",
               "kind": "raise",
-              "line": 1021
+              "line": 1244
             },
             {
               "in": "submit_rating",
               "kind": "raise",
-              "line": 1042
+              "line": 1265
             },
             {
               "in": "submit_rating",
               "kind": "raise",
-              "line": 1074
+              "line": 1297
             },
             {
               "in": "submit_rating",
               "kind": "raise",
-              "line": 1100
+              "line": 1323
             },
             {
               "in": "submit_rating",
               "kind": "raise",
-              "line": 1103
+              "line": 1326
             },
             {
               "in": "submit_rating",
               "kind": "raise",
-              "line": 1108
+              "line": 1331
             },
             {
               "in": "submit_rating",
               "kind": "raise",
-              "line": 1111
+              "line": 1334
             },
             {
               "in": "submit_rating",
               "kind": "raise",
-              "line": 1135
+              "line": 1358
+            },
+            {
+              "in": "_parse_host_port",
+              "kind": "except",
+              "line": 1509
+            },
+            {
+              "in": "_is_same_origin_url",
+              "kind": "except",
+              "line": 1523
             },
             {
               "in": "_sanitize_header_filename",
               "kind": "raise",
-              "line": 1272
+              "line": 1539
+            },
+            {
+              "in": "_read_json_body",
+              "kind": "except",
+              "line": 1637
             },
             {
               "in": "_send_file",
               "kind": "raise",
-              "line": 1325
+              "line": 1659
             },
             {
               "in": "_send_file",
               "kind": "except",
-              "line": 1337
+              "line": 1671
             },
             {
               "in": "do_POST",
               "kind": "except",
-              "line": 1429
+              "line": 1802
             },
             {
               "in": "do_POST",
               "kind": "except",
-              "line": 1469
-            },
-            {
-              "in": "do_POST",
-              "kind": "except",
-              "line": 1540
-            },
-            {
-              "in": "do_POST",
-              "kind": "except",
-              "line": 1550
+              "line": 1882
             },
             {
               "in": "main",
               "kind": "except",
-              "line": 1655
+              "line": 1987
             },
             {
               "in": "main",
               "kind": "except",
-              "line": 1685
+              "line": 2017
             }
           ],
-          "hash": "5384c67a3f0aa89b0c3926b30e8418c262f88eb53dd8a7a99d726bd7d167f6fc",
+          "hash": "946bf0f83232ba20d4c9944d63889a8d9a6ac6f88ddb184198459b1aea84b1ea",
           "importsFiles": [
             "blindpanel/cosmos3_study.py",
             "blindpanel/schema.py",
             "blindpanel/unblind.py"
           ],
           "path": "blindpanel/server.py",
-          "sequences": []
+          "sequences": [
+            {
+              "calls": [
+                {
+                  "line": 1495,
+                  "name": "lstrip",
+                  "target": null
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "_neutralize_csv_formula"
+            }
+          ]
         },
         {
           "failurePaths": [
@@ -1209,45 +1228,55 @@
             {
               "in": "syncFollowersToLead",
               "kind": "catch",
-              "line": 1234
+              "line": 1245
             },
             {
-              "in": "updateScrubberAndUnlock",
+              "in": "handleEndOfClip",
               "kind": "catch",
-              "line": 1263
+              "line": 1260
             },
             {
-              "in": "setupSynchronizedVideos",
+              "in": "handleEndOfClip",
               "kind": "catch",
-              "line": 1277
-            },
-            {
-              "in": "setupSynchronizedVideos",
-              "kind": "catch",
-              "line": 1312
+              "line": 1269
             },
             {
               "in": "setupSynchronizedVideos",
               "kind": "catch",
-              "line": 1343
+              "line": 1319
+            },
+            {
+              "in": "setupSynchronizedVideos",
+              "kind": "catch",
+              "line": 1328
+            },
+            {
+              "in": "setupSynchronizedVideos",
+              "kind": "catch",
+              "line": 1362
+            },
+            {
+              "in": "setupSynchronizedVideos",
+              "kind": "catch",
+              "line": 1396
             },
             {
               "in": "stepFrames",
               "kind": "catch",
-              "line": 1357
+              "line": 1412
             },
             {
               "in": "setupSynchronizedVideos",
               "kind": "catch",
-              "line": 1388
+              "line": 1443
             },
             {
               "in": "submitCurrentItem",
               "kind": "catch",
-              "line": 1423
+              "line": 1478
             }
           ],
-          "hash": "2c00884205af412a20901e948ee1d1104e5fe04ec4712b1abbe1e416a226a668",
+          "hash": "f2495862aad7b39ec0735b46e14e5f7e66925dd8b44478e93359a246e3bcccdc",
           "path": "blindpanel/static/app.js"
         },
         {
@@ -1255,7 +1284,7 @@
           "path": "blindpanel/static/index.html"
         },
         {
-          "hash": "d35f4d08853c78633c0cb6f036d5f6a83048686815d394cf92e85e5eaf3f4b84",
+          "hash": "21cdeb6a645f301834f28db5a38561b31ad3902e0c663972b5894fd205b2e520",
           "path": "blindpanel/static/styles.css"
         },
         {
@@ -1487,6 +1516,8 @@
           "path": "fuzz/__init__.py"
         },
         {
+          "entry": "main",
+          "entryRule": 1,
           "exports": [
             "TestOneInput",
             "main"
@@ -1534,7 +1565,353 @@
             "blindpanel/server.py",
             "blindpanel/unblind.py"
           ],
-          "path": "fuzz/fuzz_blindpanel.py"
+          "path": "fuzz/fuzz_blindpanel.py",
+          "sequences": [
+            {
+              "calls": [
+                {
+                  "line": 71,
+                  "name": "_sanitize_header_filename",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  }
+                },
+                {
+                  "line": 76,
+                  "name": "pick",
+                  "target": null
+                },
+                {
+                  "line": 77,
+                  "name": "scan_text_content_for_leaks",
+                  "target": {
+                    "file": "blindpanel/leak_guard.py"
+                  }
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "_fuzz_header_and_leak_guard"
+            },
+            {
+              "calls": [
+                {
+                  "line": 91,
+                  "name": "validate_and_normalize_config",
+                  "target": {
+                    "file": "blindpanel/schema.py"
+                  }
+                },
+                {
+                  "line": 98,
+                  "name": "validate_question2_spec",
+                  "target": {
+                    "file": "blindpanel/schema.py"
+                  }
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "_fuzz_raw_json_parsers"
+            },
+            {
+              "calls": [
+                {
+                  "line": 105,
+                  "name": "pick",
+                  "target": null
+                },
+                {
+                  "line": 106,
+                  "name": "uint8",
+                  "target": null
+                },
+                {
+                  "line": 110,
+                  "name": "letters_for_count",
+                  "target": {
+                    "file": "blindpanel/schema.py"
+                  }
+                },
+                {
+                  "line": 116,
+                  "name": "text",
+                  "target": null
+                },
+                {
+                  "line": 118,
+                  "name": "flag",
+                  "target": null
+                },
+                {
+                  "line": 119,
+                  "name": "text",
+                  "target": null
+                },
+                {
+                  "line": 120,
+                  "name": "flag",
+                  "target": null
+                },
+                {
+                  "line": 125,
+                  "name": "text",
+                  "target": null
+                },
+                {
+                  "line": 132,
+                  "name": "flag",
+                  "target": null
+                },
+                {
+                  "line": 140,
+                  "name": "validate_and_normalize_config",
+                  "target": {
+                    "file": "blindpanel/schema.py"
+                  }
+                },
+                {
+                  "line": 157,
+                  "name": "canonical_sealed_manifest_sha256",
+                  "target": {
+                    "file": "blindpanel/unblind.py"
+                  }
+                },
+                {
+                  "line": 175,
+                  "name": "canonical_map_hash",
+                  "target": {
+                    "file": "blindpanel/unblind.py"
+                  }
+                },
+                {
+                  "line": 180,
+                  "name": "validate_session",
+                  "target": {
+                    "file": "blindpanel/unblind.py"
+                  }
+                },
+                {
+                  "line": 182,
+                  "name": "uint8",
+                  "target": null
+                },
+                {
+                  "line": 185,
+                  "name": "pick",
+                  "target": null
+                },
+                {
+                  "line": 192,
+                  "name": "uint8",
+                  "target": null
+                },
+                {
+                  "line": 196,
+                  "name": "flag",
+                  "target": null
+                },
+                {
+                  "line": 197,
+                  "name": "text",
+                  "target": null
+                },
+                {
+                  "line": 203,
+                  "name": "reconstruct_session_answers",
+                  "target": {
+                    "file": "blindpanel/unblind.py"
+                  }
+                },
+                {
+                  "line": 205,
+                  "name": "unblind_session",
+                  "target": {
+                    "file": "blindpanel/unblind.py"
+                  }
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "_fuzz_structured_schema_and_replay"
+            },
+            {
+              "calls": [
+                {
+                  "line": 71,
+                  "name": "_sanitize_header_filename",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  },
+                  "via": "_fuzz_header_and_leak_guard"
+                },
+                {
+                  "line": 76,
+                  "name": "pick",
+                  "target": null,
+                  "via": "_fuzz_header_and_leak_guard"
+                },
+                {
+                  "line": 77,
+                  "name": "scan_text_content_for_leaks",
+                  "target": {
+                    "file": "blindpanel/leak_guard.py"
+                  },
+                  "via": "_fuzz_header_and_leak_guard"
+                },
+                {
+                  "line": 91,
+                  "name": "validate_and_normalize_config",
+                  "target": {
+                    "file": "blindpanel/schema.py"
+                  },
+                  "via": "_fuzz_raw_json_parsers"
+                },
+                {
+                  "line": 98,
+                  "name": "validate_question2_spec",
+                  "target": {
+                    "file": "blindpanel/schema.py"
+                  },
+                  "via": "_fuzz_raw_json_parsers"
+                },
+                {
+                  "line": 105,
+                  "name": "pick",
+                  "target": null,
+                  "via": "_fuzz_structured_schema_and_replay"
+                },
+                {
+                  "line": 106,
+                  "name": "uint8",
+                  "target": null,
+                  "via": "_fuzz_structured_schema_and_replay"
+                },
+                {
+                  "line": 110,
+                  "name": "letters_for_count",
+                  "target": {
+                    "file": "blindpanel/schema.py"
+                  },
+                  "via": "_fuzz_structured_schema_and_replay"
+                },
+                {
+                  "line": 116,
+                  "name": "text",
+                  "target": null,
+                  "via": "_fuzz_structured_schema_and_replay"
+                },
+                {
+                  "line": 118,
+                  "name": "flag",
+                  "target": null,
+                  "via": "_fuzz_structured_schema_and_replay"
+                },
+                {
+                  "line": 119,
+                  "name": "text",
+                  "target": null,
+                  "via": "_fuzz_structured_schema_and_replay"
+                },
+                {
+                  "line": 120,
+                  "name": "flag",
+                  "target": null,
+                  "via": "_fuzz_structured_schema_and_replay"
+                },
+                {
+                  "line": 125,
+                  "name": "text",
+                  "target": null,
+                  "via": "_fuzz_structured_schema_and_replay"
+                },
+                {
+                  "line": 132,
+                  "name": "flag",
+                  "target": null,
+                  "via": "_fuzz_structured_schema_and_replay"
+                },
+                {
+                  "line": 140,
+                  "name": "validate_and_normalize_config",
+                  "target": {
+                    "file": "blindpanel/schema.py"
+                  },
+                  "via": "_fuzz_structured_schema_and_replay"
+                },
+                {
+                  "line": 157,
+                  "name": "canonical_sealed_manifest_sha256",
+                  "target": {
+                    "file": "blindpanel/unblind.py"
+                  },
+                  "via": "_fuzz_structured_schema_and_replay"
+                },
+                {
+                  "line": 175,
+                  "name": "canonical_map_hash",
+                  "target": {
+                    "file": "blindpanel/unblind.py"
+                  },
+                  "via": "_fuzz_structured_schema_and_replay"
+                },
+                {
+                  "line": 180,
+                  "name": "validate_session",
+                  "target": {
+                    "file": "blindpanel/unblind.py"
+                  },
+                  "via": "_fuzz_structured_schema_and_replay"
+                },
+                {
+                  "line": 182,
+                  "name": "uint8",
+                  "target": null,
+                  "via": "_fuzz_structured_schema_and_replay"
+                },
+                {
+                  "line": 185,
+                  "name": "pick",
+                  "target": null,
+                  "via": "_fuzz_structured_schema_and_replay"
+                },
+                {
+                  "line": 192,
+                  "name": "uint8",
+                  "target": null,
+                  "via": "_fuzz_structured_schema_and_replay"
+                },
+                {
+                  "line": 196,
+                  "name": "flag",
+                  "target": null,
+                  "via": "_fuzz_structured_schema_and_replay"
+                },
+                {
+                  "line": 197,
+                  "name": "text",
+                  "target": null,
+                  "via": "_fuzz_structured_schema_and_replay"
+                },
+                {
+                  "line": 203,
+                  "name": "reconstruct_session_answers",
+                  "target": {
+                    "file": "blindpanel/unblind.py"
+                  },
+                  "via": "_fuzz_structured_schema_and_replay"
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "TestOneInput",
+              "truncated": true
+            }
+          ]
         }
       ],
       "globs": [
@@ -1587,7 +1964,7 @@
           "path": "codecov.yml"
         },
         {
-          "hash": "60dc9fb1c67594784033a0fef648f84a1efe8678f1e53dbfa1a917af75997cc2",
+          "hash": "cc9a9efcb3121333584d869b1ef75a953faf9c5071b36609847cc89b76c4728e",
           "path": "pyproject.toml"
         },
         {
@@ -1655,6 +2032,8 @@
       "externals": 0,
       "files": [
         {
+          "entry": "test_cpu_only_and_thread_cap",
+          "entryRule": 4,
           "exports": [
             "synthetic_fixture_env",
             "test_clip_name_parser_and_hash_list_formats",
@@ -1682,6 +2061,636 @@
           ],
           "path": "tests/test_composition_divergence.py",
           "pytestStyle": true,
+          "sequences": [
+            {
+              "calls": [
+                {
+                  "line": 76,
+                  "name": "mktemp",
+                  "target": null
+                },
+                {
+                  "line": 77,
+                  "name": "generate_synthetic_divergence_fixture",
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                },
+                {
+                  "line": 81,
+                  "name": "SUPER_ARMS",
+                  "passed": true,
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                },
+                {
+                  "line": 83,
+                  "name": "ARM_Q3",
+                  "passed": true,
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "synthetic_fixture_env"
+            },
+            {
+              "calls": [
+                {
+                  "line": 93,
+                  "name": "parse_clip_name",
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                },
+                {
+                  "line": 125,
+                  "name": "parse_fetch_list",
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                },
+                {
+                  "line": 133,
+                  "name": "parse_sha256sums",
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_clip_name_parser_and_hash_list_formats"
+            },
+            {
+              "calls": [
+                {
+                  "line": 160,
+                  "name": "setenv",
+                  "target": null
+                },
+                {
+                  "line": 161,
+                  "name": "enforce_cpu_only",
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                },
+                {
+                  "line": 175,
+                  "name": "setenv",
+                  "target": null
+                },
+                {
+                  "line": 176,
+                  "name": "CudaDeviceForbiddenError",
+                  "passed": true,
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                },
+                {
+                  "line": 177,
+                  "name": "enforce_cpu_only",
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                },
+                {
+                  "line": 181,
+                  "name": "setenv",
+                  "target": null
+                },
+                {
+                  "line": 182,
+                  "name": "CudaDeviceForbiddenError",
+                  "passed": true,
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                },
+                {
+                  "line": 183,
+                  "name": "enforce_cpu_only",
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                },
+                {
+                  "line": 186,
+                  "name": "CudaDeviceForbiddenError",
+                  "passed": true,
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                },
+                {
+                  "line": 187,
+                  "name": "enforce_cpu_only",
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_cpu_only_and_thread_cap"
+            },
+            {
+              "calls": [
+                {
+                  "line": 192,
+                  "name": "validate_revision_pin",
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                },
+                {
+                  "line": 192,
+                  "name": "DINOV2_REVISION",
+                  "passed": true,
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                },
+                {
+                  "line": 197,
+                  "name": "InvalidRevisionPinError",
+                  "passed": true,
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                },
+                {
+                  "line": 198,
+                  "name": "validate_revision_pin",
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_revision_pin_validation"
+            },
+            {
+              "calls": [
+                {
+                  "line": 208,
+                  "name": "compute_patch_distance",
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                },
+                {
+                  "line": 209,
+                  "name": "compute_cls_distance",
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                },
+                {
+                  "line": 234,
+                  "name": "compute_patch_distance",
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                },
+                {
+                  "line": 242,
+                  "name": "compute_cls_distance",
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_patch_and_cls_distance_formulas_on_known_vectors"
+            },
+            {
+              "calls": [
+                {
+                  "line": 250,
+                  "name": "type7_percentile",
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                },
+                {
+                  "line": 252,
+                  "name": "type7_percentile_rank",
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                },
+                {
+                  "line": 256,
+                  "name": "type7_percentile",
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                },
+                {
+                  "line": 258,
+                  "name": "type7_percentile_rank",
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_type7_percentile_and_rank_conventions"
+            },
+            {
+              "calls": [
+                {
+                  "line": 272,
+                  "name": "compute_robust_null_stats",
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_mad_scaling_and_robust_null_cutoff"
+            },
+            {
+              "calls": [
+                {
+                  "line": 288,
+                  "name": "check_informativeness",
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                },
+                {
+                  "line": 298,
+                  "name": "evaluate_cell_flag_and_borderline",
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_informativeness_rule_both_outcomes"
+            },
+            {
+              "calls": [
+                {
+                  "line": 316,
+                  "name": "evaluate_cell_flag_and_borderline",
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_flag_and_borderline_each_branch"
+            },
+            {
+              "calls": [
+                {
+                  "line": 397,
+                  "name": "preprocess_frame_rgb",
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_frame_preprocessing_geometry"
+            },
+            {
+              "calls": [
+                {
+                  "line": 434,
+                  "name": "setattr",
+                  "target": null
+                },
+                {
+                  "line": 437,
+                  "name": "ClipHashMismatchError",
+                  "passed": true,
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                },
+                {
+                  "line": 442,
+                  "name": "DeterministicStubDinov2Encoder",
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                },
+                {
+                  "line": 438,
+                  "name": "run_composition_divergence_job",
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_hash_mismatch_refusal_before_decoding"
+            },
+            {
+              "calls": [
+                {
+                  "line": 458,
+                  "name": "RepoOutputPathError",
+                  "passed": true,
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                },
+                {
+                  "line": 459,
+                  "name": "assert_path_outside_repo",
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                },
+                {
+                  "line": 475,
+                  "name": "RepoOutputPathError",
+                  "passed": true,
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                },
+                {
+                  "line": 476,
+                  "name": "main",
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_refusal_of_output_path_inside_repo_and_cli_writes_nothing_to_repo"
+            },
+            {
+              "calls": [
+                {
+                  "line": 530,
+                  "name": "DeterministicStubDinov2Encoder",
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                },
+                {
+                  "line": 532,
+                  "name": "run_composition_divergence_job",
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                },
+                {
+                  "line": 542,
+                  "name": "compute_file_sha256",
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                },
+                {
+                  "line": 546,
+                  "name": "OutputOverwriteError",
+                  "passed": true,
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                },
+                {
+                  "line": 547,
+                  "name": "write_json_exclusive",
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                },
+                {
+                  "line": 550,
+                  "name": "OutputOverwriteError",
+                  "passed": true,
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                },
+                {
+                  "line": 551,
+                  "name": "allocate_sealed_output_paths",
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                },
+                {
+                  "line": 554,
+                  "name": "run_composition_divergence_job",
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                },
+                {
+                  "line": 568,
+                  "name": "compute_file_sha256",
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_no_overwrite_of_existing_output_and_rerun_creates_new_dated_file"
+            },
+            {
+              "calls": [
+                {
+                  "line": 594,
+                  "name": "DeterministicStubDinov2Encoder",
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                },
+                {
+                  "line": 590,
+                  "name": "run_composition_divergence_job",
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                },
+                {
+                  "line": 616,
+                  "name": "validate_divergence_output_schema",
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                },
+                {
+                  "line": 642,
+                  "name": "SUPER_ARMS",
+                  "passed": true,
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                },
+                {
+                  "line": 664,
+                  "name": "validate_divergence_output_schema",
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_synthetic_fixture_end_to_end_flags_only_shifted_cell_and_validates_schema"
+            },
+            {
+              "calls": [
+                {
+                  "line": 676,
+                  "name": "load_noise_floor",
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                },
+                {
+                  "line": 748,
+                  "name": "Dinov2Encoder",
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                },
+                {
+                  "line": 754,
+                  "name": "encode_preprocessed",
+                  "receiver": "Dinov2Encoder",
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                },
+                {
+                  "line": 764,
+                  "name": "CudaDeviceForbiddenError",
+                  "passed": true,
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                },
+                {
+                  "line": 765,
+                  "name": "Dinov2Encoder",
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_regeneration_noise_floor_and_dinov2_encoder_unit_offline"
+            },
+            {
+              "calls": [
+                {
+                  "line": 786,
+                  "name": "scan_repository",
+                  "target": {
+                    "file": "blindpanel/leak_guard.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_leak_guard_catches_real_clip_names_seeds_and_sealed_files"
+            },
+            {
+              "calls": [
+                {
+                  "line": 797,
+                  "name": "generate_synthetic_divergence_fixture",
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                },
+                {
+                  "line": 801,
+                  "name": "SUPER_ARMS",
+                  "passed": true,
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                },
+                {
+                  "line": 803,
+                  "name": "ARM_Q3",
+                  "passed": true,
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                },
+                {
+                  "line": 808,
+                  "name": "decode_clip_frames",
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                },
+                {
+                  "line": 808,
+                  "name": "FRAME_INDICES",
+                  "passed": true,
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_ffmpeg_encode_and_decode_roundtrip_if_available"
+            },
+            {
+              "calls": [
+                {
+                  "line": 826,
+                  "name": "run_composition_divergence_job",
+                  "target": {
+                    "file": "blindpanel/composition_divergence.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_optional_real_dinov2_end_to_end"
+            }
+          ],
           "spawns": [
             "blindpanel/composition_divergence.py"
           ],
@@ -1721,6 +2730,8 @@
           "testFramework": "pytest"
         },
         {
+          "entry": "test_fuzz_blindpanel_seed_corpus",
+          "entryRule": 4,
           "exports": [
             "test_fuzz_blindpanel_deterministic_prng_sweep",
             "test_fuzz_blindpanel_seed_corpus"
@@ -1731,17 +2742,136 @@
           ],
           "path": "tests/test_fuzz_corpus.py",
           "pytestStyle": true,
+          "sequences": [
+            {
+              "calls": [
+                {
+                  "inner": [
+                    {
+                      "line": 71,
+                      "name": "_sanitize_header_filename",
+                      "target": {
+                        "file": "blindpanel/server.py"
+                      },
+                      "via": "_fuzz_header_and_leak_guard"
+                    },
+                    {
+                      "line": 76,
+                      "name": "pick",
+                      "target": null,
+                      "via": "_fuzz_header_and_leak_guard"
+                    },
+                    {
+                      "line": 77,
+                      "name": "scan_text_content_for_leaks",
+                      "target": {
+                        "file": "blindpanel/leak_guard.py"
+                      },
+                      "via": "_fuzz_header_and_leak_guard"
+                    },
+                    {
+                      "line": 91,
+                      "name": "validate_and_normalize_config",
+                      "target": {
+                        "file": "blindpanel/schema.py"
+                      },
+                      "via": "_fuzz_raw_json_parsers"
+                    },
+                    {
+                      "line": 98,
+                      "name": "validate_question2_spec",
+                      "target": {
+                        "file": "blindpanel/schema.py"
+                      },
+                      "via": "_fuzz_raw_json_parsers"
+                    },
+                    {
+                      "line": 105,
+                      "name": "pick",
+                      "target": null,
+                      "via": "_fuzz_structured_schema_and_replay"
+                    },
+                    {
+                      "line": 106,
+                      "name": "uint8",
+                      "target": null,
+                      "via": "_fuzz_structured_schema_and_replay"
+                    },
+                    {
+                      "line": 110,
+                      "name": "letters_for_count",
+                      "target": {
+                        "file": "blindpanel/schema.py"
+                      },
+                      "via": "_fuzz_structured_schema_and_replay"
+                    },
+                    {
+                      "line": 116,
+                      "name": "text",
+                      "target": null,
+                      "via": "_fuzz_structured_schema_and_replay"
+                    },
+                    {
+                      "line": 118,
+                      "name": "flag",
+                      "target": null,
+                      "via": "_fuzz_structured_schema_and_replay"
+                    },
+                    {
+                      "line": 119,
+                      "name": "text",
+                      "target": null,
+                      "via": "_fuzz_structured_schema_and_replay"
+                    },
+                    {
+                      "line": 120,
+                      "name": "flag",
+                      "target": null,
+                      "via": "_fuzz_structured_schema_and_replay"
+                    }
+                  ],
+                  "innerTruncated": true,
+                  "line": 56,
+                  "name": "TestOneInput",
+                  "target": {
+                    "file": "fuzz/fuzz_blindpanel.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_fuzz_blindpanel_seed_corpus"
+            },
+            {
+              "calls": [
+                {
+                  "line": 65,
+                  "name": "TestOneInput",
+                  "target": {
+                    "file": "fuzz/fuzz_blindpanel.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_fuzz_blindpanel_deterministic_prng_sweep"
+            }
+          ],
           "testFramework": "pytest"
         },
         {
           "exports": [
             "page",
+            "test_bounce_loop_mode_reverses_playback_at_end_instead_of_jumping_to_zero",
             "test_layout_focus_and_flip_visibility",
             "test_load_error_uses_alert_and_theme_colors",
             "test_segmented_focus_and_pressed_states",
+            "test_shortcuts_dialog_meets_wcag_target_size_and_spacing_at_320px",
             "test_timeline_unlock_ranking_and_transitions"
           ],
-          "hash": "03ac81b422337c84b9a536e6eab95f5ff5b873e4bcc501731ee4656c895ce33f",
+          "hash": "95b4a498b9a78f0a42f80652ef0e0b803ef7e33ef8c1d74e491c68a67bc95524",
           "names": [
             "blindpanel/static/app.js"
           ],
@@ -1750,28 +2880,27 @@
           "testFramework": "pytest"
         },
         {
+          "entry": "test_incremental_state_updates_avoid_full_replay_and_match_reconstruct_parity",
+          "entryRule": 4,
           "exports": [
             "test_amendment_a_ui_shortcuts_and_700ms_curtain",
             "test_arm_map_flag_and_leak_guard_protection",
             "test_css_and_static_minimum_font_size_12px",
+            "test_export_blind_csv_neutralizes_formula_injection",
+            "test_incremental_state_updates_avoid_full_replay_and_match_reconstruct_parity",
             "test_no_external_urls_in_static_assets",
             "test_operator_export_prevents_http_response_splitting",
+            "test_post_body_bounds_and_malformed_content_length_on_both_servers",
             "test_production_served_js_contains_zero_test_hooks_or_operator_code",
             "test_rater_port_full_mock_session_crawl",
+            "test_rater_post_csrf_origin_host_and_content_type_guards",
             "test_repository_leak_guard_catches_all_five_leak_classes_in_scratch_dir",
             "test_repository_leak_guard_passes_on_tracked_files",
             "test_sealed_map_and_manifest_never_reach_browser",
             "test_separate_rater_and_operator_surfaces_and_export_removal",
             "test_unblind_validates_sealed_manifest_sha256_and_refuses_on_mismatch"
           ],
-          "hash": "a93e88eabca332ce147e0ce8d33e05bca33dd3f6e0f6b48ed7f9cc2adc28e5a1",
-          "importOrder": [
-            "blindpanel/leak_guard.py",
-            "blindpanel/server.py",
-            "blindpanel/__init__.py",
-            "blindpanel/cosmos3_study.py",
-            "blindpanel/unblind.py"
-          ],
+          "hash": "cca71af95af8f335565dd3c2c8b28ce35f0359e1ff5e036fd77edec598e071aa",
           "importsFiles": [
             "blindpanel/__init__.py",
             "blindpanel/cosmos3_study.py",
@@ -1784,9 +2913,453 @@
           ],
           "path": "tests/test_security_and_leaks.py",
           "pytestStyle": true,
+          "sequences": [
+            {
+              "calls": [
+                {
+                  "line": 90,
+                  "name": "BlindPanelSession",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  }
+                },
+                {
+                  "line": 95,
+                  "name": "create_http_server",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  }
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "_start_test_server"
+            },
+            {
+              "calls": [
+                {
+                  "line": 90,
+                  "name": "BlindPanelSession",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  },
+                  "via": "_start_test_server"
+                },
+                {
+                  "line": 95,
+                  "name": "create_http_server",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  },
+                  "via": "_start_test_server"
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_sealed_map_and_manifest_never_reach_browser"
+            },
+            {
+              "calls": [
+                {
+                  "line": 151,
+                  "name": "scan_repository",
+                  "target": {
+                    "file": "blindpanel/leak_guard.py"
+                  }
+                },
+                {
+                  "line": 153,
+                  "name": "main",
+                  "target": {
+                    "file": "blindpanel/leak_guard.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_repository_leak_guard_passes_on_tracked_files"
+            },
+            {
+              "calls": [
+                {
+                  "line": 211,
+                  "name": "scan_repository",
+                  "target": {
+                    "file": "blindpanel/leak_guard.py"
+                  }
+                },
+                {
+                  "line": 219,
+                  "name": "main",
+                  "target": {
+                    "file": "blindpanel/leak_guard.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_repository_leak_guard_catches_all_five_leak_classes_in_scratch_dir"
+            },
+            {
+              "calls": [
+                {
+                  "line": 90,
+                  "name": "BlindPanelSession",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  },
+                  "via": "_start_test_server"
+                },
+                {
+                  "line": 95,
+                  "name": "create_http_server",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  },
+                  "via": "_start_test_server"
+                },
+                {
+                  "line": 302,
+                  "name": "server",
+                  "passed": true,
+                  "target": {
+                    "file": "blindpanel/__init__.py"
+                  }
+                },
+                {
+                  "line": 303,
+                  "name": "create_operator_http_server",
+                  "target": {
+                    "file": "blindpanel/__init__.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_separate_rater_and_operator_surfaces_and_export_removal"
+            },
+            {
+              "calls": [
+                {
+                  "line": 90,
+                  "name": "BlindPanelSession",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  },
+                  "via": "_start_test_server"
+                },
+                {
+                  "line": 95,
+                  "name": "create_http_server",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  },
+                  "via": "_start_test_server"
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_production_served_js_contains_zero_test_hooks_or_operator_code"
+            },
+            {
+              "calls": [
+                {
+                  "line": 367,
+                  "name": "build_public_study_design_config",
+                  "target": {
+                    "file": "blindpanel/cosmos3_study.py"
+                  }
+                },
+                {
+                  "line": 390,
+                  "name": "BlindPanelSession",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  }
+                },
+                {
+                  "line": 400,
+                  "name": "get_public_state",
+                  "receiver": "BlindPanelSession",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  }
+                },
+                {
+                  "line": 410,
+                  "name": "scan_repository",
+                  "target": {
+                    "file": "blindpanel/leak_guard.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_arm_map_flag_and_leak_guard_protection"
+            },
+            {
+              "calls": [
+                {
+                  "line": 90,
+                  "name": "BlindPanelSession",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  },
+                  "via": "_start_test_server"
+                },
+                {
+                  "line": 95,
+                  "name": "create_http_server",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  },
+                  "via": "_start_test_server"
+                },
+                {
+                  "line": 428,
+                  "name": "unblind_session",
+                  "target": {
+                    "file": "blindpanel/unblind.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_unblind_validates_sealed_manifest_sha256_and_refuses_on_mismatch"
+            },
+            {
+              "calls": [
+                {
+                  "line": 441,
+                  "name": "build_public_study_design_config",
+                  "target": {
+                    "file": "blindpanel/cosmos3_study.py"
+                  }
+                },
+                {
+                  "line": 456,
+                  "name": "BlindPanelSession",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  }
+                },
+                {
+                  "line": 463,
+                  "name": "create_http_server",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  }
+                },
+                {
+                  "line": 538,
+                  "name": "server",
+                  "passed": true,
+                  "target": {
+                    "file": "blindpanel/__init__.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_rater_port_full_mock_session_crawl"
+            },
+            {
+              "calls": [
+                {
+                  "line": 634,
+                  "name": "_sanitize_header_filename",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  }
+                },
+                {
+                  "line": 90,
+                  "name": "BlindPanelSession",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  },
+                  "via": "_start_test_server"
+                },
+                {
+                  "line": 95,
+                  "name": "create_http_server",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  },
+                  "via": "_start_test_server"
+                },
+                {
+                  "line": 639,
+                  "name": "create_operator_http_server",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_operator_export_prevents_http_response_splitting"
+            },
+            {
+              "calls": [
+                {
+                  "line": 673,
+                  "name": "_parse_host_port",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  }
+                },
+                {
+                  "line": 676,
+                  "name": "_is_same_origin_url",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  }
+                },
+                {
+                  "line": 90,
+                  "name": "BlindPanelSession",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  },
+                  "via": "_start_test_server"
+                },
+                {
+                  "line": 95,
+                  "name": "create_http_server",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  },
+                  "via": "_start_test_server"
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_rater_post_csrf_origin_host_and_content_type_guards"
+            },
+            {
+              "calls": [
+                {
+                  "line": 90,
+                  "name": "BlindPanelSession",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  },
+                  "via": "_start_test_server"
+                },
+                {
+                  "line": 95,
+                  "name": "create_http_server",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  },
+                  "via": "_start_test_server"
+                },
+                {
+                  "line": 765,
+                  "name": "create_operator_http_server",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_post_body_bounds_and_malformed_content_length_on_both_servers"
+            },
+            {
+              "calls": [
+                {
+                  "line": 811,
+                  "name": "_neutralize_csv_formula",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  }
+                },
+                {
+                  "line": 90,
+                  "name": "BlindPanelSession",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  },
+                  "via": "_start_test_server"
+                },
+                {
+                  "line": 95,
+                  "name": "create_http_server",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  },
+                  "via": "_start_test_server"
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_export_blind_csv_neutralizes_formula_injection"
+            },
+            {
+              "calls": [
+                {
+                  "line": 90,
+                  "name": "BlindPanelSession",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  },
+                  "via": "_start_test_server"
+                },
+                {
+                  "line": 95,
+                  "name": "create_http_server",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  },
+                  "via": "_start_test_server"
+                },
+                {
+                  "line": 844,
+                  "name": "setattr",
+                  "target": null
+                },
+                {
+                  "line": 844,
+                  "name": "server",
+                  "passed": true,
+                  "target": {
+                    "file": "blindpanel/__init__.py"
+                  }
+                },
+                {
+                  "line": 884,
+                  "name": "reconstruct_session_answers",
+                  "target": {
+                    "file": "blindpanel/unblind.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_incremental_state_updates_avoid_full_replay_and_match_reconstruct_parity"
+            }
+          ],
           "testFramework": "pytest"
         },
         {
+          "entry": "test_one_listing_and_one_chunked_read_per_path_each_launch",
+          "entryRule": 4,
           "exports": [
             "launch",
             "replace_same_size",
@@ -1805,9 +3378,152 @@
           ],
           "path": "tests/test_session_clip_reads.py",
           "pytestStyle": true,
+          "sequences": [
+            {
+              "calls": [
+                {
+                  "line": 65,
+                  "name": "setattr",
+                  "target": null
+                },
+                {
+                  "line": 66,
+                  "name": "cosmos3_study",
+                  "passed": true,
+                  "target": {
+                    "file": "blindpanel/__init__.py"
+                  }
+                },
+                {
+                  "line": 67,
+                  "name": "setattr",
+                  "target": null
+                },
+                {
+                  "line": 67,
+                  "name": "server",
+                  "passed": true,
+                  "target": {
+                    "file": "blindpanel/__init__.py"
+                  }
+                },
+                {
+                  "line": 68,
+                  "name": "setattr",
+                  "target": null
+                },
+                {
+                  "line": 68,
+                  "name": "server",
+                  "passed": true,
+                  "target": {
+                    "file": "blindpanel/__init__.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_one_listing_and_one_chunked_read_per_path_each_launch"
+            },
+            {
+              "calls": [
+                {
+                  "line": 88,
+                  "name": "stat",
+                  "target": null
+                },
+                {
+                  "line": 89,
+                  "name": "with_suffix",
+                  "target": null
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "replace_same_size"
+            },
+            {
+              "calls": [
+                {
+                  "line": 103,
+                  "name": "setattr",
+                  "target": null
+                },
+                {
+                  "line": 103,
+                  "name": "server",
+                  "passed": true,
+                  "target": {
+                    "file": "blindpanel/__init__.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_disappearance_after_listing_refused"
+            },
+            {
+              "calls": [
+                {
+                  "line": 116,
+                  "name": "setattr",
+                  "target": null
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_replacement_before_fresh_verification_refused"
+            },
+            {
+              "calls": [
+                {
+                  "line": 88,
+                  "name": "stat",
+                  "target": null,
+                  "via": "replace_same_size"
+                },
+                {
+                  "line": 89,
+                  "name": "with_suffix",
+                  "target": null,
+                  "via": "replace_same_size"
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_resume_rechecks_replaced_and_missing_files"
+            },
+            {
+              "calls": [
+                {
+                  "line": 155,
+                  "name": "setattr",
+                  "target": null
+                },
+                {
+                  "line": 157,
+                  "name": "discover_clips_in_dir",
+                  "target": {
+                    "file": "blindpanel/__init__.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_discovery_prefers_direct_then_first_fallback"
+            }
+          ],
           "testFramework": "pytest"
         },
         {
+          "entry": "test_all_six_methods_and_unblinding_and_crash_resume",
+          "entryRule": 4,
           "exports": [
             "test_all_six_methods_and_unblinding_and_crash_resume",
             "test_cli_entrypoints_and_http_endpoints_and_validation_branches",
@@ -1823,16 +3539,6 @@
             "test_session_with_public_design_config_and_clips_dir"
           ],
           "hash": "0999407d9aa2d64013bd79b10e3e943d2105f0c44cfcd16919da0efd493c715d",
-          "importOrder": [
-            "blindpanel/cosmos3_study.py",
-            "blindpanel/mock_clips.py",
-            "blindpanel/schema.py",
-            "blindpanel/server.py",
-            "blindpanel/unblind.py",
-            "blindpanel/__init__.py",
-            "blindpanel/composition_divergence.py",
-            "blindpanel/leak_guard.py"
-          ],
           "importsFiles": [
             "blindpanel/__init__.py",
             "blindpanel/composition_divergence.py",
@@ -1848,6 +3554,727 @@
           ],
           "path": "tests/test_unit.py",
           "pytestStyle": true,
+          "sequences": [
+            {
+              "calls": [
+                {
+                  "line": 66,
+                  "name": "main",
+                  "target": {
+                    "file": "blindpanel/__init__.py"
+                  }
+                },
+                {
+                  "line": 67,
+                  "name": "main",
+                  "target": {
+                    "file": "blindpanel/unblind.py"
+                  }
+                },
+                {
+                  "line": 68,
+                  "name": "main",
+                  "target": {
+                    "file": "blindpanel/__init__.py"
+                  }
+                },
+                {
+                  "line": 69,
+                  "name": "cli_entry",
+                  "target": {
+                    "file": "blindpanel/__init__.py"
+                  }
+                },
+                {
+                  "line": 72,
+                  "name": "readouterr",
+                  "target": null
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_cli_missing_inputs"
+            },
+            {
+              "calls": [
+                {
+                  "line": 85,
+                  "name": "build_public_study_design_config",
+                  "target": {
+                    "file": "blindpanel/cosmos3_study.py"
+                  }
+                },
+                {
+                  "line": 86,
+                  "name": "validate_and_normalize_config",
+                  "target": {
+                    "file": "blindpanel/schema.py"
+                  }
+                },
+                {
+                  "line": 106,
+                  "name": "generate_session_slot_orders",
+                  "target": {
+                    "file": "blindpanel/schema.py"
+                  }
+                },
+                {
+                  "line": 107,
+                  "name": "verify_bws3_counterbalancing",
+                  "target": {
+                    "file": "blindpanel/schema.py"
+                  }
+                },
+                {
+                  "line": 137,
+                  "name": "generate_session_slot_orders",
+                  "target": {
+                    "file": "blindpanel/schema.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_public_study_design_config_and_session_counterbalancing"
+            },
+            {
+              "calls": [
+                {
+                  "line": 143,
+                  "name": "validate_and_normalize_config",
+                  "target": {
+                    "file": "blindpanel/schema.py"
+                  }
+                },
+                {
+                  "line": 160,
+                  "name": "verify_no_adjacent_prompts",
+                  "target": {
+                    "file": "blindpanel/schema.py"
+                  }
+                },
+                {
+                  "line": 163,
+                  "name": "validate_and_normalize_config",
+                  "target": {
+                    "file": "blindpanel/schema.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_schema_rejects_invalid_and_unsealed_public_configs"
+            },
+            {
+              "calls": [
+                {
+                  "line": 190,
+                  "name": "BlindPanelSession",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_refused_at_load_on_sealed_manifest_sha256_mismatch_and_missing_file"
+            },
+            {
+              "calls": [
+                {
+                  "line": 213,
+                  "name": "build_public_study_design_config",
+                  "target": {
+                    "file": "blindpanel/cosmos3_study.py"
+                  }
+                },
+                {
+                  "line": 219,
+                  "name": "BlindPanelSession",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  }
+                },
+                {
+                  "line": 253,
+                  "name": "unblind_session",
+                  "target": {
+                    "file": "blindpanel/unblind.py"
+                  }
+                },
+                {
+                  "line": 256,
+                  "name": "BlindPanelSession",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  }
+                },
+                {
+                  "line": 264,
+                  "name": "start_session",
+                  "receiver": "BlindPanelSession",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  }
+                },
+                {
+                  "line": 265,
+                  "name": "BlindPanelSession",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  }
+                },
+                {
+                  "line": 267,
+                  "name": "load_jsonl_safe",
+                  "target": {
+                    "file": "blindpanel/unblind.py"
+                  }
+                },
+                {
+                  "line": 270,
+                  "name": "unblind_session",
+                  "target": {
+                    "file": "blindpanel/unblind.py"
+                  }
+                },
+                {
+                  "line": 272,
+                  "name": "BlindPanelSession",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  }
+                },
+                {
+                  "line": 275,
+                  "name": "get_public_state",
+                  "receiver": "BlindPanelSession",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_session_with_public_design_config_and_clips_dir"
+            },
+            {
+              "calls": [
+                {
+                  "line": 312,
+                  "name": "BlindPanelSession",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  }
+                },
+                {
+                  "line": 320,
+                  "name": "get_preflight_status",
+                  "receiver": "BlindPanelSession",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  }
+                },
+                {
+                  "line": 325,
+                  "name": "start_session",
+                  "receiver": "BlindPanelSession",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  }
+                },
+                {
+                  "line": 328,
+                  "name": "submit_rating",
+                  "receiver": "BlindPanelSession",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  }
+                },
+                {
+                  "line": 340,
+                  "name": "record_preflight_override",
+                  "receiver": "BlindPanelSession",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  }
+                },
+                {
+                  "line": 346,
+                  "name": "start_session",
+                  "receiver": "BlindPanelSession",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  }
+                },
+                {
+                  "line": 347,
+                  "name": "submit_rating",
+                  "receiver": "BlindPanelSession",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  }
+                },
+                {
+                  "line": 356,
+                  "name": "get_operator_audit",
+                  "receiver": "BlindPanelSession",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_preflight_gate_and_logged_override_and_pilot_isolation"
+            },
+            {
+              "calls": [
+                {
+                  "line": 479,
+                  "name": "BlindPanelSession",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  }
+                },
+                {
+                  "line": 485,
+                  "name": "start_session",
+                  "receiver": "BlindPanelSession",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  }
+                },
+                {
+                  "line": 491,
+                  "name": "submit_rating",
+                  "receiver": "BlindPanelSession",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  }
+                },
+                {
+                  "line": 507,
+                  "name": "resume_after_break",
+                  "receiver": "BlindPanelSession",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  }
+                },
+                {
+                  "line": 511,
+                  "name": "submit_rating",
+                  "receiver": "BlindPanelSession",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  }
+                },
+                {
+                  "line": 512,
+                  "name": "record_undo",
+                  "receiver": "BlindPanelSession",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  }
+                },
+                {
+                  "line": 513,
+                  "name": "submit_rating",
+                  "receiver": "BlindPanelSession",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  }
+                },
+                {
+                  "line": 525,
+                  "name": "start_block2",
+                  "receiver": "BlindPanelSession",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  }
+                },
+                {
+                  "line": 528,
+                  "name": "get_public_state",
+                  "receiver": "BlindPanelSession",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  }
+                },
+                {
+                  "line": 530,
+                  "name": "submit_rating",
+                  "receiver": "BlindPanelSession",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  }
+                },
+                {
+                  "line": 531,
+                  "name": "get_public_state",
+                  "receiver": "BlindPanelSession",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  }
+                },
+                {
+                  "line": 533,
+                  "name": "submit_rating",
+                  "receiver": "BlindPanelSession",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  }
+                },
+                {
+                  "line": 547,
+                  "name": "record_flag_flawed",
+                  "receiver": "BlindPanelSession",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  }
+                },
+                {
+                  "line": 548,
+                  "name": "record_note",
+                  "receiver": "BlindPanelSession",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  }
+                },
+                {
+                  "line": 549,
+                  "name": "submit_rating",
+                  "receiver": "BlindPanelSession",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  }
+                },
+                {
+                  "line": 556,
+                  "name": "BlindPanelSession",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  }
+                },
+                {
+                  "line": 561,
+                  "name": "get_public_state",
+                  "receiver": "BlindPanelSession",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  }
+                },
+                {
+                  "line": 563,
+                  "name": "export_blind_csv",
+                  "receiver": "BlindPanelSession",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  }
+                },
+                {
+                  "line": 567,
+                  "name": "load_jsonl_safe",
+                  "target": {
+                    "file": "blindpanel/unblind.py"
+                  }
+                },
+                {
+                  "line": 568,
+                  "name": "unblind_session",
+                  "target": {
+                    "file": "blindpanel/unblind.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_all_six_methods_and_unblinding_and_crash_resume"
+            },
+            {
+              "calls": [
+                {
+                  "line": 581,
+                  "name": "generate_mock_study_clips",
+                  "target": {
+                    "file": "blindpanel/mock_clips.py"
+                  }
+                },
+                {
+                  "line": 584,
+                  "name": "discover_clips_in_dir",
+                  "target": {
+                    "file": "blindpanel/cosmos3_study.py"
+                  }
+                },
+                {
+                  "line": 587,
+                  "name": "generate_mock_mp4_clip",
+                  "target": {
+                    "file": "blindpanel/mock_clips.py"
+                  }
+                },
+                {
+                  "line": 604,
+                  "name": "read_png_mock_marker",
+                  "target": {
+                    "file": "blindpanel/mock_clips.py"
+                  }
+                },
+                {
+                  "line": 605,
+                  "name": "stamp_png_with_mock_marker",
+                  "target": {
+                    "file": "blindpanel/mock_clips.py"
+                  }
+                },
+                {
+                  "line": 607,
+                  "name": "read_png_mock_marker",
+                  "target": {
+                    "file": "blindpanel/mock_clips.py"
+                  }
+                },
+                {
+                  "line": 608,
+                  "name": "write_mock_screenshots_manifest",
+                  "target": {
+                    "file": "blindpanel/mock_clips.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_mock_clips_and_png_marker_utilities"
+            },
+            {
+              "calls": [
+                {
+                  "line": 623,
+                  "name": "letters_for_count",
+                  "target": {
+                    "file": "blindpanel/schema.py"
+                  }
+                },
+                {
+                  "line": 625,
+                  "name": "validate_question2_spec",
+                  "target": {
+                    "file": "blindpanel/schema.py"
+                  }
+                },
+                {
+                  "line": 666,
+                  "name": "BlindPanelSession",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  }
+                },
+                {
+                  "line": 677,
+                  "name": "create_http_server",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  }
+                },
+                {
+                  "line": 683,
+                  "name": "create_operator_http_server",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  }
+                },
+                {
+                  "line": 759,
+                  "name": "main",
+                  "target": {
+                    "file": "blindpanel/unblind.py"
+                  }
+                },
+                {
+                  "line": 766,
+                  "name": "unblind_session",
+                  "target": {
+                    "file": "blindpanel/unblind.py"
+                  }
+                },
+                {
+                  "line": 773,
+                  "name": "main",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  }
+                },
+                {
+                  "line": 778,
+                  "name": "main",
+                  "target": {
+                    "file": "blindpanel/cosmos3_study.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_cli_entrypoints_and_http_endpoints_and_validation_branches"
+            },
+            {
+              "calls": [
+                {
+                  "line": 784,
+                  "name": "compute_likert_ranks",
+                  "target": {
+                    "file": "blindpanel/unblind.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_compute_likert_ranks_tie_aware_midranks"
+            },
+            {
+              "calls": [
+                {
+                  "line": 834,
+                  "name": "canonical_map_hash",
+                  "target": {
+                    "file": "blindpanel/unblind.py"
+                  }
+                },
+                {
+                  "line": 842,
+                  "name": "canonical_sealed_manifest_sha256",
+                  "target": {
+                    "file": "blindpanel/unblind.py"
+                  }
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "_build_sealed_mos_map"
+            },
+            {
+              "calls": [
+                {
+                  "line": 834,
+                  "name": "canonical_map_hash",
+                  "target": {
+                    "file": "blindpanel/unblind.py"
+                  },
+                  "via": "_build_sealed_mos_map"
+                },
+                {
+                  "line": 842,
+                  "name": "canonical_sealed_manifest_sha256",
+                  "target": {
+                    "file": "blindpanel/unblind.py"
+                  },
+                  "via": "_build_sealed_mos_map"
+                },
+                {
+                  "line": 864,
+                  "name": "validate_session",
+                  "target": {
+                    "file": "blindpanel/unblind.py"
+                  }
+                },
+                {
+                  "line": 871,
+                  "name": "compute_likert_ranks",
+                  "target": {
+                    "file": "blindpanel/unblind.py"
+                  }
+                },
+                {
+                  "line": 873,
+                  "name": "unblind_session",
+                  "target": {
+                    "file": "blindpanel/unblind.py"
+                  }
+                },
+                {
+                  "line": 889,
+                  "name": "validate_session",
+                  "target": {
+                    "file": "blindpanel/unblind.py"
+                  }
+                },
+                {
+                  "line": 898,
+                  "name": "compute_likert_ranks",
+                  "target": {
+                    "file": "blindpanel/unblind.py"
+                  }
+                },
+                {
+                  "line": 900,
+                  "name": "unblind_session",
+                  "target": {
+                    "file": "blindpanel/unblind.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_mos_likert_ties_symmetric_across_alphabetical_and_reversed_slot_orders"
+            },
+            {
+              "calls": [
+                {
+                  "line": 961,
+                  "name": "BlindPanelSession",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  }
+                },
+                {
+                  "line": 966,
+                  "name": "start_session",
+                  "receiver": "BlindPanelSession",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  }
+                },
+                {
+                  "line": 974,
+                  "name": "submit_rating",
+                  "receiver": "BlindPanelSession",
+                  "target": {
+                    "file": "blindpanel/server.py"
+                  }
+                },
+                {
+                  "line": 992,
+                  "name": "load_jsonl_safe",
+                  "target": {
+                    "file": "blindpanel/unblind.py"
+                  }
+                },
+                {
+                  "line": 997,
+                  "name": "unblind_session",
+                  "target": {
+                    "file": "blindpanel/unblind.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_mos_likert_rotated_repeat_skips_tied_pairs_and_heals_legacy_ranks"
+            }
+          ],
           "testFramework": "pytest"
         }
       ],
@@ -1889,9 +4316,25 @@
           "dir": "",
           "job": "lint-and-test",
           "programs": [
+            "uv"
+          ],
+          "step": "Build sdist and wheel"
+        },
+        {
+          "dir": "",
+          "job": "lint-and-test",
+          "programs": [
             "npx"
           ],
           "step": "Atlas check"
+        },
+        {
+          "dir": "",
+          "job": "compat-py311",
+          "programs": [
+            "uv"
+          ],
+          "step": "Install locked dependencies and run non-browser tests"
         }
       ],
       "elsewhere": [],
@@ -1934,6 +4377,35 @@
               "step": "Set up Node.js",
               "uses": "actions/setup-node",
               "version": "22"
+            }
+          ]
+        },
+        {
+          "basis": "declared",
+          "name": "compat-py311",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ],
+          "setup": [
+            {
+              "ranges": [
+                {
+                  "from": "3.11",
+                  "range": ">=3.11.0 <3.12.0-0"
+                }
+              ],
+              "step": "Set up Python 3.11",
+              "uses": "actions/setup-python",
+              "version": "3.11"
             }
           ]
         }
@@ -2015,9 +4487,34 @@
           "job": "lint-and-test",
           "path": "tests/",
           "runKind": "executes"
+        },
+        {
+          "job": "compat-py311",
+          "path": "tests/test_composition_divergence.py",
+          "runKind": "executes"
+        },
+        {
+          "job": "compat-py311",
+          "path": "tests/test_fuzz_corpus.py",
+          "runKind": "executes"
+        },
+        {
+          "job": "compat-py311",
+          "path": "tests/test_security_and_leaks.py",
+          "runKind": "executes"
+        },
+        {
+          "job": "compat-py311",
+          "path": "tests/test_session_clip_reads.py",
+          "runKind": "executes"
+        },
+        {
+          "job": "compat-py311",
+          "path": "tests/test_unit.py",
+          "runKind": "executes"
         }
       ],
-      "runsCount": 5,
+      "runsCount": 10,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -2039,6 +4536,13 @@
           "junit": true,
           "runner": "pytest",
           "step": "Run lint, leak guard, and strict test suite"
+        },
+        {
+          "config": "pyproject.toml",
+          "files": 5,
+          "job": "compat-py311",
+          "runner": "pytest",
+          "step": "Install locked dependencies and run non-browser tests"
         }
       ],
       "triggers": [
@@ -2072,8 +4576,7 @@
         "actions/setup-node",
         "actions/setup-python",
         "astral-sh/setup-uv",
-        "codecov/codecov-action",
-        "codecov/test-results-action"
+        "codecov/codecov-action"
       ],
       "usesWorkflowToken": false
     },
@@ -2400,7 +4903,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "100e0e3e0a596fc04ba11bb63b9310587d359c41",
+    "commit": "08f0f8550fae60583415ab52d27e7b81331f9b77",
     "tracked": 47
   },
   "landings": [
@@ -2454,11 +4957,6 @@
           "by": "blindpanel/server.py",
           "call": "literal",
           "confidence": "ast"
-        },
-        {
-          "by": "pyproject.toml",
-          "call": "configuration",
-          "confidence": "config"
         }
       ],
       "target": "blindpanel/static",

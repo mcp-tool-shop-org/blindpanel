@@ -1097,20 +1097,29 @@
     const help = document.getElementById("btn-shortcuts");
     help.addEventListener("click", () => {
       const dialog = document.createElement("dialog");
+      dialog.className = "shortcuts-dialog";
       dialog.setAttribute("aria-label", "Keyboard shortcuts");
       const text = document.createElement("p");
+      text.className = "shortcuts-dialog-text";
       text.textContent = help.title;
       const toggle = document.createElement("input");
       toggle.type = "checkbox";
+      toggle.className = "shortcuts-toggle-input";
       toggle.checked = shortcutsEnabled;
       toggle.addEventListener("change", () => { shortcutsEnabled = toggle.checked; });
       const label = document.createElement("label");
+      label.className = "shortcuts-toggle-label";
       label.append(toggle, " Enable keyboard shortcuts for this session");
       const close = document.createElement("button");
+      close.type = "button";
+      close.className = "btn btn-sm shortcuts-close-btn";
       close.textContent = "Close";
       close.addEventListener("click", () => dialog.close());
+      const actions = document.createElement("div");
+      actions.className = "shortcuts-dialog-actions";
+      actions.append(label, close);
       dialog.addEventListener("close", () => { dialog.remove(); help.focus(); });
-      dialog.append(text, label, close);
+      dialog.append(text, actions);
       document.body.append(dialog);
       dialog.showModal();
     });
@@ -1225,6 +1234,8 @@
     const scrubberFill = document.getElementById("scrubber-fill");
     const frameReadout = document.getElementById("frame-readout");
 
+    let bounceDirection = 1; // 1 = forward, -1 = reverse (used when loopMode === "bounce")
+
     function syncFollowersToLead() {
       const t = lead.currentTime || 0;
       for (let i = 1; i < vids.length; i++) {
@@ -1234,6 +1245,29 @@
           } catch (_) {}
         }
       }
+    }
+
+    function handleEndOfClip() {
+      if (!firstPlayCompleted) {
+        firstPlayCompleted = true;
+        refreshSelectionAndLayoutInPlace();
+      }
+      if (loopMode === "bounce") {
+        bounceDirection = -1;
+        vids.forEach((v) => {
+          try {
+            v.pause();
+          } catch (_) {}
+        });
+        return;
+      }
+      bounceDirection = 1;
+      vids.forEach((v) => {
+        try {
+          v.currentTime = 0;
+          v.play().catch(() => {});
+        } catch (_) {}
+      });
     }
 
     function updateScrubberAndUnlock() {
@@ -1255,27 +1289,18 @@
         refreshSelectionAndLayoutInPlace();
       }
 
-      if (cur >= dur - 0.04 && !lead.paused) {
-        vids.forEach((v) => {
-          try {
-            v.currentTime = 0;
-            v.play().catch(() => {});
-          } catch (_) {}
-        });
+      if (cur >= dur - 0.04 && isPlaying && bounceDirection === 1 && !lead.paused) {
+        handleEndOfClip();
       }
     }
 
     lead.addEventListener("ended", () => {
-      if (!firstPlayCompleted) {
+      if (isPlaying) {
+        handleEndOfClip();
+      } else if (!firstPlayCompleted) {
         firstPlayCompleted = true;
         refreshSelectionAndLayoutInPlace();
       }
-      vids.forEach((v) => {
-        try {
-          v.currentTime = 0;
-          v.play().catch(() => {});
-        } catch (_) {}
-      });
     });
 
     lead.addEventListener("timeupdate", () => {
@@ -1284,7 +1309,32 @@
     });
 
     syncInterval = setInterval(() => {
-      if (lead && !lead.paused) {
+      if (!lead || !isPlaying) return;
+      if (loopMode === "bounce" && bounceDirection === -1) {
+        const stepSec = 0.08 * playbackSpeed;
+        const nextT = Math.max(0, (lead.currentTime || 0) - stepSec);
+        vids.forEach((v) => {
+          try {
+            v.currentTime = nextT;
+          } catch (_) {}
+        });
+        updateScrubberAndUnlock();
+        if (nextT <= 0.02) {
+          bounceDirection = 1;
+          vids.forEach((v) => {
+            try {
+              v.currentTime = 0;
+              v.play().catch(() => {});
+            } catch (_) {}
+          });
+        }
+        return;
+      }
+      if (loopMode !== "bounce" && bounceDirection === -1) {
+        bounceDirection = 1;
+        vids.forEach((v) => v.play().catch(() => {}));
+      }
+      if (!lead.paused) {
         syncFollowersToLead();
         updateScrubberAndUnlock();
       }
@@ -1322,9 +1372,11 @@
 
     if (playPauseBtn) {
       playPauseBtn.addEventListener("click", () => {
-        if (lead.paused) {
+        if (!isPlaying) {
           isPlaying = true;
-          vids.forEach((v) => v.play().catch(() => {}));
+          if (bounceDirection === 1) {
+            vids.forEach((v) => v.play().catch(() => {}));
+          }
           playPauseBtn.textContent = "⏸ Pause";
         } else {
           isPlaying = false;
@@ -1337,6 +1389,7 @@
 
     if (restartBtn) {
       restartBtn.addEventListener("click", () => {
+        bounceDirection = 1;
         vids.forEach((v) => {
           try {
             v.currentTime = 0;
@@ -1347,6 +1400,8 @@
     }
 
     function stepFrames(deltaFrames) {
+      isPlaying = false;
+      bounceDirection = 1;
       vids.forEach((v) => v.pause());
       if (playPauseBtn) playPauseBtn.textContent = "▶ Play";
       const dur = lead.duration && isFinite(lead.duration) ? lead.duration : 2.54;
