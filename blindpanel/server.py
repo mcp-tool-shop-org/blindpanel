@@ -41,10 +41,10 @@ import sys
 import threading
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from typing import Any, Dict, List, Optional, Set, Tuple
+from typing import Any, Dict, List, NamedTuple, Optional, Set, Tuple
 from urllib.parse import parse_qs, urlparse
 
-from blindpanel.cosmos3_study import discover_clips_in_dir
+from blindpanel.cosmos3_study import list_clip_entries, resolve_clip_paths, sha256_file
 from blindpanel.schema import (
     generate_session_slot_orders,
     letters_for_count,
@@ -125,15 +125,19 @@ _TEST_HOOKS_JS_SNIPPET = """
 """
 
 
-def sha256_file(path: str) -> str:
-    h = hashlib.sha256()
-    with open(path, "rb") as f:
-        while True:
-            chunk = f.read(65536)
-            if not chunk:
-                break
-            h.update(chunk)
-    return h.hexdigest()
+class _Measurement(NamedTuple):
+    stat: os.stat_result
+    digest: str
+
+    def matches(self, path: str) -> bool:
+        before, now = self.stat, os.stat(path)
+        return (
+            before.st_ino != 0
+            and os.path.samestat(before, now)
+            and before.st_size == now.st_size
+            and before.st_mtime_ns == now.st_mtime_ns
+            and before.st_ctime_ns == now.st_ctime_ns
+        )
 
 
 def probe_clip_shape(path: str) -> Dict[str, Any]:
@@ -286,7 +290,8 @@ class BlindPanelSession:
 
     def _hydrate_item_clips(self, arm_map: Optional[Dict[str, str]] = None) -> None:
         """Resolve clip files for each item either from explicit item['arms'] or by discovering clips in `clips_dir`."""
-        discovery_cache: Dict[Tuple[str, Tuple[str, ...]], Dict[str, Dict[str, str]]] = {}
+        entries = None
+        discovery_cache: Dict[Tuple[str, Tuple[str, ...]], Dict[str, str]] = {}
         for item in self.flat_items:
             blk = self.blocks[item["block_index"]]
             blk_arms = list(blk["arms"])
@@ -303,8 +308,11 @@ class BlindPanelSession:
                 cache_key = (item["base_cell_id"], tuple(blk_arms))
                 if cache_key not in discovery_cache:
                     try:
-                        discovery_cache[cache_key] = discover_clips_in_dir(
+                        if entries is None:
+                            entries = list_clip_entries(self.clips_dir)
+                        discovery_cache[cache_key] = resolve_clip_paths(
                             self.clips_dir,
+                            entries,
                             arms=blk_arms,
                             base_cell_id=item["base_cell_id"],
                             arm_map=arm_map,
@@ -314,9 +322,8 @@ class BlindPanelSession:
                 discovered = discovery_cache[cache_key]
                 item["arms"] = {
                     arm_name: {
-                        "path": discovered[arm_name]["path"],
-                        "resolved_path": discovered[arm_name]["path"],
-                        "sha256": discovered[arm_name]["sha256"].lower(),
+                        "path": discovered[arm_name],
+                        "resolved_path": discovered[arm_name],
                     }
                     for arm_name in blk_arms
                 }
@@ -347,6 +354,21 @@ class BlindPanelSession:
                 self._verify_all_clips_against_sealed_manifest(existing)
                 return existing
             raise ValueError("Sealed session configuration changed. Use a new sealed store.")
+
+        # Only a new store needs discovery hashes. Explicit specs already have
+        # expected digests, which must never be treated as measurements.
+        measured: Dict[str, _Measurement] = {}
+        for item in self.flat_items:
+            for spec in item["arms"].values():
+                if "sha256" in spec:
+                    continue
+                path = spec["resolved_path"]
+                if path not in measured:
+                    try:
+                        measured[path] = _Measurement(os.stat(path), sha256_file(path))
+                    except FileNotFoundError as exc:
+                        raise ValueError(f"REFUSED AT LOAD: missing clip file: {exc}") from exc
+                spec["sha256"] = measured[path].digest
 
         # Generate a fresh 256-bit (>= 128-bit) cryptographic secret seed via `secrets`
         secret_seed_bytes = secrets.token_bytes(32)
@@ -468,7 +490,7 @@ class BlindPanelSession:
         if arm_map is not None:
             smap["arm_map"] = dict(arm_map)
 
-        self._verify_all_clips_against_sealed_manifest(smap)
+        self._verify_all_clips_against_sealed_manifest(smap, measured)
         self.session_sha256 = validate_session(smap)
         sealed_dir = os.path.dirname(self.sealed_map_path)
         if sealed_dir:
@@ -477,7 +499,11 @@ class BlindPanelSession:
             json.dump(smap, f, indent=2)
         return smap
 
-    def _verify_all_clips_against_sealed_manifest(self, sealed_map: Dict[str, Any]) -> None:
+    def _verify_all_clips_against_sealed_manifest(
+        self,
+        sealed_map: Dict[str, Any],
+        measured: Optional[Dict[str, _Measurement]] = None,
+    ) -> None:
         """Verify every clip exists on disk, matches its `original_sha256` in the sealed manifest,
         and (optionally) matches `clip_spec` geometry/frame count via ffprobe."""
         checked_cache: Dict[str, str] = {}
@@ -508,7 +534,13 @@ class BlindPanelSession:
                 )
 
             if resolved not in checked_cache:
-                actual_sha = sha256_file(resolved).lower()
+                # Resume always starts with no measurements. During initial
+                # sealing re-read replacements even when their sizes match.
+                prior = measured.get(resolved) if measured else None
+                if prior and prior.matches(resolved):
+                    actual_sha = prior.digest
+                else:
+                    actual_sha = sha256_file(resolved).lower()
                 if actual_sha != expected_sha:
                     raise ValueError(
                         f"REFUSED AT LOAD: sha256 mismatch against sealed manifest for item {g_idx} ({cid}) "
@@ -535,6 +567,7 @@ class BlindPanelSession:
                         f"arm '{arm_name}': expected {expected_sha}, got {checked_cache[resolved]}"
                     )
 
+            item["arms"][arm_name].setdefault("sha256", checked_cache[resolved])
             self.salted_clip_routes[salted_name] = resolved
 
         self.verified_clip_count = len(checked_cache)

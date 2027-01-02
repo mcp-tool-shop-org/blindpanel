@@ -532,21 +532,24 @@
           "exports": [
             "build_public_study_design_config",
             "discover_clips_in_dir",
-            "main"
+            "list_clip_entries",
+            "main",
+            "resolve_clip_paths",
+            "sha256_file"
           ],
           "failurePaths": [
             {
-              "in": "discover_clips_in_dir",
+              "in": "list_clip_entries",
               "kind": "raise",
-              "line": 341
+              "line": 356
             },
             {
-              "in": "discover_clips_in_dir",
+              "in": "resolve_clip_paths",
               "kind": "raise",
-              "line": 358
+              "line": 382
             }
           ],
-          "hash": "5c97f6be281f1d57cd89827b2b4ec293c968c64427a60d85083fb04d91bbef8e",
+          "hash": "76d2d06e2270fba3a7fbc4c4a9000582921b6a7140757e19c6f3dac8f92f891a",
           "importsFiles": [
             "blindpanel/_cli.py",
             "blindpanel/schema.py"
@@ -963,19 +966,13 @@
             "create_http_server",
             "create_operator_http_server",
             "main",
-            "probe_clip_shape",
-            "sha256_file"
+            "probe_clip_shape"
           ],
           "failurePaths": [
             {
               "in": "probe_clip_shape",
               "kind": "raise",
-              "line": 157
-            },
-            {
-              "in": "_load_arm_map_at_session_start",
-              "kind": "raise",
-              "line": 190
+              "line": 161
             },
             {
               "in": "_load_arm_map_at_session_start",
@@ -985,195 +982,210 @@
             {
               "in": "_load_arm_map_at_session_start",
               "kind": "raise",
-              "line": 200
+              "line": 198
+            },
+            {
+              "in": "_load_arm_map_at_session_start",
+              "kind": "raise",
+              "line": 204
             },
             {
               "in": "_hydrate_item_clips",
               "kind": "raise",
-              "line": 299
+              "line": 304
             },
             {
               "in": "_hydrate_item_clips",
               "kind": "except",
-              "line": 312
+              "line": 320
             },
             {
               "in": "_hydrate_item_clips",
               "kind": "raise",
-              "line": 313
+              "line": 321
             },
             {
               "in": "_init_or_load_sealed_store",
               "kind": "raise",
-              "line": 345
+              "line": 352
             },
             {
               "in": "_init_or_load_sealed_store",
               "kind": "raise",
-              "line": 349
+              "line": 356
+            },
+            {
+              "in": "_init_or_load_sealed_store",
+              "kind": "except",
+              "line": 369
+            },
+            {
+              "in": "_init_or_load_sealed_store",
+              "kind": "raise",
+              "line": 370
             },
             {
               "in": "_verify_all_clips_against_sealed_manifest",
               "kind": "raise",
-              "line": 491
+              "line": 517
             },
             {
               "in": "_verify_all_clips_against_sealed_manifest",
               "kind": "raise",
-              "line": 503
+              "line": 529
             },
             {
               "in": "_verify_all_clips_against_sealed_manifest",
               "kind": "raise",
-              "line": 506
+              "line": 532
             },
             {
               "in": "_verify_all_clips_against_sealed_manifest",
               "kind": "raise",
-              "line": 513
+              "line": 545
             },
             {
               "in": "_verify_all_clips_against_sealed_manifest",
               "kind": "raise",
-              "line": 525
+              "line": 557
             },
             {
               "in": "_verify_all_clips_against_sealed_manifest",
               "kind": "raise",
-              "line": 533
+              "line": 565
             },
             {
               "in": "record_preflight_override",
               "kind": "raise",
-              "line": 697
+              "line": 730
             },
             {
               "in": "start_session",
               "kind": "raise",
-              "line": 892
+              "line": 925
             },
             {
               "in": "submit_rating",
               "kind": "raise",
-              "line": 924
+              "line": 957
             },
             {
               "in": "submit_rating",
               "kind": "raise",
-              "line": 928
+              "line": 961
             },
             {
               "in": "submit_rating",
               "kind": "raise",
-              "line": 939
+              "line": 972
             },
             {
               "in": "submit_rating",
               "kind": "raise",
-              "line": 944
+              "line": 977
             },
             {
               "in": "submit_rating",
               "kind": "raise",
-              "line": 956
+              "line": 989
             },
             {
               "in": "submit_rating",
               "kind": "raise",
-              "line": 958
+              "line": 991
             },
             {
               "in": "submit_rating",
               "kind": "raise",
-              "line": 986
+              "line": 1019
             },
             {
               "in": "submit_rating",
               "kind": "raise",
-              "line": 988
+              "line": 1021
             },
             {
               "in": "submit_rating",
               "kind": "raise",
-              "line": 1009
+              "line": 1042
             },
             {
               "in": "submit_rating",
               "kind": "raise",
-              "line": 1041
+              "line": 1074
             },
             {
               "in": "submit_rating",
               "kind": "raise",
-              "line": 1067
+              "line": 1100
             },
             {
               "in": "submit_rating",
               "kind": "raise",
-              "line": 1070
+              "line": 1103
             },
             {
               "in": "submit_rating",
               "kind": "raise",
-              "line": 1075
+              "line": 1108
             },
             {
               "in": "submit_rating",
               "kind": "raise",
-              "line": 1078
+              "line": 1111
             },
             {
               "in": "submit_rating",
               "kind": "raise",
-              "line": 1102
+              "line": 1135
             },
             {
               "in": "_sanitize_header_filename",
               "kind": "raise",
-              "line": 1239
+              "line": 1272
             },
             {
               "in": "_send_file",
               "kind": "raise",
-              "line": 1292
+              "line": 1325
             },
             {
               "in": "_send_file",
               "kind": "except",
-              "line": 1304
+              "line": 1337
             },
             {
               "in": "do_POST",
               "kind": "except",
-              "line": 1396
+              "line": 1429
             },
             {
               "in": "do_POST",
               "kind": "except",
-              "line": 1436
+              "line": 1469
             },
             {
               "in": "do_POST",
               "kind": "except",
-              "line": 1507
+              "line": 1540
             },
             {
               "in": "do_POST",
               "kind": "except",
-              "line": 1517
+              "line": 1550
             },
             {
               "in": "main",
               "kind": "except",
-              "line": 1622
+              "line": 1655
             },
             {
               "in": "main",
               "kind": "except",
-              "line": 1652
+              "line": 1685
             }
           ],
-          "hash": "54efd052641040b0f5148a003fe2d61f076519c16e106a3d26fe7b2b5291f5d9",
+          "hash": "5384c67a3f0aa89b0c3926b30e8418c262f88eb53dd8a7a99d726bd7d167f6fc",
           "importsFiles": [
             "blindpanel/cosmos3_study.py",
             "blindpanel/schema.py",
@@ -1329,7 +1341,7 @@
       "origin": "authored",
       "outsidePlaces": [
         {
-          "reads": 18,
+          "reads": 17,
           "where": [
             "caller"
           ],
@@ -1374,13 +1386,13 @@
           "writes": 0
         }
       ],
-      "outsideReads": 20,
+      "outsideReads": 19,
       "outsideWrites": 10,
       "role": "code",
       "testRunners": [
         "pytest"
       ],
-      "testedBy": 6,
+      "testedBy": 7,
       "unresolvedSites": 0
     },
     {
@@ -1776,6 +1788,27 @@
         },
         {
           "exports": [
+            "launch",
+            "replace_same_size",
+            "test_disappearance_after_listing_refused",
+            "test_discovery_prefers_direct_then_first_fallback",
+            "test_one_listing_and_one_chunked_read_per_path_each_launch",
+            "test_replacement_before_fresh_verification_refused",
+            "test_resume_rechecks_replaced_and_missing_files",
+            "test_shared_discovery_does_not_override_explicit_expectation"
+          ],
+          "hash": "65518de298dab86fffb67504eb8e72ce9fec795a110838c721e39280537301f5",
+          "importsFiles": [
+            "blindpanel/__init__.py",
+            "blindpanel/cosmos3_study.py",
+            "blindpanel/server.py"
+          ],
+          "path": "tests/test_session_clip_reads.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
+        },
+        {
+          "exports": [
             "test_all_six_methods_and_unblinding_and_crash_resume",
             "test_cli_entrypoints_and_http_endpoints_and_validation_branches",
             "test_cli_missing_inputs",
@@ -1936,7 +1969,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 7
+          "files": 8
         }
       ],
       "readers": [
@@ -2001,7 +2034,7 @@
         {
           "config": "pyproject.toml",
           "coverage": true,
-          "files": 7,
+          "files": 8,
           "job": "lint-and-test",
           "junit": true,
           "runner": "pytest",
@@ -2367,8 +2400,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "92a2c005e7aa7b6d4046b30c00fbde9613d9f550",
-    "tracked": 46
+    "commit": "100e0e3e0a596fc04ba11bb63b9310587d359c41",
+    "tracked": 47
   },
   "landings": [
     {
@@ -2634,6 +2667,6 @@
   "packageFacts": 1,
   "submodules": [],
   "symlinks": [],
-  "testFiles": 7,
+  "testFiles": 8,
   "unassigned": []
 }

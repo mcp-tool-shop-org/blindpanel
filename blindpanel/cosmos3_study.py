@@ -326,6 +326,14 @@ def build_public_study_design_config(
     return cfg
 
 
+def sha256_file(path: str) -> str:
+    digest = hashlib.sha256()
+    with open(path, "rb") as stream:
+        while chunk := stream.read(65536):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
 def discover_clips_in_dir(
     clips_dir: str,
     arms: List[str],
@@ -337,10 +345,26 @@ def discover_clips_in_dir(
     Supports naming conventions `{prefix}_{base_cell_id}.mp4` or `{prefix}_*_{base_cell_id}.mp4`,
     where `prefix` is `arm_map.get(arm, arm)` if `arm_map` is provided, or `arm` otherwise.
     """
+    paths = resolve_clip_paths(clips_dir, list_clip_entries(clips_dir), arms, base_cell_id, arm_map)
+    digests = {path: sha256_file(path) for path in dict.fromkeys(paths.values())}
+    return {arm: {"path": path, "sha256": digests[path]} for arm, path in paths.items()}
+
+
+def list_clip_entries(clips_dir: str) -> Dict[str, None]:
+    """Keep directory order for fallback matches and index direct names."""
     if not os.path.isdir(clips_dir):
         raise FileNotFoundError(f"Clips directory not found: {clips_dir}")
-    entries = os.listdir(clips_dir)
-    resolved_arms: Dict[str, Dict[str, str]] = {}
+    return dict.fromkeys(os.listdir(clips_dir))
+
+
+def resolve_clip_paths(
+    clips_dir: str,
+    entries: Dict[str, None],
+    arms: List[str],
+    base_cell_id: str,
+    arm_map: Optional[Dict[str, str]],
+) -> Dict[str, str]:
+    resolved_arms: Dict[str, str] = {}
     for arm in arms:
         file_prefix = str(arm_map[arm]).strip() if (arm_map and arm in arm_map) else arm
         direct_name = f"{file_prefix}_{base_cell_id}.mp4"
@@ -358,13 +382,7 @@ def discover_clips_in_dir(
             raise FileNotFoundError(
                 f"Clip for arm '{arm}' and cell '{base_cell_id}' not found in '{clips_dir}'"
             )
-        full_path = os.path.abspath(os.path.join(clips_dir, matched_file))
-        with open(full_path, "rb") as f:
-            digest = hashlib.sha256(f.read()).hexdigest()
-        resolved_arms[arm] = {
-            "path": full_path,
-            "sha256": digest,
-        }
+        resolved_arms[arm] = os.path.abspath(os.path.join(clips_dir, matched_file))
     return resolved_arms
 
 

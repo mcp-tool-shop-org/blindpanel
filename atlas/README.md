@@ -1,14 +1,14 @@
 # blindpanel: how it works
 
-Mapped at 2027-01-02 from commit 92a2c00 by Atlas 1.28.0.
+Mapped at 2027-01-02 from commit 100e0e3 by Atlas 1.28.0.
 
 ## What this is
 
-8 parts, mostly Python (20 files), CSS (1), HTML (1), JavaScript (1) and shell (1). Work enters through 7 doors; the busiest is CI, which reaches 4 parts. People run blindpanel, blindpanel-build-cosmos3, blindpanel-composition-divergence, blindpanel-leak-guard and blindpanel-unblind.
+8 parts, mostly Python (21 files), CSS (1), HTML (1), JavaScript (1) and shell (1). Work enters through 7 doors; the busiest is CI, which reaches 4 parts. People run blindpanel, blindpanel-build-cosmos3, blindpanel-composition-divergence, blindpanel-leak-guard and blindpanel-unblind.
 
-## What changed since 2026-12-08 (f540173)
+## What changed since 2027-01-02 (92a2c00)
 
-Nothing structural changed since 2026-12-08; 2 files added and 13 changed content.
+Nothing structural changed since 2027-01-02; 1 file added and 2 changed content.
 
 ## What comes in
 
@@ -88,7 +88,7 @@ Read those in order to follow one pull request end to end.
 ## What this map cannot see
 
 - 8 writes and 5 reads use paths built at run time and are not named here.
-- 6 writes and 18 reads go to a path their caller passes, not to this repository.
+- 6 writes and 17 reads go to a path their caller passes, not to this repository.
 - 3 writes go to the directory the command is run in or a path their caller passes, not to this repository.
 - 1 write and 2 reads go to the directory the command is run in (configs/ and docs), not to this repository.
 - Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions.
